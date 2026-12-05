@@ -26,3 +26,4 @@
 - `test_qa.py`: offline fake-LLM tests. Run `python test_qa.py`.
 - `GUMROAD_TASK.md`: procedure for the scheduled Claude task that creates Gumroad drafts and proposes improvements.
 - `research.py`, `niche.txt`, `topics_auto.txt`: automatic topic research. `topics.txt` stays human-curated.
+- `lessons.py`, `history.json`, `lessons.txt`: automatic learning loop. Judge complaints from first drafts are condensed weekly into <= 8 writing lessons that go into the writing prompt (data only). `qa.CANARY` is a deliberately bad product the judge must reject each run, or nothing is published (set `QA_CALIBRATE=0` to skip, tests do).

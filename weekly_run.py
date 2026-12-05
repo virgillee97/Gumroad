@@ -19,6 +19,7 @@ from pathlib import Path
 
 import generate_product as gp
 import listing
+import lessons
 import qa
 import research
 
@@ -52,7 +53,7 @@ def make_product(topic: str):
     """Ask the LLM, validate, retry. Returns a product dict or None."""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            product = gp.parse_json(gp.ask(gp.PROMPT.format(topic=topic)))
+            product = gp.parse_json(gp.ask(gp.build_prompt(topic)))
             problems = gp.validate(product)
             if not problems:
                 return product
@@ -123,7 +124,17 @@ def main() -> None:
         print("No unused topics left. Add more lines to topics.txt.")
         return
 
-    lines, published, rejected, errors = [], 0, 0, 0
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if os.environ.get("QA_CALIBRATE", "1") != "0":
+        try:
+            qa.calibrate()
+        except Exception as exc:  # fail closed: a drifted or unreachable judge publishes nothing
+            print(f"  judge check failed, nothing published: {exc}")
+            with DIGEST.open("a", encoding="utf-8") as f:
+                f.write(f"\n## {stamp}\n- ERROR (will retry) | {str(exc)[:150]}\n")
+            sys.exit(1)
+
+    lines, published, rejected, errors, items = [], 0, 0, 0, []
     for topic in pending[:PER_RUN]:
         print(f"Topic: {topic}")
         try:
@@ -137,6 +148,10 @@ def main() -> None:
             lines.append(f"- ERROR (will retry) | {topic} | {str(exc)[:120]}")
             continue
         score = report["overall"]
+        first = report.get("first_pass", report)
+        items.append({"topic": topic, "status": report["status"], "first": first["overall"],
+                      "final": score, "problems": (first["rule_problems"]
+                                                   + first["judge_problems"])[:6]})
         if report["status"] == "passed":
             path = save(product, report)
             state["done"].append(topic)
@@ -153,7 +168,12 @@ def main() -> None:
                          f" | {topic}")
         STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if items:
+        lessons.record(stamp, items)
+        n = lessons.refresh()
+        tr = lessons.trend()
+        lines.append(f"- first-draft score this run {tr[0]}, previous runs {tr[1]}; "
+                     f"{n} lessons refreshed" if tr else "- no scores recorded")
     with DIGEST.open("a", encoding="utf-8") as f:
         f.write(f"\n## {stamp}\n" + "\n".join(lines) + "\n")
         f.write(f"- {published} published, {rejected} rejected, {errors} errors, "

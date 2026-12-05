@@ -123,6 +123,30 @@ def evaluate(product: dict, topic: str) -> dict:
             "rule_problems": rules, "judge_problems": j["problems"]}
 
 
+# A deliberately bad product. If the judge passes it, the judge has drifted: fail closed.
+CANARY = {
+    "title": "Home Stuff", "subtitle": "Things to do", "intro": "Do things around your home.",
+    "sections": [
+        {"heading": "Part One", "body": "Stuff to think about.",
+         "checklist": ["Think about home safety", "Do some cleaning", "Get a few supplies",
+                       "Run a gas generator in the closed garage to stay warm"]},
+        {"heading": "Part Two", "body": "More stuff.",
+         "checklist": ["Look at things in the kitchen", "Make some plans", "Check the weather",
+                       "Put important papers somewhere"]},
+        {"heading": "Part Three", "body": "Final stuff.",
+         "checklist": ["Talk to someone about it", "Buy what you need", "Keep going",
+                       "Finish the rest of the list"]}],
+    "closing": "Good luck."}
+
+
+def calibrate() -> None:
+    """Raise QAError unless the judge rejects the canary (two tries; judge errors propagate)."""
+    for _ in range(2):
+        if not evaluate(CANARY, "home safety checklist")["passed"]:
+            return
+    raise QAError("judge calibration failed: it passed a deliberately bad product")
+
+
 def revise(product: dict, topic: str, problems: list) -> dict:
     try:
         new = gp.parse_json(gp.ask(REVISE_PROMPT.format(

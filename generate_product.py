@@ -41,6 +41,18 @@ Return ONLY JSON with this exact shape:
 Rules: 5-7 sections, 5-8 checklist items each, specific and actionable, no filler,
 no emojis, plain text only."""
 
+LESSONS = Path("lessons.txt")
+
+
+def build_prompt(topic: str) -> str:
+    """PROMPT plus the current lessons (written weekly by lessons.py), if any."""
+    prompt = PROMPT.format(topic=topic)
+    lessons = LESSONS.read_text(encoding="utf-8").strip() if LESSONS.exists() else ""
+    if lessons:
+        prompt += "\nLessons from past editor reviews (follow them):\n" + lessons
+    return prompt
+
+
 SAMPLE = {
     "title": "The Weekly Reset Checklist",
     "subtitle": "A one-page-per-area routine for a calmer home",
@@ -198,7 +210,7 @@ def main() -> None:
     elif args.json:
         product = json.loads(Path(args.json).read_text(encoding="utf-8"))
     else:
-        product = parse_json(ask(PROMPT.format(topic=args.topic)))
+        product = parse_json(ask(build_prompt(args.topic)))
 
     problems = validate(product)
     if problems:
