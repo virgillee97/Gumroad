@@ -3,24 +3,25 @@
 
 Env vars:
   PRODUCTS_PER_RUN  how many products to make per run (default 3, also the safety cap)
-  SLEEP_SECONDS     pause between API calls to respect free-tier rate limits (default 15)
-Exits non-zero if nothing could be produced, so GitHub emails you about the failure.
+  SLEEP_SECONDS     pause after every LLM call (default 15, applied in gp.ask)
+  QA_MIN_OVERALL    minimum judge average to publish (default 3.8)
+Products must pass qa.gate(). Quality rejections are recorded in state.json["rejected"];
+API/JSON errors are not, so the topic is retried next run.
+Exits non-zero if nothing was published and nothing was rejected (all errors).
 """
 import json
 import os
-import re
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import generate_product as gp
+import qa
 
 TOPICS = Path("topics.txt")
 STATE = Path("state.json")
 DIGEST = Path("digest.md")
 PER_RUN = int(os.environ.get("PRODUCTS_PER_RUN") or 3)
-PAUSE = float(os.environ.get("SLEEP_SECONDS") or 15)
 MAX_ATTEMPTS = 3
 
 
@@ -33,65 +34,93 @@ def load_topics() -> list:
 
 def load_state() -> dict:
     if STATE.exists():
-        return json.loads(STATE.read_text(encoding="utf-8"))
-    return {"done": []}
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+    else:
+        state = {}
+    state.setdefault("done", [])
+    state.setdefault("rejected", [])  # old state files only had "done"
+    return state
 
 
 def make_product(topic: str):
     """Ask the LLM, validate, retry. Returns a product dict or None."""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            product = gp.parse_json(gp.call_llm(gp.PROMPT.format(topic=topic)))
+            product = gp.parse_json(gp.ask(gp.PROMPT.format(topic=topic)))
             problems = gp.validate(product)
             if not problems:
                 return product
             print(f"  attempt {attempt}: rejected ({'; '.join(problems)})")
         except Exception as exc:  # network, rate limit, bad JSON
             print(f"  attempt {attempt}: error ({exc})")
-        time.sleep(PAUSE * attempt)
     return None
 
 
-def save(product: dict) -> Path:
+def save(product: dict, report: dict) -> Path:
     gp.OUT_DIR.mkdir(exist_ok=True)
-    slug = re.sub(r"[^a-z0-9]+", "-", product["title"].lower()).strip("-")[:60]
+    slug = gp.slugify(product["title"])
     path, n = gp.OUT_DIR / f"{slug}.pdf", 2
     while path.exists():
         path = gp.OUT_DIR / f"{slug}-{n}.pdf"
         n += 1
     gp.render(product, path)
     path.with_suffix(".json").write_text(json.dumps(product, indent=2), encoding="utf-8")
+    path.with_suffix(".qa.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return path
+
+
+def save_rejected(product: dict, report: dict) -> None:
+    """Keep the verdict of a rejected product for review (no PDF is made)."""
+    d = gp.OUT_DIR / "rejected"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{gp.slugify(product['title'])}.qa.json").write_text(
+        json.dumps({"product": product, **report}, indent=2), encoding="utf-8")
 
 
 def main() -> None:
     state = load_state()
-    pending = [t for t in load_topics() if t not in state["done"]]
+    skip = set(state["done"]) | set(state["rejected"])
+    pending = [t for t in load_topics() if t not in skip]
     if not pending:
         print("No unused topics left. Add more lines to topics.txt.")
         return
 
-    made = []
+    lines, published, rejected, errors = [], 0, 0, 0
     for topic in pending[:PER_RUN]:
         print(f"Topic: {topic}")
-        product = make_product(topic)
-        if product is None:
-            print("  skipped after repeated failures")
+        try:
+            product = make_product(topic)
+            if product is None:
+                raise qa.QAError("generation failed after repeated attempts")
+            product, report = qa.gate(product, topic)  # QAError = fail closed
+        except Exception as exc:  # judge outage, bad JSON, anything unexpected
+            print(f"  ERROR, nothing published, will retry next run: {exc}")
+            errors += 1
+            lines.append(f"- ERROR (will retry) | {topic} | {str(exc)[:120]}")
             continue
-        made.append((topic, product["title"], save(product)))
-        state["done"].append(topic)
-        time.sleep(PAUSE)
+        score = report["overall"]
+        if report["status"] == "passed":
+            path = save(product, report)
+            state["done"].append(topic)
+            published += 1
+            lines.append(f"- PASSED {score} | {product['title']} ({path.name}) | {topic}")
+        else:
+            save_rejected(product, report)
+            state["rejected"].append(topic)
+            rejected += 1
+            top = (report["rule_problems"] + report["judge_problems"])[:3]
+            lines.append(f"- REJECTED {score} | {'; '.join(top) or 'scores below threshold'}"
+                         f" | {topic}")
+        STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
-    STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     with DIGEST.open("a", encoding="utf-8") as f:
-        f.write(f"\n## {stamp}\n")
-        for topic, title, path in made:
-            f.write(f"- {title} ({path.name}) from topic: {topic}\n")
-        f.write(f"- {len(made)} made, {len(pending)} topics were pending\n")
+        f.write(f"\n## {stamp}\n" + "\n".join(lines) + "\n")
+        f.write(f"- {published} published, {rejected} rejected, {errors} errors, "
+                f"{len(pending)} topics were pending\n")
 
-    print(f"Done: {len(made)} product(s) made.")
-    if not made:
+    print(f"Done: {published} published, {rejected} rejected, {errors} errors.")
+    if not published and not rejected:
         sys.exit(1)
 
 

@@ -1,0 +1,165 @@
+"""Offline tests for the QA gate using a fake LLM. Run: python test_qa.py"""
+import copy
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+os.environ["SLEEP_SECONDS"] = "0"
+import generate_product as gp  # noqa: E402
+import qa  # noqa: E402
+import weekly_run as wr  # noqa: E402
+
+TOPIC = "pre-trip packing checklist for a week-long road trip"
+
+
+WORDS = ["charger", "sunscreen", "tire gauge", "maps", "snacks", "towels", "umbrella",
+         "first aid kit", "water bottles", "sunglasses", "jumper cables", "pillow"]
+
+
+def product(n=3):
+    secs = [{"heading": f"Section {i}", "body": f"Body {i}",
+             "checklist": [f"Check the {WORDS[i * 4 + j]} is packed" for j in range(4)]}
+            for i in range(n)]
+    return {"title": "Road Trip Pack", "subtitle": "s", "intro": "i",
+            "sections": secs, "closing": "c"}
+
+
+def bad_product():
+    p = product()
+    p["sections"][0]["checklist"][0] = "Don't forget snacks"
+    p["sections"][0]["checklist"][1] = "Remember your charger"
+    p["sections"][0]["checklist"][2] = "Avoid overpacking"
+    return p
+
+
+GOOD = {"problems": [], "scores": dict(specificity=5, actionability=4, accuracy_safety=4,
+                                       promise_delivered=4, depth_uniqueness=4)}
+BAD = {"problems": ["items are vague"], "scores": dict(specificity=2, actionability=3,
+                                                       accuracy_safety=4, promise_delivered=3,
+                                                       depth_uniqueness=3)}
+
+
+class Fake:
+    """Scripted replies by call kind; an Exception instance is raised."""
+    def __init__(self, gen, judges, revisions=()):
+        self.q = {"gen": list(gen), "judge": list(judges), "rev": list(revisions)}
+        self.calls = []
+
+    def __call__(self, prompt):
+        kind = ("judge" if "strict editor" in prompt else
+                "rev" if "Rewrite this" in prompt else "gen")
+        self.calls.append(kind)
+        r = self.q[kind].pop(0) if len(self.q[kind]) > 1 else self.q[kind][0]
+        if isinstance(r, Exception):
+            raise r
+        return r if isinstance(r, str) else json.dumps(r)
+
+
+class T(unittest.TestCase):
+    def run_weekly(self, fake, state=None, topics=(TOPIC,)):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("topics.txt").write_text("\n".join(topics))
+        if state is not None:
+            Path("state.json").write_text(json.dumps(state))
+        gp.call_llm = fake
+        try:
+            wr.main()
+            code = 0
+        except SystemExit as e:
+            code = e.code
+        st = json.loads(Path("state.json").read_text()) if Path("state.json").exists() else None
+        dg = Path("digest.md").read_text() if Path("digest.md").exists() else ""
+        return code, st, dg, sorted(str(p) for p in Path("output").rglob("*")) \
+            if Path("output").exists() else []
+
+    def test_pass(self):
+        f = Fake([product()], [GOOD])
+        code, st, dg, files = self.run_weekly(f, state={"done": []})  # old state, no "rejected"
+        self.assertEqual(code, 0)
+        self.assertEqual(st, {"done": [TOPIC], "rejected": []})
+        self.assertIn("PASSED 4.2 |", dg)
+        self.assertTrue(any(x.endswith("road-trip-pack.pdf") for x in files))
+        self.assertTrue(any(x.endswith("road-trip-pack.qa.json") for x in files))
+        self.assertEqual(f.calls, ["gen", "judge"])
+
+    def test_revise_then_pass(self):
+        f = Fake([bad_product()], [BAD, GOOD], [product()])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge"])
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertIn("PASSED", dg)
+        self.assertTrue(any(x.endswith(".qa.json") for x in files))
+        self.assertEqual(code, 0)
+
+    def test_always_fail(self):
+        f = Fake([bad_product()], [BAD], [bad_product()])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge"])  # exactly one revision
+        self.assertEqual(st, {"done": [], "rejected": [TOPIC]})
+        self.assertIn("REJECTED 3.0 |", dg)
+        self.assertFalse(any(x.endswith(".pdf") for x in files))
+        self.assertEqual(code, 0)
+
+    def test_always_fail_is_skipped_next_run(self):
+        f = Fake([product()], [GOOD])
+        code, st, dg, files = self.run_weekly(f, state={"done": [], "rejected": [TOPIC]})
+        self.assertEqual(f.calls, [])
+
+    def test_judge_outage(self):
+        f = Fake([product()], [RuntimeError("503")])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(code, 1)
+        self.assertEqual(st, None)  # nothing recorded, so it retries next week
+        self.assertIn("ERROR (will retry)", dg)
+        self.assertFalse(any(x.endswith(".pdf") for x in files))
+
+    def test_judge_garbage_json_is_error(self):
+        f = Fake([product()], ["not json"])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("ERROR (will retry)", dg)
+        self.assertEqual(code, 1)
+
+    def test_outage_during_rejudge_is_error_not_rejected(self):
+        f = Fake([bad_product()], [BAD, RuntimeError("503")], [product()])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("ERROR (will retry)", dg)
+        self.assertNotIn(TOPIC, (st or {}).get("rejected", []))
+
+    def test_rules(self):
+        p = product()
+        p["sections"][0]["checklist"] = [
+            "Never leave valuables in the car", "Update your address with USPS",
+            "Pack the " + "very " * 25 + "long thing", "Pack a first aid kit",
+            "Pack a first-aid kit"]
+        probs = qa.rule_problems(p, "road trip")
+        kinds = " ".join(probs)
+        for needle in ("advice", "USPS", "over 25", "near-duplicate"):
+            self.assertIn(needle, kinds)
+        self.assertFalse([x for x in qa.rule_problems(p, "road trip in the US") if "USPS" in x])
+
+    def test_thresholds(self):
+        def ev(scores, rules=0):
+            qa.judge = lambda *_: {"problems": [], "scores": scores}
+            qa.rule_problems = lambda *_: ["r"] * rules
+            return qa.evaluate(product(), TOPIC)["passed"]
+        orig = qa.judge, qa.rule_problems
+        try:
+            s = dict(GOOD["scores"])
+            self.assertTrue(ev(s))
+            self.assertFalse(ev({**s, "accuracy_safety": 3, "specificity": 5}))
+            self.assertFalse(ev({**s, "depth_uniqueness": 2, "specificity": 5, "actionability": 5,
+                                 "accuracy_safety": 5, "promise_delivered": 5}))  # min < 3
+            self.assertFalse(ev({k: 3 for k in s} | {"accuracy_safety": 4}))  # avg 3.2 < 3.8
+            self.assertTrue(ev(s, rules=2))
+            self.assertFalse(ev(s, rules=3))
+        finally:
+            qa.judge, qa.rule_problems = orig
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

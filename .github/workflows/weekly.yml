@@ -1,4 +1,3 @@
-# Save this file in your repo as: .github/workflows/weekly.yml
 name: Weekly product run
 
 on:
@@ -9,9 +8,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: weekly-products
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -28,11 +32,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           PRODUCTS_PER_RUN: "3"
+          SLEEP_SECONDS: "15"
+          QA_MIN_OVERALL: ${{ vars.QA_MIN_OVERALL }}
 
       - name: Commit results
+        if: always()   # keep rejections/digest even when the run exits non-zero
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output state.json digest.md
           git diff --staged --quiet || git commit -m "Weekly products $(date -u +%F)"
+          git pull --rebase
           git push
