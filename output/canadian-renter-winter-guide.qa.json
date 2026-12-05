@@ -86,5 +86,10 @@
       "report lines say 'in writing' instead of 'official channels'"
     ],
     "note": "Edited after the audit, so the audit was moved to previous_audit; the weekly audit backlog re-audits this product. Not Ready until it passes."
+  },
+  "notion": {
+    "url": "https://app.notion.com/p/42dc2179e91881cf97cdc0809aa7e48b",
+    "made": "2026-12-05",
+    "note": "built from the fixed text (after PR #16); not published"
   }
 }

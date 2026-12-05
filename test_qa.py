@@ -606,6 +606,24 @@ class NewTypeTests(unittest.TestCase):
             self.assertTrue((Path(d) / "2027-monthly-wall-calendar.pdf").exists())
 
 
+class NotionTemplateTests(unittest.TestCase):
+    def test_rows_keep_the_checked_text_word_for_word(self):
+        import notion_template as nt
+        p = {**product(), "trackers": [{"heading": "Costs", "columns": ["Item", "Cost (CAD)"],
+                                         "rows": 10}]}
+        p["sections"][0]["heading"] = "Balcony, Patio, and Outdoor Safety"
+        out = nt.build(p)
+        items = [i for s in p["sections"] for i in s["checklist"]]
+        self.assertEqual([r["properties"]["Task"] for r in out["rows"]], items)
+        self.assertEqual([r["properties"]["No."] for r in out["rows"]], list(range(1, len(items) + 1)))
+        self.assertEqual(out["rows"][0]["properties"]["Section"], "Balcony Patio and Outdoor Safety")
+        self.assertNotIn("Safety,", out["checklist_schema"])
+        self.assertEqual(out["trackers"][0]["schema"],
+                         'CREATE TABLE ("Item" TITLE, "Cost (CAD)" RICH_TEXT)')
+        self.assertEqual(out["disclaimer"], gp.DISCLAIMER)
+        self.assertTrue(out["page_title"].endswith("(Notion Template)"))
+
+
 class PricingTests(unittest.TestCase):
     def test_recommend_uses_median_with_undercut(self):
         r = pricing.recommend([499, 799, 999, 1200], 36)

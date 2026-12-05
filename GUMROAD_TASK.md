@@ -10,6 +10,7 @@ Run from the owner's chat when they ask ("run the weekly task"), normally on Mon
 - Never put secrets in anything.
 
 ## Steps
+To save usage, hand bulky steps to the cheaper agents (see "Agent tiers" in CLAUDE.md): step 2's status scan to `checker`, Pricing research and the official-source lookups to `researcher`, Notion builds to `builder`. Do the reviews, verdicts, Gumroad drafts and the report yourself.
 1. `git pull` main. Read the newest section of `digest.md`.
 2. Candidates: every `output/*.qa.json` with status `passed`, overall >= 4.0 (the Gumroad bar is above the pipeline's 3.8) and an `audit` block with `passed: true`. Calendars (`kind: calendar`) are made by code with no written advice, so they have no judge score: they qualify with `checks.dates_match_python_calendar` true and the same audit pass. Do not draft a product whose audit failed or is missing: list it under Hold in the report instead.
 3. list_products. Skip a candidate whose listing title (first `# ` line of its `.listing.md`) is already a product name.
@@ -17,7 +18,8 @@ Run from the owner's chat when they ask ("run the weekly task"), normally on Mon
 5. add_file with `https://raw.githubusercontent.com/virgillee97/Gumroad/main/output/<name>.pdf`. add_cover with `<name>.cover.png` from the same folder if it exists.
 6. Run the pre-publish checks below for every candidate and every draft that is still unpublished.
 7. Market check: search_products for the niche in `niche.txt` (prices, what sells). Add get_analytics and get_sales_totals if there is data; say plainly when there is none.
-8. Write the weekly report (see Report).
+8. Notion versions: see "Notion versions" below.
+9. Write the weekly report (see Report).
 
 ## Pricing
 Owner's rule: every product costs CA$1.99 or CA$2.99, nothing else. `pricing.py` enforces it (2.99 for a full-size product, 1.99 for a short one), so never set another price by hand. The comparables below are for context and the report only.
@@ -30,6 +32,15 @@ For each new draft, before creating it:
 4. An unpublished draft you made earlier may be repriced the same way with update_product. Never reprice a published product in this step.
 
 Price review, once a week for each published product: get_analytics for views and sales over the last 14 days, then `python pricing.py review --price <cents> --views <n> --sales <n> --days <days since the last price change, or since publishing>`. If it says change, apply it with update_product (one price point at most; the script enforces this) and report the old price, the new price and the reason. If there is no data or the script says "none", change nothing.
+
+## Notion versions
+A Notion template is a separate Gumroad product, "<title> (Notion Template)", made only from a product that qualifies in step 2 (audit passed). The text must stay word for word what was checked, so never type it by hand:
+1. Skip a product whose `.qa.json` already has a `notion` block, unless its text changed since `notion.made`.
+2. `python notion_template.py output/<name>.json` prints everything to paste.
+3. With the Notion connector, under the owner's page "Gumroad templates" (id `42dc2179e918804bbb89d49a01923cae`): create the page (`page_title`, an icon, the `intro`, a blue "How to use this template" callout, a `## Checklist` heading); create an inline database from `checklist_schema`; create the `rows` in it (one call, up to 100 rows); update its default view with `view` and name it "All tasks"; add one inline database per `trackers` entry under its own heading; end with the `closing` in a green callout and the `disclaimer` in grey text. A "Maintenance request log" database (Issue, Date sent, Sent to, How, Reply, Fixed) suits renter products.
+4. Fetch the page and check the row count equals `counts.tasks`. Record `{"url", "made": date}` as `notion` in the `.qa.json` (in a PR).
+5. The Gumroad product is delivered as a link, so the owner must publish the page first (tap-by-tap in the report: open the page in the Notion app, tap Share, tap Publish, turn on "Allow duplicate as template", tap Copy link, paste the link in chat). Then create_draft_product with the same price rule and description plus "You get a Notion template link; duplicate it into your own free Notion account.", category `self-improvement/productivity`, tags including "notion template", and add_content_link with the published link. Mention the PDF version in each description.
+6. Put Notion versions in the report like any other draft; they are Ready only when their source product is Ready.
 
 ## Pre-publish checks (always, for every candidate)
 1. Pipeline checks: the `.qa.json` must show overall >= 4.0 (or, for a calendar, the dates check true) and an `audit` block with `passed: true`. A missing `audit` block means not checked yet: report it as "audit pending" and mark it Hold.
