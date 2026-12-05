@@ -21,6 +21,14 @@
 - Scheduled routine "Gumroad" (Mondays) is turned off: scheduled routines get no repo or GitHub access (no `add_repo`, invalid token, no repo option in the app), and its read-only fallback cannot fetch `pricing.py` verbatim. The owner chose to run the weekly task from this chat instead: on "run the weekly task", follow `GUMROAD_TASK.md`, post the report issue, update this Status and the memory notes.
 - The QA judge and listing prompts have only been tested with a fake LLM, never the real Gemini API.
 
+## Agent tiers (to save Claude usage; owner's request 2026-12-05)
+The main session plans, decides, talks to the owner, and does every safety judgement. It hands self-contained, bulky work to cheaper agents in `.claude/agents/`:
+- `checker` (Haiku, read-only): tests, QA and audit status of `output/`, page counts, digest.
+- `researcher` (Haiku): price comparables, exchange rate, official-source lookups.
+- `builder` (Sonnet): mechanical code changes from a clear spec, re-renders, Notion templates from `notion_template.py`.
+- Stay in the main session: the pre-publish review of product text, verdicts (Ready or Hold), anything touching the compliance audit or legal wording, Gumroad drafts and prices, PRs, merges, issues, memory, and messages to the owner. A subagent's report is checked by the main session before it is acted on.
+- Delegate only when the job is big or repetitive enough to pay for a cold start (for example, research across several products or a 40-row Notion build). Small lookups are cheaper done directly.
+
 ## Repo map
 - `generate_product.py`: Gemini call (`call_llm`, env `GEMINI_MODEL`, default `gemini-3.5-flash-lite`), `ask()` (all LLM calls; sleeps `SLEEP_SECONDS`, default 15), `validate()`, PDF render.
 - `qa.py`: rule checks, LLM judge, one revision pass. Pass = average >= `QA_MIN_OVERALL` (3.8), accuracy_safety >= 4, no score < 3, <= 2 rule problems. API/JSON errors raise `QAError` (fail closed, retried next run, not recorded); real rejections go in `state.json["rejected"]`.

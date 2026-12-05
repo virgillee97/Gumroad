@@ -10,6 +10,7 @@ Run from the owner's chat when they ask ("run the weekly task"), normally on Mon
 - Never put secrets in anything.
 
 ## Steps
+To save usage, hand bulky steps to the cheaper agents (see "Agent tiers" in CLAUDE.md): step 2's status scan to `checker`, Pricing research and the official-source lookups to `researcher`, Notion builds to `builder`. Do the reviews, verdicts, Gumroad drafts and the report yourself.
 1. `git pull` main. Read the newest section of `digest.md`.
 2. Candidates: every `output/*.qa.json` with status `passed`, overall >= 4.0 (the Gumroad bar is above the pipeline's 3.8) and an `audit` block with `passed: true`. Calendars (`kind: calendar`) are made by code with no written advice, so they have no judge score: they qualify with `checks.dates_match_python_calendar` true and the same audit pass. Do not draft a product whose audit failed or is missing: list it under Hold in the report instead.
 3. list_products. Skip a candidate whose listing title (first `# ` line of its `.listing.md`) is already a product name.
