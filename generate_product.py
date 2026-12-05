@@ -22,11 +22,12 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import (Flowable, KeepTogether, Paragraph,
-                                SimpleDocTemplate, Spacer, Table, TableStyle)
+from reportlab.platypus import (KeepTogether, NextPageTemplate, Paragraph,
+                                Spacer, Table, TableStyle)
+
+import design
 
 OUT_DIR = Path("output")
 ACCENT = colors.HexColor("#2F5D50")
@@ -40,6 +41,9 @@ Return ONLY JSON with this exact shape:
  "closing": str}}
 Rules: 5-7 sections, 5-8 checklist items each, specific and actionable, no filler,
 no emojis, plain text only.
+If the topic names a country, city or region, write for that place: name it in the title, use
+its spelling, everyday words and units (for example flat or apartment, postcode or ZIP code,
+metric or imperial) and never mix in another country's terms.
 Content rules, strictly: never cite or describe laws, regulations, deadlines, fees or amounts;
 where the topic touches them, write a task to check the official sources instead. No legal,
 medical, financial, tax or insurance advice. Nothing that could hurt anyone or violate human
@@ -150,61 +154,63 @@ def clean(text: str) -> str:
     return escape(text)
 
 
-class Box(Flowable):
-    """A small empty checkbox."""
-    def __init__(self, size=10):
-        super().__init__()
-        self.size = size
-        self.width = self.height = size
-
-    def draw(self):
-        self.canv.setStrokeColor(ACCENT)
-        self.canv.setLineWidth(1)
-        self.canv.rect(0, 1, self.size, self.size, stroke=1, fill=0)
-
-
-def footer(canvas, doc):
-    canvas.saveState()
-    canvas.setFont("Helvetica", 8)
-    canvas.setFillColor(MUTED)
-    canvas.drawCentredString(letter[0] / 2, 0.5 * inch, f"Page {doc.page}")
-    canvas.restoreState()
-
-
 def render(p: dict, path: Path) -> None:
+    th = design.Theme(p["title"], p.get("subtitle", ""), p.get("intro", ""))
+    icons = design.pick_icons([str(sec["heading"]) for sec in p["sections"]])
     base = getSampleStyleSheet()
-    title = ParagraphStyle("T", parent=base["Title"], fontName="Helvetica-Bold",
-                           fontSize=28, leading=32, textColor=ACCENT, alignment=0)
-    sub = ParagraphStyle("S", parent=base["Normal"], fontSize=13, leading=17,
-                         textColor=MUTED, spaceAfter=14)
-    h = ParagraphStyle("H", parent=base["Heading2"], fontName="Helvetica-Bold",
-                       fontSize=16, textColor=ACCENT, spaceBefore=14, spaceAfter=4)
-    body = ParagraphStyle("B", parent=base["Normal"], fontSize=11, leading=15,
-                          spaceAfter=6)
-    item = ParagraphStyle("I", parent=body, spaceAfter=0)
+    intro = ParagraphStyle("In", parent=base["Normal"], fontSize=11.5, leading=17,
+                           textColor=design.INK, spaceAfter=12)
+    h2 = ParagraphStyle("H2", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=14,
+                        textColor=th.primary, spaceBefore=14, spaceAfter=8)
+    body = ParagraphStyle("B", parent=base["Normal"], fontName="Helvetica-Oblique", fontSize=10.5,
+                          leading=14, textColor=design.MUTED, spaceBefore=6, spaceAfter=4,
+                          leftIndent=4)
+    item = ParagraphStyle("I", parent=base["Normal"], fontSize=11, leading=14.5,
+                          textColor=design.INK)
+    close = ParagraphStyle("C", parent=item, fontSize=11, leading=15.5)
+    small = ParagraphStyle("D", parent=item, fontSize=8, leading=11, textColor=design.MUTED,
+                           spaceBefore=14)
 
-    doc = SimpleDocTemplate(str(path), pagesize=letter, leftMargin=inch,
-                            rightMargin=inch, topMargin=inch, bottomMargin=inch,
-                            title=p["title"], author="")
-    story = [Paragraph(clean(p["title"]), title),
-             Paragraph(clean(p["subtitle"]), sub),
-             Paragraph(clean(p["intro"]), body), Spacer(1, 6)]
+    doc = design.make_doc(path, p["title"], th, p.get("subtitle", ""))
+    n_items = sum(len(sec["checklist"]) for sec in p["sections"])
+    half = design.CONTENT_W / 2
+    inside = [[design.InsideRow(i + 1, sec["heading"], icons[i], th, half - 10)
+               for i, sec in enumerate(p["sections"][k:k + 2], start=k)]
+              for k in range(0, len(p["sections"]), 2)]
+    for row in inside:
+        row += [""] * (2 - len(row))
+    inside_table = Table(inside, colWidths=[half, half])
+    inside_table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                                      ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                                      ("TOPPADDING", (0, 0), (-1, -1), 1),
+                                      ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+    story = [NextPageTemplate("later"),
+             Paragraph(clean(p["intro"]), intro), Spacer(1, 4),
+             design.Pills([(str(n_items), "checklist items"),
+                           (str(len(p["sections"])), "sections"),
+                           ("PDF", f"{th.paper}, print and tick")], th),
+             Paragraph("What is inside", h2), inside_table,
+             KeepTogether([
+                 Paragraph("How to use it", h2),
+                 design.Steps([("clipboard", "Print it", f"Use {th.paper} paper, at home or at a print shop."),
+                               ("check", "Tick as you go", "Tick each box when the task is done."),
+                               ("star", "Make it yours", "Skip what does not apply and add your own notes.")], th)])]
 
-    for s in p["sections"]:
-        block = [Paragraph(clean(s["heading"]), h), Paragraph(clean(s["body"]), body)]
-        rows = [[Box(), Paragraph(clean(t), item)] for t in s["checklist"]]
-        table = Table(rows, colWidths=[0.3 * inch, 5.7 * inch])
+    for i, sec in enumerate(p["sections"]):
+        rows = [[design.Box(th), Paragraph(clean(t), item)] for t in sec["checklist"]]
+        table = Table(rows, colWidths=[0.36 * inch, design.CONTENT_W - 0.36 * inch])
         table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                   ("ROWBACKGROUNDS", (0, 0), (-1, -1), [colors.white, th.tint]),
+                                   ("LEFTPADDING", (0, 0), (0, -1), 9),
                                    ("TOPPADDING", (0, 0), (-1, -1), 4),
                                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
-        block.append(table)
-        story.append(KeepTogether(block))
+        story.append(KeepTogether([
+            design.SectionHeader(i + 1, sec["heading"], len(sec["checklist"]), icons[i], th),
+            Paragraph(clean(sec["body"]), body), table, Spacer(1, 8)]))
 
-    small = ParagraphStyle("D", parent=body, fontSize=8.5, leading=11, textColor=MUTED,
-                           spaceBefore=10)
-    story += [Spacer(1, 14), Paragraph(clean(p["closing"]), body),
+    story += [Spacer(1, 6), design.Callout(Paragraph(clean(p["closing"]), close), th),
               Paragraph(clean(DISCLAIMER), small)]
-    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    doc.build(story)
 
 
 def main() -> None:

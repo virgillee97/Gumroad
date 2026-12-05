@@ -455,19 +455,103 @@ class NotifyTests(unittest.TestCase):
         self.assertIn("PASSED 4.2", text)
 
 
+class DesignTests(unittest.TestCase):
+    PRODUCT = {"title": "Canadian Renter Winter Guide", "subtitle": "Heating, drafts and pipes",
+               "intro": "Intro text.", "closing": "Well done.",
+               "sections": [{"heading": "Preventing Frozen Pipes", "body": "Body.",
+                             "checklist": ["Do the first thing", "Do the second thing"]},
+                            {"heading": "Heating Systems and Radiators", "body": "Body.",
+                             "checklist": ["Check the thermostat"]}]}
+
+    def test_theme_follows_the_words(self):
+        import design
+        self.assertEqual(design.Theme("Winter Storm Guide").name, "winter")
+        self.assertEqual(design.Theme("Monthly Budget Reset").name, "money")
+        self.assertEqual(design.Theme("Canadian Relocation Checklist").name, "moving")
+        self.assertEqual(design.Theme("Something else entirely").name, "home")
+
+    def test_icons_fit_the_heading_and_avoid_repeats(self):
+        import design
+        self.assertEqual(design.pick_icons(["Preventing Frozen Pipes", "Heating Systems"]),
+                         ["drop", "flame"])
+        icons = design.pick_icons(["Misc one", "Misc two", "Misc three", "Pipes", "Pipes again"])
+        self.assertEqual(len(icons), 5)
+        self.assertEqual(len(set(icons[:3])), 3)  # no repeats while fallbacks last
+
+    def test_every_icon_draws(self):
+        import design
+        from reportlab.pdfgen import canvas
+        import io
+        c = canvas.Canvas(io.BytesIO())
+        for name in design.GLYPHS:
+            design.draw_icon(c, name, 50, 50, 20, design.colors.black, badge=design.colors.white)
+
+    def test_paper_follows_the_place(self):
+        import design
+        self.assertEqual(design.paper_for("Moving to Sydney, Australia")[1], "A4")
+        self.assertEqual(design.paper_for("Flat Move-In Checklist for the UK")[1], "A4")
+        self.assertEqual(design.paper_for("Canadian Renter Winter Guide")[1], "US Letter")
+        self.assertEqual(design.paper_for("Moving checklist, Canada and the UK")[1], "US Letter")
+        self.assertEqual(design.paper_for("A checklist with no place")[1], "US Letter")
+        self.assertEqual(design.product_paper({"title": "Dublin Move-In Checklist"}), "A4")
+        self.assertEqual(design.paper_for("Indiana winter home prep")[1], "US Letter")
+        self.assertEqual(design.paper_for("Toronto and London moving tips")[1], "US Letter")
+
+    def test_render_uses_the_papers_page_size(self):
+        import tempfile
+        product = json.loads(json.dumps(self.PRODUCT))
+        product["title"] = "UK Flat Winter Guide"
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "x.pdf"
+            gp.render(product, out)
+            self.assertIn(b"595.27", out.read_bytes())  # A4 width in points
+
+    def test_store_cover_is_made_from_the_pdf(self):
+        import shutil
+        import tempfile
+        import design
+        if not shutil.which("pdftoppm"):
+            self.skipTest("pdftoppm not installed")
+        with tempfile.TemporaryDirectory() as d:
+            pdf = Path(d) / "x.pdf"
+            gp.render(self.PRODUCT, pdf)
+            (Path(d) / "x.json").write_text(json.dumps(self.PRODUCT), encoding="utf-8")
+            design.make_cover(pdf, Path(d) / "x.cover.png")
+            png = (Path(d) / "x.cover.png").read_bytes()
+        self.assertTrue(png.startswith(b"\x89PNG"))
+        self.assertGreater(len(png), 10000)
+
+    def test_render_makes_a_pdf_even_with_odd_text(self):
+        import tempfile
+        product = json.loads(json.dumps(self.PRODUCT))
+        product["title"] = "A very long title " * 6 + "☃ snowman"
+        product["sections"][0]["heading"] = "An extremely long section heading " * 3
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "x.pdf"
+            gp.render(product, out)
+            data = out.read_bytes()
+        self.assertTrue(data.startswith(b"%PDF"))
+        self.assertGreater(len(data), 5000)
+
+
 class PricingTests(unittest.TestCase):
     def test_recommend_uses_median_with_undercut(self):
         r = pricing.recommend([499, 799, 999, 1200], 36)
-        self.assertEqual(r["price_cents"], 799)  # median 899 * 0.9 -> 799 point
+        self.assertEqual(r["price_cents"], 299)  # median 899 * 0.9 -> nearest allowed point is the top one
         self.assertIn("4 comparables", r["basis"])
 
     def test_outliers_and_free_are_ignored(self):
         self.assertEqual(pricing.recommend([0, 0, 9900, 12000, 700], 36)["comparables"], 1)
 
     def test_few_comparables_use_size_fallback(self):
-        self.assertEqual(pricing.recommend([], 20)["price_cents"], 499)
-        self.assertEqual(pricing.recommend([500], 40)["price_cents"], 699)
-        self.assertEqual(pricing.recommend([], 60)["price_cents"], 799)
+        self.assertEqual(pricing.recommend([], 20)["price_cents"], 199)
+        self.assertEqual(pricing.recommend([500], 40)["price_cents"], 299)
+        self.assertEqual(pricing.recommend([], 60)["price_cents"], 299)
+        self.assertEqual(pricing.recommend([], 40, pages=4)["price_cents"], 199)  # short PDF
+        self.assertEqual(pricing.recommend([], 42, pages=6)["price_cents"], 299)
+
+    def test_only_two_price_points(self):
+        self.assertEqual(pricing.POINTS, [199, 299])
 
     def test_price_stays_on_allowed_points(self):
         for prices in ([150, 160, 170], [4900, 4800, 4700], [350, 360, 1000]):
@@ -476,7 +560,7 @@ class PricingTests(unittest.TestCase):
     def test_size_nudges(self):
         base = pricing.recommend([699, 699, 699], 36)["price_cents"]
         self.assertLess(pricing.recommend([699, 699, 699], 20)["price_cents"], base)
-        self.assertGreater(pricing.recommend([699, 699, 699], 64)["price_cents"], base)
+        self.assertEqual(pricing.recommend([699, 699, 699], 64)["price_cents"], 299)  # ceiling
 
     def test_short_pdf_is_priced_one_point_lower(self):
         full = pricing.recommend([995, 995, 995], 36)["price_cents"]
@@ -485,13 +569,13 @@ class PricingTests(unittest.TestCase):
         self.assertEqual(pricing.recommend([995, 995, 995], 36, pages=0)["price_cents"], full)
 
     def test_review_needs_data_and_moves_one_step(self):
-        self.assertEqual(pricing.review(699, 50, 0, 30)["change"], "none")   # too few views
-        self.assertEqual(pricing.review(699, 500, 0, 7)["change"], "none")   # too soon
-        self.assertEqual(pricing.review(699, 140, 0, 20)["price_cents"], 599)
-        self.assertEqual(pricing.review(699, 140, 14, 20)["price_cents"], 799)
-        self.assertEqual(pricing.review(699, 140, 5, 20)["change"], "none")
-        self.assertEqual(pricing.review(299, 140, 0, 20)["price_cents"], 299)  # floor
-        self.assertEqual(pricing.review(1499, 100, 50, 20)["price_cents"], 1499)  # ceiling
+        self.assertEqual(pricing.review(299, 50, 0, 30)["change"], "none")   # too few views
+        self.assertEqual(pricing.review(299, 500, 0, 7)["change"], "none")   # too soon
+        self.assertEqual(pricing.review(299, 140, 0, 20)["price_cents"], 199)
+        self.assertEqual(pricing.review(199, 140, 14, 20)["price_cents"], 299)
+        self.assertEqual(pricing.review(299, 140, 5, 20)["change"], "none")
+        self.assertEqual(pricing.review(199, 140, 0, 20)["price_cents"], 199)  # floor
+        self.assertEqual(pricing.review(299, 100, 50, 20)["price_cents"], 299)  # ceiling
 
 
 if __name__ == "__main__":

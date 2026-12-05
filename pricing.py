@@ -3,14 +3,14 @@
 
 The routine collects comparable prices with Gumroad's search_products, then runs:
   python pricing.py recommend --items 36 --pages 4 --prices 499 799 999 1200
-  python pricing.py review --price 699 --views 140 --sales 0 --days 20
+  python pricing.py review --price 299 --views 140 --sales 0 --days 20
 Prices are cents in the store currency. Stdlib only.
 """
 import argparse
 import json
 import statistics
 
-POINTS = [299, 399, 499, 599, 699, 799, 999, 1299, 1499]  # allowed price points
+POINTS = [199, 299]  # owner's rule: every product is CA$1.99 or CA$2.99
 MIN_COMPARABLES = 3
 UNDERCUT = 0.9          # a new seller with no reviews prices a little under the market
 COMPARABLE_RANGE = (100, 5000)  # ignore free listings and big premium bundles
@@ -28,14 +28,15 @@ def step(price: int, direction: int) -> int:
     return POINTS[max(0, min(len(POINTS) - 1, i))]
 
 
-def fallback(items: int) -> int:
-    return 499 if items < 30 else 699 if items < 50 else 799
+def fallback(items: int, pages: int = 0) -> int:
+    small = items < 30 or 0 < pages <= SMALL_PAGES
+    return POINTS[0] if small else POINTS[-1]
 
 
 def recommend(prices: list, items: int, pages: int = 0) -> dict:
     comps = [p for p in prices if COMPARABLE_RANGE[0] <= p <= COMPARABLE_RANGE[1]]
     if len(comps) < MIN_COMPARABLES:
-        return {"price_cents": fallback(items), "basis": "fallback (too few comparables)",
+        return {"price_cents": fallback(items, pages), "basis": "fallback (too few comparables)",
                 "comparables": len(comps)}
     median = statistics.median(comps)
     price = snap(median * UNDERCUT)

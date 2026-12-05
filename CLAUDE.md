@@ -14,20 +14,23 @@
 ## Status
 - Pipeline runs end to end (one Actions run made 3 PDFs from placeholder topics). The owner's manual review scored those drafts 6-7/10: duplicate items, advice lines that aren't tasks, US-only terms with no country stated, missing key items, thin depth.
 - Done: quality gate (`qa.py`, merged in PR #1); listing text (`listing.py`, PR #2).
-- Done: weekly cover image (PDF page 1 via poppler); `research.py` refills the topic queue from `niche.txt` into `topics_auto.txt`; `GUMROAD_TASK.md`, a scheduled Claude task that drafts products on Gumroad and posts a weekly publish report as a GitHub issue. The owner publishes by hand; automation never publishes.
-- Not done: marketing. No revenue yet. First Gumroad draft: Canadian Relocation Checklist.
+- Done: weekly cover image (PDF page 1 via poppler); `research.py` refills the topic queue from `niche.txt` into `topics_auto.txt`; `GUMROAD_TASK.md`, the weekly Claude task that drafts products on Gumroad and posts a publish report as a GitHub issue. It runs from the owner's chat when they say "run the weekly task" (see below). The owner publishes by hand; automation never publishes.
+- Not done: marketing. No revenue yet, nothing published. Gumroad drafts (2026-12-05): Canadian Relocation Checklist (CA$1.99, audit FAILED, do not publish) and Canadian Renter Winter Guide (CA$2.99, audit passed, 4.4; review verdict Hold: baseboard-heater cleaning item needs "switch off and let cool", about 6 filler "check your lease" items).
+- Scheduled routine "Gumroad" (Mondays) is turned off: scheduled routines get no repo or GitHub access (no `add_repo`, invalid token, no repo option in the app), and its read-only fallback cannot fetch `pricing.py` verbatim. The owner chose to run the weekly task from this chat instead: on "run the weekly task", follow `GUMROAD_TASK.md`, post the report issue, update this Status and the memory notes.
 - The QA judge and listing prompts have only been tested with a fake LLM, never the real Gemini API.
 
 ## Repo map
 - `generate_product.py`: Gemini call (`call_llm`, env `GEMINI_MODEL`, default `gemini-3.5-flash-lite`), `ask()` (all LLM calls; sleeps `SLEEP_SECONDS`, default 15), `validate()`, PDF render.
 - `qa.py`: rule checks, LLM judge, one revision pass. Pass = average >= `QA_MIN_OVERALL` (3.8), accuracy_safety >= 4, no score < 3, <= 2 rule problems. API/JSON errors raise `QAError` (fail closed, retried next run, not recorded); real rejections go in `state.json["rejected"]`.
+- Topics are not limited to Canada: `niche.txt` covers renters and movers in any country or city. A product names its place, uses that place's words and units, and is laid out on A4 (US Letter for the US and Canada or when no place is named).
+- `design.py`: how the PDFs look. Colour theme and section icons are picked from the title and headings; icons, cover hero and page furniture are all drawn with ReportLab (no image files, no new dependency). Page 1 is a cover page. `design.make_cover` also makes the landscape 1280x720 store cover (`<name>.cover.png`: title, facts and two real pages of the PDF).
 - `listing.py`: store listing (`.listing.md`) per published product; best effort.
 - `weekly_run.py`: batch runner (`PRODUCTS_PER_RUN`=3); writes `state.json`, `digest.md` (`PASSED` / `REJECTED` / `ERROR (will retry)`).
 - `.github/workflows/weekly.yml`: Mondays 14:00 UTC plus manual run; secret `GEMINI_API_KEY`.
 - `test_qa.py`: offline fake-LLM tests. Run `python test_qa.py`.
-- `GUMROAD_TASK.md`: procedure for the scheduled Claude task that creates Gumroad drafts and proposes improvements.
+- `GUMROAD_TASK.md`: procedure for the weekly Claude task (run from the owner's chat) that creates Gumroad drafts and proposes improvements.
 - `research.py`, `niche.txt`, `topics_auto.txt`: automatic topic research. `topics.txt` stays human-curated.
 - `lessons.py`, `history.json`, `lessons.txt`: automatic learning loop. Judge complaints from first drafts are condensed weekly into <= 8 writing lessons that go into the writing prompt (data only). `qa.CANARY` is a deliberately bad product the judge must reject each run, or nothing is published (set `QA_CALIBRATE=0` to skip, tests do).
 - Compliance: `qa.audit_gate()` (compliance reviewer LLM) fails any law, deadline or fee claim and any advice risk, with one rewrite; `qa.legal_problems()` flags legal wording; every PDF carries a general-information disclaimer; old products get an audit backlog pass. The routine's report marks a product Ready only after the audit, its own review and official-source checks (see `GUMROAD_TASK.md`).
-- `pricing.py`: price recommendation from comparable Gumroad listings (median, 10% undercut, snapped to price points CA$2.99-14.99, size-based fallback) and a cautious price review from views and sales. The routine does the research; the script does the arithmetic.
+- `pricing.py`: price recommendation from comparable Gumroad listings (median, 10% undercut, snapped to the only two price points the owner allows, CA$1.99 and CA$2.99; size-based fallback) and a cautious price review from views and sales. The routine does the research; the script does the arithmetic.
 - `notify.py`: Discord reports through an incoming webhook (secret `DISCORD_WEBHOOK_URL`, never committed or printed). The weekly run posts its digest lines; `.github/workflows/report-to-discord.yml` forwards the owner's `Publish report` issues. No secret means no message; a Discord failure never breaks a run.
