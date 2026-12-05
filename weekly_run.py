@@ -103,6 +103,31 @@ def save_cover(path: Path) -> bool:
         return False
 
 
+def audit_backlog(limit: int = 3) -> list:
+    """Audit passed products made before the audit existed (verdict only, no rewrite)."""
+    lines = []
+    for qa_path in sorted(gp.OUT_DIR.glob("*.qa.json")):
+        if len(lines) >= limit:
+            break
+        report = json.loads(qa_path.read_text(encoding="utf-8"))
+        name = qa_path.name[:-len(".qa.json")]
+        prod_path = gp.OUT_DIR / f"{name}.json"
+        if report.get("status") != "passed" or "audit" in report or not prod_path.exists():
+            continue
+        try:
+            product = json.loads(prod_path.read_text(encoding="utf-8"))
+            report["audit"] = {**qa.audit(product, name.replace("-", " ")), "revised": False}
+        except Exception as exc:
+            print(f"  backlog audit of {name} failed ({exc}); will retry")
+            lines.append(f"- AUDIT ERROR (will retry) | {name}")
+            continue
+        qa_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        a = report["audit"]
+        lines.append(f"- AUDIT {'PASSED' if a['passed'] else 'FAILED'} | {name}"
+                     + ("" if a["passed"] else f" | {'; '.join(a['problems'][:3])}"))
+    return lines
+
+
 def save_rejected(product: dict, report: dict) -> None:
     """Keep the verdict of a rejected product for review (no PDF is made)."""
     d = gp.OUT_DIR / "rejected"
@@ -142,6 +167,11 @@ def main() -> None:
             if product is None:
                 raise qa.QAError("generation failed after repeated attempts")
             product, report = qa.gate(product, topic)  # QAError = fail closed
+            if report["status"] == "passed":  # compliance audit: laws, deadlines, fees, advice
+                product, report["audit"] = qa.audit_gate(product, topic)
+                if not report["audit"]["passed"]:
+                    report["status"] = "rejected"
+                    report["judge_problems"] = report["audit"]["problems"] + report["judge_problems"]
         except Exception as exc:  # judge outage, bad JSON, anything unexpected
             print(f"  ERROR, nothing published, will retry next run: {exc}")
             errors += 1
@@ -168,6 +198,7 @@ def main() -> None:
                          f" | {topic}")
         STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
+    lines += audit_backlog()
     if items:
         lessons.record(stamp, items)
         n = lessons.refresh()

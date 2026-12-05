@@ -27,3 +27,4 @@
 - `GUMROAD_TASK.md`: procedure for the scheduled Claude task that creates Gumroad drafts and proposes improvements.
 - `research.py`, `niche.txt`, `topics_auto.txt`: automatic topic research. `topics.txt` stays human-curated.
 - `lessons.py`, `history.json`, `lessons.txt`: automatic learning loop. Judge complaints from first drafts are condensed weekly into <= 8 writing lessons that go into the writing prompt (data only). `qa.CANARY` is a deliberately bad product the judge must reject each run, or nothing is published (set `QA_CALIBRATE=0` to skip, tests do).
+- Compliance: `qa.audit_gate()` (compliance reviewer LLM) fails any law, deadline or fee claim and any advice risk, with one rewrite; `qa.legal_problems()` flags legal wording; every PDF carries a general-information disclaimer; old products get an audit backlog pass. Publishing needs the audit, the routine's own review and official-source checks (see `GUMROAD_TASK.md`).

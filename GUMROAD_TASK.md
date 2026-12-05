@@ -18,14 +18,21 @@ Run by a scheduled Claude session every Monday after the 14:00 UTC workflow. It 
 7. Market check: search_products for the niche in `niche.txt` (prices, what sells). Add get_analytics and get_sales_totals if there is data; say plainly when there is none.
 8. Report in a few plain lines: drafts made, products published, skipped and why, rejections and top reasons, market notes.
 
+## Pre-publish checks (always, for every candidate, even when the owner will publish by hand)
+1. Pipeline checks: the `.qa.json` must show overall >= 4.0 and an `audit` block with `passed: true`. A missing `audit` block means not checked yet: report it as "audit pending" and do not publish.
+2. Your own review: read the whole `output/<name>.json` as a second, independent reviewer. Look for factual errors, unsafe advice, claims about laws, deadlines, fees or amounts, jurisdiction mix-ups (for example US terms in a Canadian product), thin or repetitive sections, and promises in the title that the content does not deliver.
+3. Official-source check: for each claim in `audit.claims` (government processes, agencies), search official sources only (government of Canada and provincial or city sites) and confirm it. Mark each confirmed, wrong, or not found. If web tools are not available, mark every claim "not verified".
+4. Put the verdict (pass or hold, with reasons) in the report for every candidate, so the owner sees it before publishing by hand.
+
 ## Publishing rules
 Publish a draft with publish_product only if ALL hold:
+- All pre-publish checks above pass: no claim is wrong or not verified, and your own review found nothing.
 - The store already has at least 3 published products (the owner publishes the first 3 by hand).
 - No file named `PAUSE` exists in the repo root (the owner's kill switch).
 - Its `.qa.json` has overall >= 4.2, accuracy_safety >= 4, no rule problems, and `sensitive` is false (a missing `sensitive` key counts as true).
 - It has its PDF and a cover attached.
 - Fewer than 2 products have been published in this run.
-Otherwise leave it as a draft and say which rule held it back.
+Otherwise leave it as a draft and say which rule held it back. A failed check never gets overridden, and none of this is legal advice or a guarantee: the owner stays responsible for what is sold.
 
 ## Improvement loop
 Two layers. The workflow improves itself by data only (no review needed): it logs what the editor said in `history.json`, rewrites `lessons.txt` (at most 8 writing instructions added to the writing prompt) each run, and refuses to publish if the judge passes the built-in bad canary product.

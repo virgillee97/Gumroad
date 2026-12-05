@@ -41,6 +41,9 @@ Return ONLY JSON with this exact shape:
 Rules: 5-7 sections, 5-8 checklist items each, specific and actionable, no filler,
 no emojis, plain text only."""
 
+DISCLAIMER = ("General information only, not legal, financial or medical advice. Rules, "
+              "deadlines and fees differ by place and change over time; confirm details "
+              "with official sources.")
 LESSONS = Path("lessons.txt")
 
 
@@ -192,7 +195,10 @@ def render(p: dict, path: Path) -> None:
         block.append(table)
         story.append(KeepTogether(block))
 
-    story += [Spacer(1, 14), Paragraph(clean(p["closing"]), body)]
+    small = ParagraphStyle("D", parent=body, fontSize=8.5, leading=11, textColor=MUTED,
+                           spaceBefore=10)
+    story += [Spacer(1, 14), Paragraph(clean(p["closing"]), body),
+              Paragraph(clean(DISCLAIMER), small)]
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 
