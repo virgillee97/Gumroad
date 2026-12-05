@@ -8,6 +8,7 @@
 - $0 budget: free tiers only (GitHub Actions, Gemini free model). No paid services, no new dependencies beyond reportlab (stdlib otherwise).
 - Minimal human involvement, but fail safe: generic AI output doesn't sell and marketplaces restrict mass-produced listings, so quality matters more than volume.
 - Keep the LLM provider behind one function (`call_llm`, reached only through `ask()`) so it can be swapped.
+- Never loosen the compliance audit or the legal-wording rule, and never propose it. Owner's standing rule: no product may contain content that breaks the law, could hurt people, or could violate human rights (the audit's `harm_risks`); a low pass rate is accepted. Raise yield only by improving what is written (prompts, niche, topics).
 - Never commit secrets. Leave `topics.txt` alone unless asked. Work on a branch and open a PR; never push to `main`.
 
 ## Status

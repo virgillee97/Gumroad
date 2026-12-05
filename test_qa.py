@@ -60,9 +60,11 @@ LISTING = {"title": "Road Trip Packing Checklist", "short_description": "Printab
 
 
 CLEAN_AUDIT = {"claims": [{"text": "Update your address with Canada Post", "type": "government_process",
-                           "needs_official_source": True}], "advice_risks": []}
+                           "needs_official_source": True}], "advice_risks": [], "harm_risks": []}
 LAW_AUDIT = {"claims": [{"text": "Landlords must return deposits in 15 days", "type": "deadline",
-                         "needs_official_source": True}], "advice_risks": []}
+                         "needs_official_source": True}], "advice_risks": [], "harm_risks": []}
+HARM_AUDIT = {"claims": [], "advice_risks": [],
+              "harm_risks": ["Explains how to track a roommate's phone without telling them"]}
 
 
 class Fake:
@@ -212,6 +214,36 @@ class T(unittest.TestCase):
         self.assertIn("REJECTED", dg)
         self.assertIn("deadline claim", dg)
         self.assertFalse(any(x.endswith(".pdf") for x in files))
+
+    def test_harm_risk_is_rejected_without_pdf(self):
+        f = Fake([product()], [GOOD], [product()], audits=[HARM_AUDIT])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(st, {"done": [], "rejected": [TOPIC]})
+        self.assertIn("harm risk", dg)
+        self.assertFalse(any(x.endswith(".pdf") for x in files))
+
+    def test_audit_missing_harm_key_fails_closed(self):
+        f = Fake([product()], [GOOD], audits=[{"claims": [], "advice_risks": []}])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("ERROR (will retry)", dg)
+        self.assertIsNone(st)
+
+    def test_backlog_reaudits_old_version_passes_only(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("output").mkdir()
+        for name, audit in (("a", {"passed": True, "claims": [], "problems": []}),
+                            ("b", {"passed": False, "claims": [], "problems": ["x"]}),
+                            ("c", {"passed": True, "claims": [], "problems": [], "version": qa.AUDIT_VERSION})):
+            Path(f"output/{name}.json").write_text(json.dumps(product()))
+            Path(f"output/{name}.qa.json").write_text(json.dumps(
+                {"status": "passed", "audit": audit}))
+        gp.call_llm = Fake([product()], [GOOD], audits=[HARM_AUDIT])
+        lines = wr.audit_backlog()
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(lines[0].startswith("- AUDIT FAILED | a"))
 
     def test_audit_outage_publishes_nothing(self):
         f = Fake([product()], [GOOD], audits=[RuntimeError("503")])
