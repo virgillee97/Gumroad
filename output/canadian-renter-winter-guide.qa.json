@@ -39,7 +39,7 @@
     ]
   },
   "sensitive": false,
-  "audit": {
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -76,5 +76,15 @@
       "advice risk: Provides instructions on handling heating units, electrical panels, and emergency water shut-off valves, which could pose safety hazards or risk property damage if performed incorrectly by tenants.",
       "advice risk: Mentions legal compliance and rights under provincial residential tenancy acts, which may be construed as legal advice."
     ]
+  },
+  "manual_edit": {
+    "date": "2026-12-05",
+    "by": "owner request",
+    "changes": [
+      "heater cleaning step now says switch off and let cool first",
+      "six vague 'check your lease or official sources' lines replaced with concrete tasks",
+      "report lines say 'in writing' instead of 'official channels'"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the weekly audit backlog re-audits this product. Not Ready until it passes."
   }
 }
