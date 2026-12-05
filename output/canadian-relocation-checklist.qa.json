@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The subtitle and intro explicitly promise health card coverage details, but the checklist lacks a specific warning about the exact waiting period duration (typically 3 months) in the health card section itself.",
+    "Vehicle inspection requirements vary wildly by province (e.g., passing safety checks), but the item 'Have your vehicle inspected if required' is too vague and should prompt checking specific provincial safety certificate rules.",
+    "Financial institution updates omit specific mentions of updating beneficiary designations on registered accounts (like RRSPs/TFSAs) which can be legally impacted by a provincial move.",
+    "Pets section mentions updating licenses but lacks a warning about municipal licensing deadlines or rabies vaccination certificate requirements usually mandated by Canadian cities."
+  ]
+}

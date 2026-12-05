@@ -1,0 +1,80 @@
+{
+  "title": "Canadian Relocation Checklist",
+  "subtitle": "Your Practical Guide to Address Changes, Healthcare, and Utilities",
+  "intro": "Moving to a new city in Canada requires updating various government documents, setting up essential services, and transferring healthcare coverage. Use this step-by-step checklist to ensure a seamless transition and avoid service interruptions.",
+  "sections": [
+    {
+      "heading": "Federal and Provincial Address Updates",
+      "body": "Update your address with government agencies immediately upon arrival to ensure you do not miss tax documents, benefit payments, or voting information.",
+      "checklist": [
+        "Log into your Canada Revenue Agency My Account to update your mailing address.",
+        "Update your address with Service Canada for Employment Insurance, Old Age Security, or Canada Pension Plan.",
+        "File a change of address with Canada Post to forward your mail for at least six months.",
+        "Update your address on your provincial tax file if applicable.",
+        "Notify Elections Canada online or by mail to update your voter registration.",
+        "Update your address with Immigration, Refugees and Citizenship Canada if you are a permanent resident."
+      ]
+    },
+    {
+      "heading": "Provincial Health Insurance Transfer",
+      "body": "Canada's healthcare is provincially managed. You must apply for the health insurance plan of your new province, noting that there is typically a three-month waiting period covered by your previous province.",
+      "checklist": [
+        "Contact your previous province's health ministry to inform them of your move and check coverage continuity.",
+        "Gather required proof of residency documents, such as a lease agreement, utility bill, and job letter.",
+        "Complete the application form for your new province's health insurance plan.",
+        "Submit your health card application in person at a provincial service center or online.",
+        "Destroy your old provincial health card once the new one is received.",
+        "Research and select a new family doctor or primary care clinic in your new city."
+      ]
+    },
+    {
+      "heading": "Driver's License and Vehicle Registration",
+      "body": "Provinces have strict legal deadlines, usually ranging from 30 to 90 days, for exchanging your out-of-province driver's license and registering your vehicle.",
+      "checklist": [
+        "Book an appointment with the provincial motor vehicle licensing office.",
+        "Bring your current driver's license, passport, and secondary identification.",
+        "Surrender your old driver's license when applying for the new provincial license.",
+        "Have your vehicle inspected if required by your new province of residence.",
+        "Update your vehicle registration and obtain new license plates.",
+        "Contact your auto insurance provider to update your policy for the new address and postal code."
+      ]
+    },
+    {
+      "heading": "Utilities and Home Services Setup",
+      "body": "Arrange for electricity, water, gas, and internet services to be disconnected at your old home and activated at your new property before your moving date.",
+      "checklist": [
+        "Contact the municipal utility or private provider to schedule electricity disconnection and connection.",
+        "Set up natural gas or home heating accounts in your name effective on your move-in date.",
+        "Arrange for municipal water and waste management billing if required for your property type.",
+        "Compare internet service providers in your new neighborhood and book an installation date.",
+        "Schedule television and home phone service installation if applicable.",
+        "Take meter readings on your moving day at both your old and new properties."
+      ]
+    },
+    {
+      "heading": "Financial Institutions and Insurance",
+      "body": "Protect your assets and ensure seamless banking by updating your coordinates with all financial service providers and insurance companies.",
+      "checklist": [
+        "Update your address on your primary banking mobile applications and online portals.",
+        "Order new credit and debit cards reflecting your updated billing address.",
+        "Notify your employer's payroll department of your new address and banking changes if necessary.",
+        "Transfer or update tenant, homeowners, or life insurance policies to your new address.",
+        "Update your address with any private investment, retirement account, or loan providers.",
+        "Notify subscription services, memberships, and online retail accounts of your address change."
+      ]
+    },
+    {
+      "heading": "Local Community and Municipal Services",
+      "body": "Establish your residency locally by registering for municipal services, updating pets, and finding community resources.",
+      "checklist": [
+        "Register for local municipal property tax accounts if you own your new home.",
+        "Update your pet licenses with the new city municipality or animal services department.",
+        "Sign up for a local public library card using your new proof of address.",
+        "Locate the nearest hospital, police station, and fire department in your neighborhood.",
+        "Find local community centers and recreational facilities for ongoing activities.",
+        "Research local waste collection schedules, recycling rules, and garbage bag limits."
+      ]
+    }
+  ],
+  "closing": "Keep all confirmation numbers, receipts, and new physical cards in a dedicated folder. Review this checklist periodically to ensure no administrative tasks were missed during your relocation."
+}

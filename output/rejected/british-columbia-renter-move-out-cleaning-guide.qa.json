@@ -1,0 +1,132 @@
+{
+  "product": {
+    "title": "British Columbia Renter Move-Out Cleaning Guide",
+    "subtitle": "A practical checklist to secure your full damage deposit return under the Residential Tenancy Act with mandatory legal steps",
+    "intro": "Under the British Columbia Residential Tenancy Act, landlords must return your security deposit within 15 days of receiving your forwarding address in writing, provided you complete the joint Condition Inspection Report. This guide covers legal deposit rules, strata requirements, and exact room-by-room cleaning standards to pass your final inspection.",
+    "sections": [
+      {
+        "heading": "General Living Areas and Bedrooms",
+        "body": "Clean all surfaces thoroughly, paying attention to often-overlooked areas like baseboards and light switches.",
+        "checklist": [
+          "Wash all walls and spot-clean scuff marks",
+          "Dust and wipe down baseboards and window sills",
+          "Clean interior window glass and tracks only",
+          "Wipe down all doors, door frames, and doorknobs",
+          "Clean light switches and electrical outlet covers",
+          "Dust and clean ceiling fans and light fixtures",
+          "Vacuum all carpets",
+          "Sweep and mop all hard surface floors"
+        ]
+      },
+      {
+        "heading": "Kitchen and Appliances",
+        "body": "The kitchen requires the most detailed cleaning. All appliances must be completely empty, defrosted, and spotless.",
+        "checklist": [
+          "Clean inside, outside, and behind the refrigerator and freezer",
+          "Degrease the stove top, burners, and range hood filter",
+          "Scrub inside and outside of the oven and broiler",
+          "Clean inside and outside of the dishwasher and filter",
+          "Wipe down the interior and exterior of all kitchen cabinets and drawers",
+          "Scrub and sanitize countertops and the kitchen sink",
+          "Descale and clean the faucet and sink drain",
+          "Take out all trash and wipe down the bins"
+        ]
+      },
+      {
+        "heading": "Bathrooms",
+        "body": "Remove all mold, mildew, soap scum, and hard water stains to meet landlord inspection standards.",
+        "checklist": [
+          "Scrub and sanitize the bathtub, shower walls, and glass doors",
+          "Clean and disinfect the toilet inside, outside, and behind",
+          "Wipe down and sanitize the bathroom sink and countertop",
+          "Clean the mirror and polish the bathroom fixtures",
+          "Scrub tile grout and remove any mold or mildew",
+          "Clean inside and outside of bathroom vanity cabinets and drawers",
+          "Wash bathroom floors and baseboards",
+          "Check and clean the exhaust fan cover"
+        ]
+      },
+      {
+        "heading": "Laundry Room and Utility Areas",
+        "body": "Ensure laundry appliances and utility spaces are free of lint, dust, and detergent buildup.",
+        "checklist": [
+          "Clean inside and outside of the washing machine drum and seal",
+          "Wipe down the exterior of the dryer and clean the lint trap",
+          "Clean behind the washer and dryer to remove dust and lint",
+          "Wipe down utility sink and surrounding walls",
+          "Clean water heater and furnace closet exterior surfaces",
+          "Sweep and mop the laundry room floor",
+          "Check for any left-over items in utility spaces",
+          "Ensure all laundry access panels are clean and secure"
+        ]
+      },
+      {
+        "heading": "Balconies, Patios, and Storage Lockers",
+        "body": "Outdoor spaces and assigned storage areas must be completely emptied and cleaned.",
+        "checklist": [
+          "Sweep balcony or patio floor to remove debris",
+          "Wipe down exterior railing and glass panels",
+          "Clean exterior light fixture on balcony",
+          "Empty and clean assigned storage locker completely",
+          "Remove all personal belongings, trash, and recycling",
+          "Ensure no items are left hanging over railings",
+          "Sweep out storage locker floor",
+          "Lock the storage locker in compliance with strata bylaws"
+        ]
+      },
+      {
+        "heading": "Final Move-Out Inspection and Legal Compliance",
+        "body": "Complete these final steps immediately before the scheduled move-out inspection with your landlord.",
+        "checklist": [
+          "Turn off all lights and close all windows",
+          "Lock all exterior doors and balcony doors",
+          "Gather all sets of keys, fobs, and garage door openers",
+          "Remove all personal garbage from the property",
+          "Ensure all light bulbs are working and replaced if burned out",
+          "Provide your forwarding address in writing to the landlord",
+          "Complete and sign the joint Condition Inspection Report",
+          "Take time-stamped move-out photos of every room"
+        ]
+      }
+    ],
+    "closing": "Complete the final condition inspection walk-through together with your landlord using the official Condition Inspection Report form, ensure both parties sign it, and provide your forwarding address in writing to start the mandatory 15-day timeline for your deposit return under the Residential Tenancy Act."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.2,
+  "scores": {
+    "specificity": 3,
+    "actionability": 4,
+    "accuracy_safety": 3,
+    "promise_delivered": 3,
+    "depth_uniqueness": 3
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The subtitle promises 'mandatory legal steps' for the Residential Tenancy Act, but the product lacks critical legal details such as the precise required format for providing a forwarding address in writing (e.g., email vs. registered mail vs. hand delivery rules under BC RTA), and the exact timeline penalties if the landlord fails to return the deposit within 15 days.",
+    "The instruction 'Clean inside, outside, and behind the refrigerator and freezer' in the kitchen section is unsafe or impractical without specifying that the appliance must be unplugged and defrosted safely well in advance to prevent water damage to floors.",
+    "The checklist item 'Wash all walls and spot-clean scuff marks' is too vague for a rental inspection; it should specify non-abrasive cleaning agents to avoid stripping flat or matte paint finishes common in BC rentals, which can lead to damage claims.",
+    "The item 'Clean interior window glass and tracks only' omits the exterior window cleaning rule, though many BC stratas or single-family rentals hold tenants responsible for accessible exterior windows or balcony glass.",
+    "The legal section lacks a critical safety step regarding dispute resolution: instructing the tenant what to do if the landlord refuses to sign the Condition Inspection Report or unlawfully withholds the deposit (e.g., filing a dispute resolution application through the BC Residential Tenancy Branch)."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.2,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "BC Residential Tenancy Act specifies that tenants are generally NOT responsible for filling small nail holes unless specified in a special term, or if the tenant caused damage beyond normal wear and tear; advising to patch all nail holes is legally inaccurate.",
+      "Cleaning inside and outside of all windows can be unsafe for tenants in multi-storey apartments or strata buildings where exterior windows are the responsibility of the strata corporation or landlord.",
+      "Steam cleaning carpets is only required by the RTA if specified in a pet clause or if the tenant caused extraordinary damage, not as a blanket requirement.",
+      "The subtitle and intro promise a guide to secure your 'full damage deposit return under the Residential Tenancy Act', but the content lacks critical legal details regarding the 15-day return timeline, the requirement for a joint Condition Inspection Report (Form K/RTB-27 equivalents), and landlord forwarding address requirements in writing.",
+      "Scores are lower for depth_uniqueness because standard cleaning checklists can apply anywhere, missing BC-specific nuances like strata bylaws or specific RTA deposit rules."
+    ]
+  }
+}

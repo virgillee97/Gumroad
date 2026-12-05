@@ -1,0 +1,138 @@
+{
+  "product": {
+    "title": "Ontario Tenant Move-In Inspection and Damage Guide",
+    "subtitle": "A Practical Checklist to Protect Your Last Month's Rent Deposit and Document Pre-Existing Damages",
+    "intro": "Under the Ontario Residential Tenancies Act, documenting the condition of your new apartment at move-in is critical. Use this room-by-room checklist within 7 days of receiving your keys to record all existing damage, protecting yourself against unfair claims or disputes at the Landlord and Tenant Board when you eventually move out.",
+    "sections": [
+      {
+        "heading": "General Preparation and Documentation Supplies",
+        "body": "Gather your tools before starting the walkthrough to ensure thorough and legally admissible evidence collection.",
+        "checklist": [
+          "Charge your smartphone fully and ensure adequate storage space for high-resolution photos and videos.",
+          "Print two physical copies of this checklist, one for your records and one to send to your landlord.",
+          "Bring a ruler, a coin for scale in close-up photos, a pen, and a notepad.",
+          "Verify the exact legal name and service address of the landlord listed on your lease agreement for official notices.",
+          "Test every electrical wall outlet by plugging in a phone charger or lamp to verify power.",
+          "Bring a flashlight to inspect dark corners, inside kitchen cabinets, and behind appliances.",
+          "Check that all keys provided open the main entrance, unit door, mailbox, and storage locker."
+        ]
+      },
+      {
+        "heading": "Kitchen Inspection",
+        "body": "Kitchens experience heavy wear and tear. Inspect all appliances, surfaces, and plumbing thoroughly for hidden issues.",
+        "checklist": [
+          "Test all stove burners, oven elements, and the broiler for proper heating function.",
+          "Run the kitchen exhaust fan and check the overhead light bulb.",
+          "Inspect the inside and outside of the refrigerator and freezer for cleanliness, door seals, and cooling.",
+          "Test the dishwasher through a short cycle to check for proper drainage and leaks underneath.",
+          "Turn on the kitchen faucet to check water pressure, hot water delivery, and inspect for leaks under the sink basin.",
+          "Examine countertops, backsplash, and cabinet interiors for stains, water damage, chips, or peeling laminate.",
+          "Photograph any surface scratches with a coin placed next to the damage to establish visual scale."
+        ]
+      },
+      {
+        "heading": "Bathroom Inspection",
+        "body": "Moisture is the primary concern in bathrooms. Check meticulously for mold, water damage, and plumbing failures.",
+        "checklist": [
+          "Flush the toilet multiple times to test flushing power, tank refill speed, and check for base leaks.",
+          "Turn on the shower and bathtub faucets, checking water temperature, pressure, and proper drainage.",
+          "Inspect the tub and sink caulking and grout lines for cracks, gaps, mold, or mildew.",
+          "Test the bathroom exhaust fan and ensure the wall switch operates it correctly.",
+          "Examine the vanity mirror, medicine cabinet, and storage shelves for rust, cracks, or water stains.",
+          "Check the condition of the bathroom door lock and ensure it engages smoothly.",
+          "Photograph any rust spots or cracked tiles with timestamp metadata enabled on your camera."
+        ]
+      },
+      {
+        "heading": "Living Room and Dining Areas",
+        "body": "Focus on flooring quality, wall conditions, window hardware, and electrical fixtures in common living spaces.",
+        "checklist": [
+          "Inspect hardwood, laminate, or carpeted floors for scratches, stains, burns, or loose boards.",
+          "Examine all walls and baseboards for scuffs, nail holes, cracks, or fresh paint touch-ups.",
+          "Test all light switches, dimmer switches, and overhead light fixtures.",
+          "Open and close all windows completely, checking for cracked glass, broken latches, and damaged screens.",
+          "Inspect window sills and frames for water stains, rot, or mold indicating past leaks.",
+          "Test baseboard heaters or radiators to ensure they are clean and unobstructed.",
+          "Take wide-angle photographs of every wall from corner to corner to document overall room condition."
+        ]
+      },
+      {
+        "heading": "Bedrooms and Hallways",
+        "body": "Verify the condition of doors, closets, and safety devices within all private sleeping areas and corridors.",
+        "checklist": [
+          "Check that all bedroom and closet doors open, close, and latch properly without dragging.",
+          "Inspect closet interiors, including shelving rods and floor conditions, for damage.",
+          "Test every electrical outlet and verify the presence of working cable or internet jacks if applicable.",
+          "Examine ceilings for water stains, peeling paint, or cracking drywall.",
+          "Test the smoke detector and carbon monoxide detector by pressing their test buttons.",
+          "Inspect flooring along baseboards and entry thresholds for wear and tear.",
+          "Photograph any closet door track damage or misaligned sliding mirror doors."
+        ]
+      },
+      {
+        "heading": "Exterior, Balcony, and Common Storage",
+        "body": "If your rental includes a balcony, parking spot, or storage locker, inspect these auxiliary spaces for security and damage.",
+        "checklist": [
+          "Inspect balcony concrete, railings, and dividers for rust, cracks, or structural issues.",
+          "Test the balcony door lock, weatherstripping, and screen door operation.",
+          "Check the assigned storage locker for dryness, secure doors, and any abandoned items.",
+          "Inspect the assigned parking space for oil stains, proper numbering, and easy access.",
+          "Check the building's main entry intercom system to ensure it connects to your phone.",
+          "Test the laundry room or washer and dryer units if located inside your unit or private utility closet.",
+          "Photograph any pre-existing exterior damage visible from your balcony or patio."
+        ]
+      },
+      {
+        "heading": "Final Submission and Record Keeping",
+        "body": "Complete the administrative steps required to legally bind your inspection report with your landlord.",
+        "checklist": [
+          "Compile all digital photos into a clearly labeled folder categorized by room name.",
+          "Send the completed inspection package and photo files within 7 days of moving in via registered mail, certified email, or a delivery method with a read receipt.",
+          "Request a written confirmation or reply from your landlord acknowledging receipt of the inspection report.",
+          "Save a backup copy of the delivery receipt, checklist, and photos in cloud storage or a dedicated folder.",
+          "Note the exact date, time, and delivery tracking number in your personal records for future reference.",
+          "Keep the physical checklist in a safe home file folder alongside your lease agreement."
+        ]
+      }
+    ],
+    "closing": "Once submitted, keep your copy of this inspection report, delivery receipts, and all dated photographs safely stored for the entire duration of your tenancy. When you eventually give notice to vacate, use this exact document as your baseline comparison during the final move-out inspection."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.8,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 3,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [
+    "item over 25 words [Final Submission and Record Keeping]: Send the completed inspection package and photo files within 7 days of moving in via registered mail, certified email, or a delivery method with a read receipt."
+  ],
+  "judge_problems": [
+    "The introduction and closing mention protecting the 'Last Month's Rent Deposit', but under the Ontario Residential Tenancies Act, the LMR deposit can only be applied to the last month of rent, not for damages. The checklist should clarify that documentation protects against general damage claims and Landboard disputes rather than direct deductions from the LMR deposit for damages.",
+    "Missing specific instruction to date-stamp or securely timestamp digital photos (e.g., using an app or writing metadata notes) to prove they were taken within the 7-day move-in window.",
+    "The checklist item 'Verify the exact legal name and service address of the landlord listed on your lease agreement' is a research task rather than an actionable physical inspection step, though acceptable as a document check."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.0,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 2,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "Subtitle error: Ontario does not have a security deposit system (except for rent deposits); it has a 'last month's rent deposit' which cannot be used for damage claims, making the mention of protecting a 'security deposit' legally inaccurate under the Ontario Residential Tenancies Act.",
+      "Timeline contradiction: The intro states to use the checklist within 48 hours, while Section 7 states to send the package within 7 days. This must be harmonized.",
+      "Missing critical legal step: Under Ontario law, tenants should send the inspection via registered mail, certified email, or a method with a read receipt to ensure a legally binding paper trail if a dispute arises at the Landlord and Tenant Board (LTB).",
+      "Lack of actionable photo specifics: The checklist prompts for photos in a few places, but does not provide a rigorous photo-logging system (e.g., placing a coin or ruler next to scratches to show scale, or timestamping metadata).",
+      "Omission of vital Ontario-specific notice rules: The checklist fails to mention noting the exact legal name and service address of the landlord on the lease, which is mandatory under Ontario's RTA for official notices."
+    ]
+  }
+}
