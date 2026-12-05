@@ -9,13 +9,14 @@ Usage:
   python generate_product.py --sample                 # no API key needed
   python generate_product.py --json product.json      # JSON written by Claude
   python generate_product.py --topic "weekly meal prep planner for new parents"
-      (needs GEMINI_API_KEY; model is set by GEMINI_MODEL, check the current free one)
+      (needs GEMINI_API_KEY; model is GEMINI_MODEL, default gemini-3.5-flash-lite)
 """
 import argparse
 import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -60,12 +61,20 @@ SAMPLE = {
 }
 
 
-# ---------- LLM step (swap this one function to change provider) ----------
+# ---------- LLM step: every call goes through ask(); swap call_llm to change provider ----------
+def ask(prompt: str) -> str:
+    """Single entry point for all LLM calls. Sleeps SLEEP_SECONDS after each call."""
+    try:
+        return call_llm(prompt)
+    finally:
+        time.sleep(float(os.environ.get("SLEEP_SECONDS") or 15))
+
+
 def call_llm(prompt: str) -> str:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         sys.exit("Set GEMINI_API_KEY, or use --json / --sample instead.")
-    model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
+    model = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
@@ -74,7 +83,11 @@ def call_llm(prompt: str) -> str:
         {"Content-Type": "application/json", "x-goog-api-key": key})
     with urllib.request.urlopen(req, timeout=120) as resp:
         data = json.load(resp)
-    return data["candidates"][0]["content"]["parts"][0]["text"]
+    parts = data["candidates"][0]["content"]["parts"]  # KeyError if blocked/empty
+    text = "".join(x.get("text", "") for x in parts if not x.get("thought"))
+    if not text.strip():
+        raise ValueError("empty LLM response")
+    return text
 
 
 def parse_json(text: str) -> dict:
@@ -84,19 +97,30 @@ def parse_json(text: str) -> dict:
 
 # ---------- Validation (cheap automatic gate before rendering) ----------
 def validate(p: dict) -> list:
+    if not isinstance(p, dict):
+        return ["response is not a JSON object"]
     problems = []
     for k in ("title", "subtitle", "intro", "sections", "closing"):
         if not p.get(k):
             problems.append(f"missing '{k}'")
     secs = p.get("sections") or []
+    if not isinstance(secs, list) or not all(isinstance(s, dict) for s in secs):
+        return problems + ["'sections' must be a list of objects"]
     if len(secs) < 3:
         problems.append("fewer than 3 sections")
     for i, s in enumerate(secs, 1):
         if not s.get("heading") or not s.get("body"):
             problems.append(f"section {i} missing heading/body")
-        if len(s.get("checklist") or []) < 3:
+        items = s.get("checklist") or []
+        if not isinstance(items, list) or len(items) < 3:
             problems.append(f"section {i} has fewer than 3 checklist items")
+        elif not all(isinstance(t, str) and t.strip() for t in items):
+            problems.append(f"section {i} has empty or non-text checklist items")
     return problems
+
+
+def slugify(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(title).lower()).strip("-")[:60].strip("-") or "product"
 
 
 # ---------- Rendering ----------
@@ -174,14 +198,14 @@ def main() -> None:
     elif args.json:
         product = json.loads(Path(args.json).read_text(encoding="utf-8"))
     else:
-        product = parse_json(call_llm(PROMPT.format(topic=args.topic)))
+        product = parse_json(ask(PROMPT.format(topic=args.topic)))
 
     problems = validate(product)
     if problems:
         sys.exit("Rejected by validation: " + "; ".join(problems))
 
     OUT_DIR.mkdir(exist_ok=True)
-    slug = re.sub(r"[^a-z0-9]+", "-", product["title"].lower()).strip("-")[:60]
+    slug = slugify(product["title"])
     out = OUT_DIR / f"{slug}.pdf"
     render(product, out)
     (OUT_DIR / f"{slug}.json").write_text(json.dumps(product, indent=2), encoding="utf-8")
