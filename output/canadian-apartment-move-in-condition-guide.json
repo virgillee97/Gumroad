@@ -1,7 +1,7 @@
 {
   "title": "Canadian Apartment Move-In Condition Guide",
   "subtitle": "The Definitive Photographic and Written Documentation Checklist for Renters",
-  "intro": "Protect your deposit and avoid move-out disputes by thoroughly documenting the exact condition of your new apartment before bringing in your furniture. This guide outlines the essential steps and specific areas to inspect and photograph within the first 48 hours of receiving your keys, noting provincial differences such as rent deposits in Ontario versus security deposits in British Columbia and Alberta.",
+  "intro": "Avoid move-out disputes by documenting the exact condition of your new apartment before you bring in your furniture. This guide lists the steps and the areas to inspect and photograph as soon as you get your keys.",
   "sections": [
     {
       "heading": "Preparation and Equipment Setup",
@@ -9,7 +9,7 @@
       "checklist": [
         "Charge your smartphone fully and ensure adequate storage space for at least 200 high-resolution photos and several videos.",
         "Download a timestamp camera application to overlay the exact date and time onto every photo taken.",
-        "Print two physical copies of the landlord's move-in inspection form or provincial Residential Tenancies Act form, or bring a blank notebook.",
+        "Ask your landlord for their move-in inspection form and print two copies, or bring a blank notebook.",
         "Pack a tape measure to document the exact dimensions of any existing scratches, dents, or water stains.",
         "Bring a small lamp and a testing plug to verify power in every electrical outlet.",
         "Wear clean indoor shoes or shoe covers to avoid tracking dirt that could be mistaken for pre-existing grime."
@@ -65,7 +65,7 @@
     },
     {
       "heading": "Balconies, Storage Lockers, and Parking",
-      "body": "Exterior spaces, designated storage lockers, and parking stalls are officially part of your rental agreement and must be documented to prevent disputes regarding assigned property.",
+      "body": "Balconies, storage lockers and parking stalls that come with your unit are worth documenting too, so there is no doubt later about their condition.",
       "checklist": [
         "Inspect the balcony concrete floor, railing stability, and balcony privacy dividers for damage.",
         "Test the balcony door lock and ensure the threshold is properly sealed.",
@@ -77,16 +77,16 @@
     },
     {
       "heading": "Final Submission and Record Keeping",
-      "body": "Once your documentation is complete, you must officially submit the evidence to your landlord or property manager within the legally mandated timeframe under your provincial Residential Tenancies Act, such as Ontario LTB timelines or British Columbia condition inspection windows.",
+      "body": "Once your documentation is complete, share a copy with your landlord or property manager as soon as you can, and keep your own copy safe.",
       "checklist": [
         "Compile all photographs into a clearly labeled digital folder organized by room.",
-        "Cross-reference your photo log with the landlord's official inspection checklist to ensure every item matches.",
-        "Deliver the complete photographic report, written damage descriptions, and signed checklist to your landlord within your specific provincial statutory deadline.",
-        "Request a written confirmation and countersignature from your landlord acknowledging receipt of the condition report.",
+        "Check your photo log against the landlord's inspection form so every item on it is covered.",
+        "Ask your landlord how they want to receive your report, then send the photos, notes and checklist promptly.",
+        "Ask your landlord to confirm in writing that they received your condition report.",
         "Save a secure backup copy of the email, photos, and signed document in cloud storage for your entire tenancy.",
-        "Keep a printed copy of the signed move-in inspection document in your physical renter binder."
+        "Keep a printed copy of the completed move-in inspection form in your renter binder."
       ]
     }
   ],
-  "closing": "By diligently completing this documentation process, you establish an undeniable baseline of your apartment's condition. This record serves as your primary legal protection when claiming your full deposit return at the end of your lease, in compliance with provincial rental regulations."
+  "closing": "By completing this documentation, you create a clear, dated record of your apartment's condition on move-in day. Keep it safe: it helps answer questions about damage when you move out."
 }

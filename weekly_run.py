@@ -129,8 +129,12 @@ def ensure_calendars(now=None) -> list:
     return [f"- CALENDAR MADE | {p.name} (audit follows)" for p in made]
 
 
-def audit_backlog(limit: int = 3) -> list:
-    """Audit passed products made before the audit existed (verdict only, no rewrite)."""
+def audit_backlog(limit: int = 5) -> list:
+    """Audit passed products made before the audit existed (verdict only, no rewrite).
+
+    A product whose text was edited by hand (`manual_edit` in its .qa.json) is first scored
+    again by the judge, since its old score described the old text. If it no longer passes
+    the quality gate it becomes rejected and is not audited."""
     lines = []
     for qa_path in sorted(gp.OUT_DIR.glob("*.qa.json")):
         if len(lines) >= limit:
@@ -142,9 +146,22 @@ def audit_backlog(limit: int = 3) -> list:
         if (report.get("status") != "passed" or not prod_path.exists()
                 or (old and (not old["passed"] or old.get("version") == qa.AUDIT_VERSION))):
             continue
+        edit = report.get("manual_edit")
         try:
             product = json.loads(prod_path.read_text(encoding="utf-8"))
-            report["audit"] = {**qa.audit(product, name.replace("-", " ")), "revised": False}
+            topic = name.replace("-", " ")
+            if edit and not edit.get("rejudged"):
+                ev = qa.evaluate(product, topic)
+                report.update({k: ev[k] for k in ("passed", "overall", "scores",
+                                                  "rule_problems", "judge_problems")})
+                edit["rejudged"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                if not ev["passed"]:
+                    report["status"] = "rejected"
+                    qa_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+                    top = (ev["rule_problems"] + ev["judge_problems"])[:3]
+                    lines.append(f"- RESCORE FAILED {ev['overall']} | {name} | {'; '.join(top)}")
+                    continue
+            report["audit"] = {**qa.audit(product, topic), "revised": False}
         except Exception as exc:
             print(f"  backlog audit of {name} failed ({exc}); will retry")
             lines.append(f"- AUDIT ERROR (will retry) | {name}")

@@ -247,6 +247,42 @@ class T(unittest.TestCase):
         self.assertEqual(len(lines), 1)
         self.assertTrue(lines[0].startswith("- AUDIT FAILED | a"))
 
+    def _backlog_dir(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("output").mkdir()
+
+    def test_backlog_rescores_hand_edited_products_before_the_audit(self):
+        self._backlog_dir()
+        Path("output/e.json").write_text(json.dumps(product()))
+        Path("output/e.qa.json").write_text(json.dumps(
+            {"status": "passed", "overall": 4.4, "manual_edit": {"date": "2026-12-05"},
+             "previous_audit": {"passed": False}}))
+        f = Fake([product()], [BAD], audits=[CLEAN_AUDIT])
+        gp.call_llm = f
+        lines = wr.audit_backlog()
+        rep = json.loads(Path("output/e.qa.json").read_text())
+        self.assertTrue(lines[0].startswith("- RESCORE FAILED"))
+        self.assertEqual(rep["status"], "rejected")
+        self.assertNotIn("audit", rep)
+        self.assertNotIn("audit", f.calls)  # a failed rescore is never audited
+        self.assertEqual(wr.audit_backlog(), [])  # rejected products are left alone
+
+    def test_backlog_rescore_pass_then_audit(self):
+        self._backlog_dir()
+        Path("output/e.json").write_text(json.dumps(product()))
+        Path("output/e.qa.json").write_text(json.dumps(
+            {"status": "passed", "overall": 3.9, "manual_edit": {"date": "2026-12-05"}}))
+        gp.call_llm = Fake([product()], [GOOD], audits=[CLEAN_AUDIT])
+        lines = wr.audit_backlog()
+        rep = json.loads(Path("output/e.qa.json").read_text())
+        self.assertTrue(lines[0].startswith("- AUDIT PASSED | e"))
+        self.assertEqual(rep["overall"], 4.2)
+        self.assertTrue(rep["manual_edit"]["rejudged"])
+        self.assertTrue(rep["audit"]["passed"])
+
     def test_audit_outage_publishes_nothing(self):
         f = Fake([product()], [GOOD], audits=[RuntimeError("503")])
         code, st, dg, files = self.run_weekly(f)
