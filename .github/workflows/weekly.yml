@@ -1,0 +1,38 @@
+# Save this file in your repo as: .github/workflows/weekly.yml
+name: Weekly product run
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # Mondays at 14:00 UTC
+  workflow_dispatch:        # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install reportlab
+
+      - name: Generate products
+        run: python weekly_run.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          PRODUCTS_PER_RUN: "3"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output state.json digest.md
+          git diff --staged --quiet || git commit -m "Weekly products $(date -u +%F)"
+          git push
