@@ -455,6 +455,50 @@ class NotifyTests(unittest.TestCase):
         self.assertIn("PASSED 4.2", text)
 
 
+class DesignTests(unittest.TestCase):
+    PRODUCT = {"title": "Canadian Renter Winter Guide", "subtitle": "Heating, drafts and pipes",
+               "intro": "Intro text.", "closing": "Well done.",
+               "sections": [{"heading": "Preventing Frozen Pipes", "body": "Body.",
+                             "checklist": ["Do the first thing", "Do the second thing"]},
+                            {"heading": "Heating Systems and Radiators", "body": "Body.",
+                             "checklist": ["Check the thermostat"]}]}
+
+    def test_theme_follows_the_words(self):
+        import design
+        self.assertEqual(design.Theme("Winter Storm Guide").name, "winter")
+        self.assertEqual(design.Theme("Monthly Budget Reset").name, "money")
+        self.assertEqual(design.Theme("Canadian Relocation Checklist").name, "moving")
+        self.assertEqual(design.Theme("Something else entirely").name, "home")
+
+    def test_icons_fit_the_heading_and_avoid_repeats(self):
+        import design
+        self.assertEqual(design.pick_icons(["Preventing Frozen Pipes", "Heating Systems"]),
+                         ["drop", "flame"])
+        icons = design.pick_icons(["Misc one", "Misc two", "Misc three", "Pipes", "Pipes again"])
+        self.assertEqual(len(icons), 5)
+        self.assertEqual(len(set(icons[:3])), 3)  # no repeats while fallbacks last
+
+    def test_every_icon_draws(self):
+        import design
+        from reportlab.pdfgen import canvas
+        import io
+        c = canvas.Canvas(io.BytesIO())
+        for name in design.GLYPHS:
+            design.draw_icon(c, name, 50, 50, 20, design.colors.black, badge=design.colors.white)
+
+    def test_render_makes_a_pdf_even_with_odd_text(self):
+        import tempfile
+        product = json.loads(json.dumps(self.PRODUCT))
+        product["title"] = "A very long title " * 6 + "☃ snowman"
+        product["sections"][0]["heading"] = "An extremely long section heading " * 3
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "x.pdf"
+            gp.render(product, out)
+            data = out.read_bytes()
+        self.assertTrue(data.startswith(b"%PDF"))
+        self.assertGreater(len(data), 5000)
+
+
 class PricingTests(unittest.TestCase):
     def test_recommend_uses_median_with_undercut(self):
         r = pricing.recommend([499, 799, 999, 1200], 36)

@@ -22,6 +22,7 @@
 ## Repo map
 - `generate_product.py`: Gemini call (`call_llm`, env `GEMINI_MODEL`, default `gemini-3.5-flash-lite`), `ask()` (all LLM calls; sleeps `SLEEP_SECONDS`, default 15), `validate()`, PDF render.
 - `qa.py`: rule checks, LLM judge, one revision pass. Pass = average >= `QA_MIN_OVERALL` (3.8), accuracy_safety >= 4, no score < 3, <= 2 rule problems. API/JSON errors raise `QAError` (fail closed, retried next run, not recorded); real rejections go in `state.json["rejected"]`.
+- `design.py`: how the PDFs look. Colour theme and section icons are picked from the title and headings; icons, cover hero and page furniture are all drawn with ReportLab (no image files, no new dependency). Page 1 is a cover page and doubles as the Gumroad cover image.
 - `listing.py`: store listing (`.listing.md`) per published product; best effort.
 - `weekly_run.py`: batch runner (`PRODUCTS_PER_RUN`=3); writes `state.json`, `digest.md` (`PASSED` / `REJECTED` / `ERROR (will retry)`).
 - `.github/workflows/weekly.yml`: Mondays 14:00 UTC plus manual run; secret `GEMINI_API_KEY`.
