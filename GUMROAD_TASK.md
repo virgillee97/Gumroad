@@ -6,6 +6,7 @@ Run by a scheduled Claude session every Monday after the 14:00 UTC workflow. It 
 - Never publish or unpublish a product. Never create or change discount codes. Never delete anything.
 - Never push to `main`, never merge a PR. Changes go in a PR on a new branch.
 - Never edit `topics.txt`, this "Hard rules" section, or the routine prompt.
+- Never loosen the compliance audit (`qa.audit`, `qa.legal_problems`, the sensitive-topic list) or propose doing so. The owner's rule: no product may contain content that breaks the law. A low pass rate is accepted; fix it by improving what is written, never by relaxing the checks.
 - Never put secrets in anything.
 
 ## Steps
