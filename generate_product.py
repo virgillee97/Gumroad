@@ -24,7 +24,7 @@ from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import (KeepTogether, NextPageTemplate, Paragraph,
+from reportlab.platypus import (KeepTogether, NextPageTemplate, PageBreak, Paragraph,
                                 Spacer, Table, TableStyle)
 
 import design
@@ -50,6 +50,25 @@ medical, financial, tax or insurance advice. Nothing that could hurt anyone or v
 rights: no unsafe instructions, no tracking or surveillance of people, no discrimination or
 stereotyping, no coercion. Every item is a concrete task, not advice."""
 
+TRACKER_PROMPT = PROMPT.replace(
+    "(a practical guide with checklists)", "(a checklist plus fill-in tracker pages)").replace(
+    ' "closing": str}}', ' "trackers": [{{"heading": str, "columns": [str, ...], "rows": int}}, ...],\n'
+    ' "closing": str}}').replace(
+    "Rules: 5-7 sections, 5-8 checklist items each,",
+    "Rules: 3-5 sections, 4-6 checklist items each; 2-3 trackers: blank tables the buyer fills in "
+    "by hand, each with 3-6 short column labels (1-3 words, for example Date, Item, Done, Notes) "
+    "and 10-20 rows; never pre-fill amounts or numbers. Checklists:")
+TRACKER_PREFIX = "tracker:"
+
+
+def is_tracker(topic: str) -> bool:
+    return str(topic).strip().lower().startswith(TRACKER_PREFIX)
+
+
+def bare_topic(topic: str) -> str:
+    return str(topic).strip()[len(TRACKER_PREFIX):].strip() if is_tracker(topic) else str(topic)
+
+
 DISCLAIMER = ("General information only, not legal, financial or medical advice. Rules, "
               "deadlines and fees differ by place and change over time; confirm details "
               "with official sources.")
@@ -58,7 +77,8 @@ LESSONS = Path("lessons.txt")
 
 def build_prompt(topic: str) -> str:
     """PROMPT plus the current lessons (written weekly by lessons.py), if any."""
-    prompt = PROMPT.format(topic=topic)
+    template = TRACKER_PROMPT if is_tracker(topic) else PROMPT
+    prompt = template.format(topic=bare_topic(topic))
     lessons = LESSONS.read_text(encoding="utf-8").strip() if LESSONS.exists() else ""
     if lessons:
         prompt += "\nLessons from past editor reviews (follow them):\n" + lessons
@@ -120,9 +140,33 @@ def parse_json(text: str) -> dict:
 
 
 # ---------- Validation (cheap automatic gate before rendering) ----------
-def validate(p: dict) -> list:
+def validate(p: dict, need_trackers: bool = False) -> list:
     if not isinstance(p, dict):
         return ["response is not a JSON object"]
+    problems = validate_trackers(p.get("trackers"), need_trackers)
+    return problems + _validate_sections(p)
+
+
+def validate_trackers(trackers, needed: bool) -> list:
+    if trackers is None:
+        return ["missing 'trackers'"] if needed else []
+    if not isinstance(trackers, list) or not 1 <= len(trackers) <= 4:
+        return ["'trackers' must be a list of 1-4 tables"]
+    out = []
+    for i, t in enumerate(trackers, 1):
+        if not isinstance(t, dict) or not isinstance(t.get("heading"), str) or not t["heading"].strip():
+            out.append(f"tracker {i} missing heading")
+            continue
+        cols = t.get("columns")
+        if not isinstance(cols, list) or not 2 <= len(cols) <= 6 or not all(
+                isinstance(c, str) and c.strip() and len(c) <= 28 for c in cols):
+            out.append(f"tracker {i} needs 2-6 short column labels")
+        if not isinstance(t.get("rows"), int) or not 5 <= t["rows"] <= 30:
+            out.append(f"tracker {i} needs 5-30 rows")
+    return out
+
+
+def _validate_sections(p: dict) -> list:
     problems = []
     for k in ("title", "subtitle", "intro", "sections", "closing"):
         if not p.get(k):
@@ -155,6 +199,9 @@ def clean(text: str) -> str:
 
 
 def render(p: dict, path: Path) -> None:
+    if p.get("type") == "calendar":
+        import calendars
+        return calendars.render(p, path)
     th = design.Theme(p["title"], p.get("subtitle", ""), p.get("intro", ""))
     icons = design.pick_icons([str(sec["heading"]) for sec in p["sections"]])
     base = getSampleStyleSheet()
@@ -171,12 +218,17 @@ def render(p: dict, path: Path) -> None:
     small = ParagraphStyle("D", parent=item, fontSize=8, leading=11, textColor=design.MUTED,
                            spaceBefore=14)
 
-    doc = design.make_doc(path, p["title"], th, p.get("subtitle", ""))
+    doc = design.make_doc(path, p["title"], th, p.get("subtitle", ""), design.kind_label(p))
     n_items = sum(len(sec["checklist"]) for sec in p["sections"])
+    trackers = p.get("trackers") or []
+    t_icons = ["calendar" if any(w in " ".join(t["columns"]).lower() for w in ("date", "day", "week", "month"))
+               else "clipboard" for t in trackers]
     half = design.CONTENT_W / 2
-    inside = [[design.InsideRow(i + 1, sec["heading"], icons[i], th, half - 10)
-               for i, sec in enumerate(p["sections"][k:k + 2], start=k)]
-              for k in range(0, len(p["sections"]), 2)]
+    entries = [(sec["heading"], icons[i]) for i, sec in enumerate(p["sections"])]
+    entries += [(f"Tracker: {t['heading']}", t_icons[i]) for i, t in enumerate(trackers)]
+    inside = [[design.InsideRow(i + 1, head, icon, th, half - 10)
+               for i, (head, icon) in enumerate(entries[k:k + 2], start=k)]
+              for k in range(0, len(entries), 2)]
     for row in inside:
         row += [""] * (2 - len(row))
     inside_table = Table(inside, colWidths=[half, half])
@@ -187,7 +239,8 @@ def render(p: dict, path: Path) -> None:
     story = [NextPageTemplate("later"),
              Paragraph(clean(p["intro"]), intro), Spacer(1, 4),
              design.Pills([(str(n_items), "checklist items"),
-                           (str(len(p["sections"])), "sections"),
+                           (str(len(trackers)), "fill-in tracker pages") if trackers
+                           else (str(len(p["sections"])), "sections"),
                            ("PDF", f"{th.paper}, print and tick")], th),
              Paragraph("What is inside", h2), inside_table,
              KeepTogether([
@@ -208,6 +261,25 @@ def render(p: dict, path: Path) -> None:
             design.SectionHeader(i + 1, sec["heading"], len(sec["checklist"]), icons[i], th),
             Paragraph(clean(sec["body"]), body), table, Spacer(1, 8)]))
 
+    head = ParagraphStyle("TH", parent=item, fontName="Helvetica-Bold", fontSize=9.5,
+                          leading=12, textColor=colors.white)
+    for i, t in enumerate(trackers):
+        cols = [str(c) for c in t["columns"]]
+        narrow = ("date", "day", "done", "qty", "amount", "cost", "time", "no.", "#", "price")
+        weights = [1 if c.lower().strip() in narrow or len(c) <= 5 else 2 for c in cols]
+        widths = [design.CONTENT_W * w / sum(weights) for w in weights]
+        data = [[Paragraph(clean(c), head) for c in cols]] + [[""] * len(cols)] * t["rows"]
+        table = Table(data, colWidths=widths, rowHeights=[24] + [22] * t["rows"], repeatRows=1)
+        table.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), th.primary),
+                                   ("VALIGN", (0, 0), (-1, 0), "MIDDLE"),
+                                   ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, th.tint]),
+                                   ("LINEBELOW", (0, 1), (-1, -1), 0.5, colors.HexColor("#C9D3D6")),
+                                   ("LINEAFTER", (0, 0), (-2, -1), 0.5, colors.HexColor("#C9D3D6")),
+                                   ("BOX", (0, 0), (-1, -1), 0.8, th.primary)]))
+        story += [PageBreak(),
+                  design.SectionHeader(i + 1, t["heading"], t["rows"], t_icons[i], th,
+                                       unit="rows", part="TRACKER"),
+                  Spacer(1, 10), table]
     story += [Spacer(1, 6), design.Callout(Paragraph(clean(p["closing"]), close), th),
               Paragraph(clean(DISCLAIMER), small)]
     doc.build(story)

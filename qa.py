@@ -85,6 +85,9 @@ def legal_problems(product: dict) -> list:
     texts = [product.get("intro", ""), product.get("closing", "")]
     for s in product.get("sections", []):
         texts += [s.get("body", "")] + list(s.get("checklist", []))
+    for t in product.get("trackers") or []:  # tracker headings and columns are checked too
+        if isinstance(t, dict):
+            texts += [str(t.get("heading", ""))] + [str(c) for c in t.get("columns") or []]
     out = []
     for t in texts:
         for rx in LEGAL_MARKERS:

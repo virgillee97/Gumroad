@@ -2,12 +2,14 @@
 import copy
 import json
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
 
 os.environ["SLEEP_SECONDS"] = "0"
 os.environ["QA_CALIBRATE"] = "0"  # off by default so call sequences stay simple
+os.environ["MAKE_CALENDARS"] = "0"  # calendars are tested on their own
 import generate_product as gp  # noqa: E402
 import qa  # noqa: E402
 import weekly_run as wr  # noqa: E402
@@ -532,6 +534,76 @@ class DesignTests(unittest.TestCase):
             data = out.read_bytes()
         self.assertTrue(data.startswith(b"%PDF"))
         self.assertGreater(len(data), 5000)
+
+
+class NewTypeTests(unittest.TestCase):
+    TRACKER = {**product(), "trackers": [
+        {"heading": "Box inventory", "columns": ["Box", "Room", "Contents", "Done"], "rows": 15}]}
+
+    def test_tracker_topics_get_the_tracker_prompt(self):
+        p = gp.build_prompt("tracker: moving box inventory for a move in Dublin, Ireland")
+        self.assertIn('"trackers"', p)
+        self.assertIn("never pre-fill amounts", p)
+        self.assertNotIn("tracker:", p)
+        self.assertNotIn('"trackers"', gp.build_prompt("moving checklist for Dublin, Ireland"))
+
+    def test_tracker_validation(self):
+        self.assertEqual(gp.validate(self.TRACKER, need_trackers=True), [])
+        self.assertTrue(gp.validate(product(), need_trackers=True))
+        bad = {**self.TRACKER, "trackers": [{"heading": "X", "columns": ["only one"], "rows": 99}]}
+        problems = gp.validate(bad)
+        self.assertTrue(any("column" in p for p in problems))
+        self.assertTrue(any("rows" in p for p in problems))
+
+    def test_tracker_text_is_checked_for_legal_wording(self):
+        bad = {**self.TRACKER, "trackers": [{"heading": "Statutory deadline log",
+                                             "columns": ["Date", "Legal requirement"], "rows": 10}]}
+        self.assertTrue(qa.legal_problems(bad))
+
+    def test_tracker_pdf_has_fill_in_pages(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "t.pdf"
+            gp.render(self.TRACKER, out)
+            plain = gp.render(product(), Path(d) / "c.pdf")  # noqa: F841
+            pages = lambda f: len(re.findall(rb"/Type /Page[^s]", f.read_bytes()))
+            self.assertEqual(pages(out), pages(Path(d) / "c.pdf") + 1)  # one page per tracker
+
+    def test_calendar_dates_are_right(self):
+        import calendars
+        for style in calendars.STYLES:
+            p = calendars.make_product(2027, style)
+            self.assertTrue(calendars.check_dates(p))
+        wall = calendars.make_product(2027, "wall")
+        self.assertEqual(wall["week_start"], "sunday")
+        self.assertEqual(calendars.make_product(2027, "planner")["week_start"], "monday")
+        # 1 January 2027 is a Friday: column 5 with Sunday first, column 4 with Monday first
+        self.assertEqual(calendars.weeks(2027, 1, False)[0].index(1), 5)
+        self.assertEqual(calendars.weeks(2027, 1, True)[0].index(1), 4)
+
+    def test_calendars_are_made_once_with_qa_and_listing(self):
+        import calendars
+        with tempfile.TemporaryDirectory() as d:
+            made = calendars.make_all(2027, Path(d))
+            self.assertEqual(len(made), 2)
+            self.assertEqual(calendars.make_all(2027, Path(d)), [])  # not remade
+            for pdf in made:
+                rep = json.loads(pdf.with_suffix(".qa.json").read_text())
+                self.assertEqual((rep["status"], rep["kind"]), ("passed", "calendar"))
+                self.assertNotIn("audit", rep)  # the audit backlog adds it
+                self.assertTrue(pdf.with_suffix(".listing.md").exists())
+
+    def test_calendar_season(self):
+        from datetime import datetime
+        os.environ["MAKE_CALENDARS"] = "1"
+        self.addCleanup(os.environ.__setitem__, "MAKE_CALENDARS", "0")
+        with tempfile.TemporaryDirectory() as d:
+            old = gp.OUT_DIR
+            gp.OUT_DIR = Path(d)
+            self.addCleanup(setattr, gp, "OUT_DIR", old)
+            self.assertEqual(wr.ensure_calendars(datetime(2026, 6, 1)), [])
+            lines = wr.ensure_calendars(datetime(2026, 12, 5))
+            self.assertEqual(len(lines), 2)
+            self.assertTrue((Path(d) / "2027-monthly-wall-calendar.pdf").exists())
 
 
 class PricingTests(unittest.TestCase):

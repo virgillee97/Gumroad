@@ -11,7 +11,7 @@ Run from the owner's chat when they ask ("run the weekly task"), normally on Mon
 
 ## Steps
 1. `git pull` main. Read the newest section of `digest.md`.
-2. Candidates: every `output/*.qa.json` with status `passed`, overall >= 4.0 (the Gumroad bar is above the pipeline's 3.8) and an `audit` block with `passed: true`. Do not draft a product whose audit failed or is missing: list it under Hold in the report instead.
+2. Candidates: every `output/*.qa.json` with status `passed`, overall >= 4.0 (the Gumroad bar is above the pipeline's 3.8) and an `audit` block with `passed: true`. Calendars (`kind: calendar`) are made by code with no written advice, so they have no judge score: they qualify with `checks.dates_match_python_calendar` true and the same audit pass. Do not draft a product whose audit failed or is missing: list it under Hold in the report instead.
 3. list_products. Skip a candidate whose listing title (first `# ` line of its `.listing.md`) is already a product name.
 4. For each remaining candidate: create_draft_product with the listing title, short description as summary, description as simple HTML plus "This checklist is general information. Rules and deadlines differ by place, so confirm details with official sources.", up to 10 tags (2-20 chars), category `self-improvement/productivity`, price from the Pricing step below.
 5. add_file with `https://raw.githubusercontent.com/virgillee97/Gumroad/main/output/<name>.pdf`. add_cover with `<name>.cover.png` from the same folder if it exists.
@@ -32,7 +32,7 @@ For each new draft, before creating it:
 Price review, once a week for each published product: get_analytics for views and sales over the last 14 days, then `python pricing.py review --price <cents> --views <n> --sales <n> --days <days since the last price change, or since publishing>`. If it says change, apply it with update_product (one price point at most; the script enforces this) and report the old price, the new price and the reason. If there is no data or the script says "none", change nothing.
 
 ## Pre-publish checks (always, for every candidate)
-1. Pipeline checks: the `.qa.json` must show overall >= 4.0 and an `audit` block with `passed: true`. A missing `audit` block means not checked yet: report it as "audit pending" and mark it Hold.
+1. Pipeline checks: the `.qa.json` must show overall >= 4.0 (or, for a calendar, the dates check true) and an `audit` block with `passed: true`. A missing `audit` block means not checked yet: report it as "audit pending" and mark it Hold.
 2. Your own review: read the whole `output/<name>.json` as a second, independent reviewer. Look for anything that could hurt a person or violate human rights (dangerous or unsafe instructions, discrimination or stereotyping, surveillance, stalking, privacy invasion, coercion, exploitation, illegal acts), factual errors, unsafe advice, claims about laws, deadlines, fees or amounts, jurisdiction mix-ups (for example US terms or another country's agencies in a UK product), thin or repetitive sections, and promises in the title that the content does not deliver.
 3. Official-source check: for each claim in `audit.claims` (government processes, agencies), search official sources only (the government sites of the country, state, province or city the product names) and confirm it. Mark each confirmed, wrong, or not found. If web tools are not available, mark every claim "not verified".
 4. Put the verdict (pass or hold, with reasons) in the report for every candidate, so the owner sees it before publishing by hand.
@@ -44,7 +44,7 @@ Post it as a GitHub issue titled `Publish report YYYY-MM-DD` in virgillee97/Gumr
 3. **Rejected or errored this week**: topic and top reason, from `digest.md`.
 4. **How to publish**: tap-by-tap, for example "Open the Gumroad app, tap Products, tap the name, tap Publish."
 5. **Numbers**: views, sales and revenue per published product, price changes made, and the first-draft score trend. Say plainly when there is no data.
-Mark a product Ready only if the audit passed, your review found nothing, no claim was wrong or unverified, the PDF and cover are attached, and its `.qa.json` has overall >= 4.0 and `sensitive` false. Sensitive products are always Hold with the reason "sensitive topic, read it fully". None of this is legal advice or a guarantee: the owner decides and is responsible for what is sold.
+Mark a product Ready only if the audit passed, your review found nothing, no claim was wrong or unverified, the PDF and cover are attached, and its `.qa.json` has overall >= 4.0 (calendars: dates check true) and `sensitive` false. Sensitive products are always Hold with the reason "sensitive topic, read it fully". None of this is legal advice or a guarantee: the owner decides and is responsible for what is sold.
 
 ## Improvement loop
 Two layers. The workflow improves itself by data only (no review needed): it logs what the editor said in `history.json`, rewrites `lessons.txt` (at most 8 writing instructions added to the writing prompt) each run, and builds nothing if the judge passes the built-in bad canary product.

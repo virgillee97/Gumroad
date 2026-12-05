@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "kind": "calendar",
+  "passed": true,
+  "overall": null,
+  "sensitive": false,
+  "checks": {
+    "dates_match_python_calendar": true
+  },
+  "note": "Made by code with no written advice or holidays; the compliance audit is added by the weekly run's audit backlog."
+}

@@ -22,6 +22,7 @@ INK = colors.HexColor("#26312E")
 
 # name -> (title/subtitle keywords, primary, accent, tint, hero icon). First match wins.
 THEMES = [
+    ("calendar", ("calendar", "monthly planner", "year planner"), "#2B3A67", "#F2B134", "#EEF1F8", "calendar"),
     ("winter", ("winter", "snow", "cold", "freez", "storm"), "#1F4E79", "#4FA3D1", "#EAF3FA", "snowflake"),
     ("money", ("budget", "money", "saving", "income", "financ"), "#0F6B73", "#35B6B6", "#E3F4F4", "coin"),
     ("pet", ("puppy", "pet", "dog", "kitten", "cat "), "#6F4A99", "#B98AD8", "#F3EAF9", "heart"),
@@ -86,6 +87,10 @@ A4_PLACES = re.compile(
 def paper_for(*texts) -> tuple:
     """(page size, name): A4 when the text names a place that prints on A4, else US Letter."""
     text = " ".join(str(t) for t in texts)
+    if re.search(r"\bA4\b", text):
+        return A4, "A4"
+    if re.search(r"\bUS Letter\b", text, re.I):
+        return letter, "US Letter"
     if not LETTER_PLACES.search(text) and A4_PLACES.search(text):
         return A4, "A4"
     return letter, "US Letter"
@@ -355,7 +360,7 @@ def draw_icon(c, name, cx, cy, r, fg, badge=None, alpha=1.0):
 
 
 # ---------- page furniture ----------
-def draw_hero(c, title, subtitle, theme):
+def draw_hero(c, title, subtitle, theme, label="PRINTABLE CHECKLIST"):
     W, H, MARGIN = theme.W, theme.H, theme.margin
     top = H - HERO_H
     c.saveState()
@@ -406,7 +411,7 @@ def draw_hero(c, title, subtitle, theme):
     t.setFont("Helvetica-Bold", 9.5)
     t.setCharSpace(2.2)
     t.setFillColor(colors.white)
-    t.textLine("PRINTABLE CHECKLIST")
+    t.textLine(label)
     c.drawText(t)
     c.restoreState()
     room = HERO_H - 1.05 * inch - 0.88 * inch      # from under the label down to the wave
@@ -480,9 +485,11 @@ class Box(Flowable):
 
 
 class SectionHeader(Flowable):
-    def __init__(self, number, heading, count, icon, theme, width=CONTENT_W):
+    def __init__(self, number, heading, count, icon, theme, width=CONTENT_W, unit="items",
+                 part="PART"):
         super().__init__()
         self.number, self.heading, self.count = number, plain(heading), count
+        self.unit, self.part = unit, part
         self.icon, self.theme, self.width, self.height = icon, theme, width, 44
 
     def wrap(self, aw, ah):
@@ -495,7 +502,7 @@ class SectionHeader(Flowable):
         c.setFillColor(th.accent)
         c.roundRect(0, 0, 5, self.height, 2.5, stroke=0, fill=1)
         draw_icon(c, self.icon, 29, self.height / 2, 15.5, colors.white, badge=th.primary)
-        label = f"{self.count} items"
+        label = f"{self.count} {self.unit}"
         c.setFont("Helvetica", 8.5)
         right = stringWidth(label, "Helvetica", 8.5)
         c.setFillColor(MUTED)
@@ -509,7 +516,7 @@ class SectionHeader(Flowable):
         c.drawString(54, 12, fit_text(self.heading, "Helvetica-Bold", size, room))
         c.setFillColor(th.accent)
         c.setFont("Helvetica-Bold", 7.5)
-        c.drawString(54, self.height - 15, f"PART {self.number}")
+        c.drawString(54, self.height - 15, f"{self.part} {self.number}")
 
 
 class Pills(Flowable):
@@ -611,7 +618,13 @@ class Callout(Flowable):
         self.paragraph.drawOn(c, self.pad + 34, self.pad)
 
 
-def make_doc(path, title, theme, subtitle=""):
+def kind_label(product: dict) -> str:
+    if product.get("type") == "calendar":
+        return "PRINTABLE CALENDAR"
+    return "CHECKLIST + TRACKERS" if product.get("trackers") else "PRINTABLE CHECKLIST"
+
+
+def make_doc(path, title, theme, subtitle="", label="PRINTABLE CHECKLIST"):
     """A document with a hero first page and a banner and footer on the other pages."""
     W, H, MARGIN = theme.W, theme.H, theme.margin
     doc = BaseDocTemplate(str(path), pagesize=theme.page, title=title, author="",
@@ -623,7 +636,7 @@ def make_doc(path, title, theme, subtitle=""):
                   leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 
     def on_first(c, d):
-        draw_hero(c, title, subtitle, theme)
+        draw_hero(c, title, subtitle, theme, label)
         footer(c, d, title, theme)
 
     doc.addPageTemplates([
@@ -717,7 +730,7 @@ def _cover_text(c, th, product, items):
     t.setFont("Helvetica-Bold", 17)
     t.setCharSpace(3.5)
     t.setFillColor(colors.white)
-    t.textLine("PRINTABLE CHECKLIST")
+    t.textLine(kind_label(product))
     c.drawText(t)
     c.restoreState()
     sub = plain(product.get("subtitle", ""))
@@ -742,8 +755,16 @@ def _cover_text(c, th, product, items):
             line = fit_text(line + " ...", "Helvetica", 25, w)
         c.drawString(x, y, line)
         y -= 33
-    facts = [f"{items} checklist items", f"{len(product['sections'])} sections",
-             f"Print it, tick it off ({th.paper} PDF)"]
+    if product.get("type") == "calendar":
+        facts = ["13 pages: the year + 12 months",
+                 f"Weeks start on {product.get('week_start', 'sunday').capitalize()}",
+                 f"Print it ({th.paper} PDF)"]
+    elif product.get("trackers"):
+        facts = [f"{items} checklist items", f"{len(product['trackers'])} fill-in tracker pages",
+                 f"Print it, fill it in ({th.paper} PDF)"]
+    else:
+        facts = [f"{items} checklist items", f"{len(product['sections'])} sections",
+                 f"Print it, tick it off ({th.paper} PDF)"]
     y = 150
     for text in facts[::-1]:
         draw_icon(c, "check", x + 17, y + 9, 17, th.primary, badge=colors.white)
