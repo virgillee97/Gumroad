@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import generate_product as gp
+import listing
 import qa
 
 TOPICS = Path("topics.txt")
@@ -69,6 +70,17 @@ def save(product: dict, report: dict) -> Path:
     return path
 
 
+def save_listing(product: dict, topic: str, path: Path) -> bool:
+    """Best effort: a listing failure must not block an already-approved product."""
+    try:
+        text = listing.to_markdown(listing.make_listing(product, topic))
+    except Exception as exc:
+        print(f"  listing failed ({exc}); PDF kept, write the listing by hand")
+        return False
+    path.with_suffix(".listing.md").write_text(text, encoding="utf-8")
+    return True
+
+
 def save_rejected(product: dict, report: dict) -> None:
     """Keep the verdict of a rejected product for review (no PDF is made)."""
     d = gp.OUT_DIR / "rejected"
@@ -103,7 +115,8 @@ def main() -> None:
             path = save(product, report)
             state["done"].append(topic)
             published += 1
-            lines.append(f"- PASSED {score} | {product['title']} ({path.name}) | {topic}")
+            note = "" if save_listing(product, topic, path) else " | NO LISTING"
+            lines.append(f"- PASSED {score} | {product['title']} ({path.name}) | {topic}{note}")
         else:
             save_rejected(product, report)
             state["rejected"].append(topic)

@@ -1,0 +1,25 @@
+# Project context
+
+**What:** a $0, mostly automated side project that sells printable checklist products (PDFs) to individual consumers. Each week a GitHub Actions job picks unused topics from `topics.txt`, a free Gemini model writes each product as JSON, a quality gate checks it, a store listing is drafted, ReportLab renders a PDF, and results are committed (`output/`, `state.json`, `digest.md`). The owner reviews `digest.md` (~10 min/week) and manually lists the best products on Gumroad or Lemon Squeezy.
+
+## Why / constraints
+- No B2B or client work: products are built once and sold to many consumers.
+- The owner has no laptop and works only from a phone. Everything runs in the cloud. Keep PR descriptions short and plain, and give any manual step as tap-by-tap instructions.
+- $0 budget: free tiers only (GitHub Actions, Gemini free model). No paid services, no new dependencies beyond reportlab (stdlib otherwise).
+- Minimal human involvement, but fail safe: generic AI output doesn't sell and marketplaces restrict mass-produced listings, so quality matters more than volume.
+- Keep the LLM provider behind one function (`call_llm`, reached only through `ask()`) so it can be swapped.
+- Never commit secrets. Leave `topics.txt` alone unless asked. Work on a branch and open a PR; never push to `main`.
+
+## Status
+- Pipeline runs end to end (one Actions run made 3 PDFs from placeholder topics). The owner's manual review scored those drafts 6-7/10: duplicate items, advice lines that aren't tasks, US-only terms with no country stated, missing key items, thin depth.
+- Done: quality gate (`qa.py`, merged in PR #1); listing text (`listing.py`, PR #2).
+- Not done: real niche topics, publishing and marketing. No revenue yet.
+- The QA judge and listing prompts have only been tested with a fake LLM, never the real Gemini API.
+
+## Repo map
+- `generate_product.py`: Gemini call (`call_llm`, env `GEMINI_MODEL`, default `gemini-3.5-flash-lite`), `ask()` (all LLM calls; sleeps `SLEEP_SECONDS`, default 15), `validate()`, PDF render.
+- `qa.py`: rule checks, LLM judge, one revision pass. Pass = average >= `QA_MIN_OVERALL` (3.8), accuracy_safety >= 4, no score < 3, <= 2 rule problems. API/JSON errors raise `QAError` (fail closed, retried next run, not recorded); real rejections go in `state.json["rejected"]`.
+- `listing.py`: store listing (`.listing.md`) per published product; best effort.
+- `weekly_run.py`: batch runner (`PRODUCTS_PER_RUN`=3); writes `state.json`, `digest.md` (`PASSED` / `REJECTED` / `ERROR (will retry)`).
+- `.github/workflows/weekly.yml`: Mondays 14:00 UTC plus manual run; secret `GEMINI_API_KEY`.
+- `test_qa.py`: offline fake-LLM tests. Run `python test_qa.py`.

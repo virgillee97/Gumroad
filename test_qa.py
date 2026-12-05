@@ -41,15 +41,21 @@ BAD = {"problems": ["items are vague"], "scores": dict(specificity=2, actionabil
                                                        depth_uniqueness=3)}
 
 
+LISTING = {"title": "Road Trip Packing Checklist", "short_description": "Printable checklist.",
+           "description": "A printable checklist with 3 sections.", "tags": ["road trip", "packing", "travel"]}
+
+
 class Fake:
     """Scripted replies by call kind; an Exception instance is raised."""
-    def __init__(self, gen, judges, revisions=()):
-        self.q = {"gen": list(gen), "judge": list(judges), "rev": list(revisions)}
+    def __init__(self, gen, judges, revisions=(), listings=(LISTING,)):
+        self.q = {"gen": list(gen), "judge": list(judges), "rev": list(revisions),
+                  "listing": list(listings)}
         self.calls = []
 
     def __call__(self, prompt):
         kind = ("judge" if "strict editor" in prompt else
-                "rev" if "Rewrite this" in prompt else "gen")
+                "rev" if "Rewrite this" in prompt else
+                "listing" if "store listing" in prompt else "gen")
         self.calls.append(kind)
         r = self.q[kind].pop(0) if len(self.q[kind]) > 1 else self.q[kind][0]
         if isinstance(r, Exception):
@@ -85,12 +91,14 @@ class T(unittest.TestCase):
         self.assertIn("PASSED 4.2 |", dg)
         self.assertTrue(any(x.endswith("road-trip-pack.pdf") for x in files))
         self.assertTrue(any(x.endswith("road-trip-pack.qa.json") for x in files))
-        self.assertEqual(f.calls, ["gen", "judge"])
+        self.assertEqual(f.calls, ["gen", "judge", "listing"])
+        self.assertTrue(any(x.endswith("road-trip-pack.listing.md") for x in files))
+        self.assertNotIn("NO LISTING", dg)
 
     def test_revise_then_pass(self):
         f = Fake([bad_product()], [BAD, GOOD], [product()])
         code, st, dg, files = self.run_weekly(f)
-        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge"])
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "listing"])
         self.assertEqual(st["done"], [TOPIC])
         self.assertIn("PASSED", dg)
         self.assertTrue(any(x.endswith(".qa.json") for x in files))
@@ -104,6 +112,21 @@ class T(unittest.TestCase):
         self.assertIn("REJECTED 3.0 |", dg)
         self.assertFalse(any(x.endswith(".pdf") for x in files))
         self.assertEqual(code, 0)
+
+    def test_listing_failure_does_not_block_publish(self):
+        f = Fake([product()], [GOOD], listings=[RuntimeError("503")])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(code, 0)
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertTrue(any(x.endswith(".pdf") for x in files))
+        self.assertFalse(any(x.endswith(".listing.md") for x in files))
+        self.assertIn("PASSED 4.2", dg)
+        self.assertIn("NO LISTING", dg)
+
+    def test_listing_rejects_bad_json_shape(self):
+        f = Fake([product()], [GOOD], listings=[{"title": "x"}])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("NO LISTING", dg)
 
     def test_always_fail_is_skipped_next_run(self):
         f = Fake([product()], [GOOD])
