@@ -1,6 +1,6 @@
 # Weekly Gumroad task
 
-Run by a scheduled Claude session every Monday after the 14:00 UTC workflow. It uses the Gumroad connector, which GitHub Actions cannot reach. Everything before publishing is automatic. **The owner publishes by hand**, so this task prepares drafts and reports what is ready.
+Run from the owner's chat when they ask ("run the weekly task"), normally on Mondays after the 14:00 UTC workflow. A scheduled routine cannot reach GitHub, so it is turned off. It uses the Gumroad connector, which GitHub Actions cannot reach. Everything before publishing is automatic. **The owner publishes by hand**, so this task prepares drafts and reports what is ready.
 
 ## Hard rules (change only with the owner's say-so, never by automation)
 - Never publish or unpublish a product. Never create or change discount codes. Never delete anything.
