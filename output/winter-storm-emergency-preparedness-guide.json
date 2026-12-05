@@ -1,0 +1,92 @@
+{
+  "title": "Winter Storm Emergency Preparedness Guide",
+  "subtitle": "A Practical Checklist for Home Safety and Survival",
+  "intro": "Winter storms can cause extended power outages, freezing temperatures, and impassable roads. Use this practical checklist to prepare your home and family before severe weather strikes.",
+  "sections": [
+    {
+      "heading": "Heating and Utilities",
+      "body": "Ensure your primary and secondary heat sources are operational and safe to prevent freezing pipes and hypothermia.",
+      "checklist": [
+        "Schedule an annual professional inspection of your furnace or wood stove",
+        "Clear debris and snow away from exterior furnace and dryer vents",
+        "Stock up on seasoned firewood and store it in a dry location",
+        "Test carbon monoxide detectors on every level of the home and replace batteries",
+        "Insulate pipes located near exterior walls or in crawl spaces",
+        "Learn how to manually shut off your main water valve if pipes freeze"
+      ]
+    },
+    {
+      "heading": "Water and Hydration",
+      "body": "Municipal water supplies can fail or freeze during severe winter weather. Secure an adequate emergency water supply.",
+      "checklist": [
+        "Store one gallon of bottled water per person per day for at least three days",
+        "Fill clean bathtubs and extra containers with water for flushing toilets",
+        "Ensure outdoor garden hoses are disconnected and spigots are insulated",
+        "Locate and test your emergency water shut-off valve",
+        "Have water purification tablets or a portable water filter ready",
+        "Keep pets supplied with at least three days of fresh drinking water"
+      ]
+    },
+    {
+      "heading": "Emergency Food Supply",
+      "body": "Maintain a supply of non-perishable food items that require no cooking or refrigeration during a power outage.",
+      "checklist": [
+        "Stock at least a three-day supply of canned goods, dried fruit, and nuts",
+        "Include a manual non-electric can opener in your emergency kit",
+        "Keep high-energy snack bars and peanut butter on hand",
+        "Pack formula and baby food if you have infants in the household",
+        "Store pet food and necessary bowls in a secure, dry place",
+        "Rotate stored food items annually to prevent expiration"
+      ]
+    },
+    {
+      "heading": "Power and Lighting",
+      "body": "Prepare alternative lighting and power sources to maintain visibility and communication during prolonged outages.",
+      "checklist": [
+        "Fully charge all mobile phones, backup power banks, and portable jump starters",
+        "Test flashlights and headlamps, replacing old batteries with fresh ones",
+        "Stock extra alkaline batteries in various sizes for household devices",
+        "Keep battery-powered or hand-crank emergency weather radios accessible",
+        "Avoid using candles to reduce the risk of accidental household fires",
+        "Safely position and test a portable generator outdoors away from windows"
+      ]
+    },
+    {
+      "heading": "Winter Storm Gear and Clothing",
+      "body": "Protect your body from extreme cold both indoors and outdoors with proper layers and cold-weather gear.",
+      "checklist": [
+        "Gather heavy thermal underwear, wool socks, and insulated base layers",
+        "Ensure every family member has a waterproof winter coat, hat, and gloves",
+        "Stock heavy woolen blankets, sleeping bags, and thermal emergency space blankets",
+        "Keep sturdy snow boots with good traction near exterior exit doors",
+        "Purchase hand-warmer packets and toe-warmer inserts",
+        "Prepare heavy-duty shovels and ice scrapers for clearing pathways"
+      ]
+    },
+    {
+      "heading": "First Aid and Health",
+      "body": "Medical emergencies can occur during storms when emergency services are delayed. Be medically self-reliant.",
+      "checklist": [
+        "Restock your primary first aid kit with bandages, antiseptic, and gauze",
+        "Ensure a minimum 30-day supply of critical prescription medications is on hand",
+        "Keep over-the-counter pain relievers, fever reducers, and cold medicine",
+        "Include specialized medical supplies for infants or elderly family members",
+        "Have a printed list of emergency contacts, doctors, and insurance policies",
+        "Keep alcohol-based hand sanitizer and disinfecting wipes readily available"
+      ]
+    },
+    {
+      "heading": "Property Protection and Tools",
+      "body": "Secure your physical property from ice dams, falling tree limbs, and heavy snow loads.",
+      "checklist": [
+        "Trim dead or overhanging tree branches away from your house and power lines",
+        "Clean gutters and downspouts to prevent ice dam formation",
+        "Secure outdoor patio furniture, trash cans, and holiday decorations",
+        "Stock up on pet-safe ice melt or rock salt for walkways and steps",
+        "Keep a sturdy snow roof rake to remove heavy snow accumulation",
+        "Test your snowblower and ensure you have a designated supply of fuel in a safe container"
+      ]
+    }
+  ],
+  "closing": "Review and update this checklist annually before the onset of winter. Stay informed through local weather alerts and check on vulnerable neighbors when safe to do so."
+}

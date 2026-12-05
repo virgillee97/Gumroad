@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 3.8,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 3,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [
+    "advice, not a task [Power and Lighting]: Avoid using candles to reduce the risk of accidental household fires"
+  ],
+  "judge_problems": [
+    "The title promises a complete guide for 'Home Safety and Survival', but the checklist lacks critical survival elements such as evacuation plans, carbon monoxide poisoning prevention specifics, or detailed generator safety protocols beyond a single generic bullet.",
+    "Under Power and Lighting, the bullet 'Safely position and test a portable generator outdoors away from windows' is too brief for such a high-risk item; it should specify a minimum distance (e.g., at least 20 feet) and the use of carbon monoxide alarms.",
+    "Under Property Protection, the bullet 'Test your snowblower and ensure you have a designated supply of fuel in a safe container' is somewhat vague regarding fuel storage safety limits inside attached garages.",
+    "The intro and closing contain generic filler statements ('Stay informed through local weather alerts and check on vulnerable neighbors') that add length without adding actionable checklist tasks."
+  ]
+}

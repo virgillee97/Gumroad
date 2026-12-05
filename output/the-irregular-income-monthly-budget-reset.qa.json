@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.4,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 5,
+    "depth_uniqueness": 5
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "Phase 3 checklist item 2 ('Calculate the exact gap between your actual earnings and your target baseline') lacks instructions on what to do with that calculation in this specific step.",
+    "Phase 5 body text ('Income allocation functionally depends on surplus calculation derived by subtracting baseline expenses...') is overly academic and reads like a textbook definition rather than actionable product guidance.",
+    "Phase 6 checklist item 4 ('Adjust baseline assumptions if cost-of-living metrics have increased') is vague; it should specify a concrete timeline or percentage threshold for reassessment.",
+    "Add specific safety advice regarding tax underpayment penalties for freelancers to ensure compliance with tax regulations."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.8,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 4,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "Phase 1 checklist item 1 mentions 'cash logs' and 'past 30 days', but irregular income often spans longer quarterly or project-based cycles; clarify how to handle multi-month client invoicing lag.",
+      "Phase 1 checklist item 6 mentions 'tax withholdings already deducted', but variable earners (like freelancers) typically pay estimated quarterly taxes themselves rather than having them deducted automatically, making this potentially inaccurate or confusing.",
+      "Phase 3 checklist item 3 mentions topping up an income smoothing account to 'three months of baseline expenses', which actually defines an emergency fund rather than a rolling income replacement/smoothing buffer meant to bridge a single lean month.",
+      "Phase 5 body text references 'Phases 1 through 4', but income allocation functionally depends on surplus calculation, not a linear execution of every previous checklist step.",
+      "The subtitle promises an 'Actionable Checklist', but items like 'Identify any tax withholdings' or 'Review last month tracking errors' lack exact procedural steps (e.g., using a specific formula or percentage)."
+    ]
+  }
+}

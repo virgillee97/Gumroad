@@ -1,0 +1,83 @@
+{
+  "title": "The Irregular Income Monthly Budget Reset",
+  "subtitle": "A Practical Guide and Actionable Checklist for Variable Earners",
+  "intro": "Managing variable income requires a shift from fixed-date budgeting to percentage-based allocation and priority funding. This guide provides a step-by-step framework to reset your finances every month, ensuring your essential needs are met regardless of cash flow fluctuations.",
+  "sections": [
+    {
+      "heading": "Phase 1: Calculate Total Inflows",
+      "body": "Before you can allocate funds, you must accurately account for all money received, factoring in multi-month client invoicing lags. This forms the baseline for your spending plan.",
+      "checklist": [
+        "Gather bank statements, digital payment receipts, and project logs covering the last 90 days to account for multi-month client invoicing lags.",
+        "List every single source of income separately, including side hustles, freelance clients, and primary work.",
+        "Calculate the gross and net amounts for each income entry by subtracting direct project expenses.",
+        "Verify that all pending invoices or payments expected last month have cleared or document expected clearance dates.",
+        "Sum all earnings received during the reset period to establish total available cash for the upcoming cycle.",
+        "Calculate and set aside a precise 25 to 30 percent of gross freelance earnings into an earmarked tax account for upcoming estimated quarterly payments."
+      ]
+    },
+    {
+      "heading": "Phase 2: Determine Your Baseline Expenses",
+      "body": "Identify the absolute minimum amount of money required to keep your household running. These are your non-negotiable living costs.",
+      "checklist": [
+        "List essential housing costs including rent, mortgage, and property taxes.",
+        "Compile utility bills such as electricity, water, gas, and basic internet.",
+        "Calculate grocery costs for basic, home-cooked meals, excluding dining out.",
+        "Include mandatory transportation costs like public transit passes or fuel for commuting.",
+        "Add minimum debt service payments for all active loans and credit cards.",
+        "List essential insurance premiums for health, auto, and home.",
+        "Sum these core expenses to find your absolute baseline survival number."
+      ]
+    },
+    {
+      "heading": "Phase 3: Fund the Income Replacement Fund",
+      "body": "When you have a high-income month, you must capture the surplus to fund lean months. This rolling buffer is designed to bridge a single low-income month, distinct from a multi-month emergency fund.",
+      "checklist": [
+        "Transfer all surplus cash above your baseline into a dedicated holding account.",
+        "Calculate the exact gap between your actual earnings and your target baseline.",
+        "Top up your personal income smoothing account until it equals exactly one month of baseline expenses to bridge single lean months.",
+        "Establish a formal transfer rule to move a flat 20 percent of every new payout directly to the smoothing buffer.",
+        "Review the buffer balance against the lowest-earning month of the past year to ensure adequacy.",
+        "Lock the holding account to prevent accidental spending on discretionary items."
+      ]
+    },
+    {
+      "heading": "Phase 4: Allocate to Sinking Funds",
+      "body": "Anticipate irregular, predictable expenses so they do not disrupt your baseline budget when they eventually arrive.",
+      "checklist": [
+        "Review the upcoming calendar for annual or semi-annual bills due in the next six months.",
+        "Allocate funds for routine vehicle maintenance, oil changes, and inspections.",
+        "Set aside money for upcoming medical, dental, and vision care expenses.",
+        "Contribute a fixed amount toward holiday and gift-giving budgets.",
+        "Update your emergency fund target if any major withdrawals occurred recently.",
+        "Ensure professional licensing or subscription renewals are accounted for.",
+        "Transfer the calculated allocations into separate, labeled savings buckets."
+      ]
+    },
+    {
+      "heading": "Phase 5: Assign Discretionary Spending",
+      "body": "Income allocation functionally depends on surplus calculation derived by subtracting baseline expenses and required savings from total inflows, rather than a linear execution of every previous step.",
+      "checklist": [
+        "Calculate net surplus by subtracting baseline expenses, tax reserves, and buffer allocations from total monthly inflows.",
+        "Set a strict cap equal to 10 percent of net surplus on dining out, entertainment, and leisure activities.",
+        "Review active digital subscriptions and cancel any that will not be used in the current cycle.",
+        "Allocate a flat 5 percent allowance of net surplus for personal spending that requires no justification.",
+        "Fund short-term personal goals or hobby projects using strictly leftover capital.",
+        "Establish a zero-base allocation so every remaining dollar of the net surplus has a deliberate job."
+      ]
+    },
+    {
+      "heading": "Phase 6: Automate and Review",
+      "body": "Lock in your financial structure using automation where possible and review your system for continuous improvement.",
+      "checklist": [
+        "Set up automatic minimum payments for fixed baseline bills.",
+        "Schedule automated transfers for savings and buffer contributions matching pay cycles.",
+        "Review past tracking errors by calculating categories that exceeded budget by more than 10 percent and adjusting limits accordingly.",
+        "Adjust baseline assumptions if cost-of-living metrics have increased.",
+        "Document current financial bottlenecks in a personal finance journal.",
+        "Clear your physical and digital receipts into organized monthly folders.",
+        "Set a calendar reminder for the next monthly budget reset date."
+      ]
+    }
+  ],
+  "closing": "Consistency matters more than perfection when managing irregular income. Execute this checklist on the same day every month to build financial resilience, reduce money anxiety, and take full control of your variable earnings."
+}
