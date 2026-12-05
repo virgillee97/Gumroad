@@ -11,6 +11,8 @@ Exits non-zero if nothing was published and nothing was rejected (all errors).
 """
 import json
 import os
+import shutil
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -81,6 +83,22 @@ def save_listing(product: dict, topic: str, path: Path) -> bool:
     return True
 
 
+def save_cover(path: Path) -> bool:
+    """Best effort: page 1 of the PDF as <name>.cover.png (needs poppler's pdftoppm)."""
+    exe = shutil.which("pdftoppm")
+    if not exe:
+        print("  no pdftoppm; cover skipped")
+        return False
+    try:
+        subprocess.run([exe, "-png", "-r", "80", "-f", "1", "-l", "1", "-singlefile",
+                        str(path), str(path.with_suffix(".cover"))],
+                       check=True, capture_output=True, timeout=60)
+        return True
+    except Exception as exc:
+        print(f"  cover failed ({exc})")
+        return False
+
+
 def save_rejected(product: dict, report: dict) -> None:
     """Keep the verdict of a rejected product for review (no PDF is made)."""
     d = gp.OUT_DIR / "rejected"
@@ -116,6 +134,7 @@ def main() -> None:
             state["done"].append(topic)
             published += 1
             note = "" if save_listing(product, topic, path) else " | NO LISTING"
+            note += "" if save_cover(path) else " | NO COVER"
             lines.append(f"- PASSED {score} | {product['title']} ({path.name}) | {topic}{note}")
         else:
             save_rejected(product, report)

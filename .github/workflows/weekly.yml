@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: pip install reportlab
 
+      - name: Install poppler (PDF page 1 becomes the cover image)
+        run: sudo apt-get install -y -q poppler-utils
+
       - name: Generate products
         run: python weekly_run.py
         env:
