@@ -1,0 +1,24 @@
+name: Publish report to Discord
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    # Only the repo owner's "Publish report ..." issues; strangers cannot make the bot post.
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Publish report')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post to Discord
+        run: python3 notify.py issue
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}

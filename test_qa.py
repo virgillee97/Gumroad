@@ -13,6 +13,7 @@ import qa  # noqa: E402
 import weekly_run as wr  # noqa: E402
 import lessons  # noqa: E402
 import pricing  # noqa: E402
+import notify  # noqa: E402
 
 TOPIC = "pre-trip packing checklist for a week-long road trip"
 
@@ -240,6 +241,10 @@ class T(unittest.TestCase):
         self.assertFalse(json.loads(Path("output/old.qa.json").read_text())["audit"]["passed"])
         self.assertEqual(wr.audit_backlog(), [])  # already audited
 
+    def test_prompts_do_not_ask_for_legal_detail(self):
+        self.assertIn("Do NOT list missing", qa.JUDGE_PROMPT)
+        self.assertIn("must NOT contain those", lessons.PROMPT)
+
     def test_sensitive_topics(self):
         for t in ("first aid kit checklist", "tax prep for freelancers", "new puppy care",
                   "renter deposit return", "roommate agreement checklist"):
@@ -362,6 +367,57 @@ class T(unittest.TestCase):
             qa.judge, qa.rule_problems = orig
 
 
+class NotifyTests(unittest.TestCase):
+    def setUp(self):
+        self.sent = []
+        self.orig = notify.urllib.request.urlopen
+        notify.urllib.request.urlopen = lambda req, timeout=0: (
+            self.sent.append((req.full_url, json.loads(req.data))) or type("R", (), {"read": lambda s: b""})())
+        self.addCleanup(setattr, notify.urllib.request, "urlopen", self.orig)
+        self.addCleanup(os.environ.pop, "DISCORD_WEBHOOK_URL", None)
+
+    def test_no_webhook_means_no_send(self):
+        os.environ.pop("DISCORD_WEBHOOK_URL", None)
+        self.assertFalse(notify.send("hi"))
+        self.assertEqual(self.sent, [])
+
+    def test_send_truncates_and_blocks_mentions(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.example/hook"
+        self.assertTrue(notify.send("@everyone " + "x" * 5000))
+        url, body = self.sent[0]
+        self.assertLessEqual(len(body["content"]), notify.LIMIT)
+        self.assertEqual(body["allowed_mentions"], {"parse": []})
+
+    def test_failure_never_raises_or_leaks_url(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.example/secret-token"
+        def boom(req, timeout=0):
+            raise OSError("https://discord.example/secret-token refused")
+        notify.urllib.request.urlopen = boom
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertFalse(notify.send("hi"))
+        self.assertNotIn("secret-token", buf.getvalue())
+
+    def test_issue_report_keeps_link_when_long(self):
+        msg = notify.issue_report("Publish report 2026-12-07", "y" * 5000, "https://x/issues/1")
+        self.assertTrue(msg.endswith("https://x/issues/1"))
+        self.assertLessEqual(len(msg), notify.LIMIT)
+
+    def test_weekly_run_posts_digest_lines(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.example/hook"
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("topics.txt").write_text(TOPIC)
+        gp.call_llm = Fake([product()], [GOOD])
+        wr.main()
+        text = self.sent[-1][1]["content"]
+        self.assertIn("Weekly run", text)
+        self.assertIn("PASSED 4.2", text)
+
+
 class PricingTests(unittest.TestCase):
     def test_recommend_uses_median_with_undercut(self):
         r = pricing.recommend([499, 799, 999, 1200], 36)
@@ -384,6 +440,12 @@ class PricingTests(unittest.TestCase):
         base = pricing.recommend([699, 699, 699], 36)["price_cents"]
         self.assertLess(pricing.recommend([699, 699, 699], 20)["price_cents"], base)
         self.assertGreater(pricing.recommend([699, 699, 699], 64)["price_cents"], base)
+
+    def test_short_pdf_is_priced_one_point_lower(self):
+        full = pricing.recommend([995, 995, 995], 36)["price_cents"]
+        self.assertEqual(pricing.recommend([995, 995, 995], 36, pages=4)["price_cents"],
+                         pricing.step(full, -1))
+        self.assertEqual(pricing.recommend([995, 995, 995], 36, pages=0)["price_cents"], full)
 
     def test_review_needs_data_and_moves_one_step(self):
         self.assertEqual(pricing.review(699, 50, 0, 30)["change"], "none")   # too few views

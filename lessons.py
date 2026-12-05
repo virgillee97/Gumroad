@@ -18,6 +18,9 @@ MAX_LESSONS = 8
 PROMPT = """Below are problems the reviewing editor found in first drafts of printable checklist products.
 Condense the recurring ones into at most {n} short writing instructions for the author
 (imperative, one line each, under 160 characters, no examples tied to one product).
+Ignore any complaint that asks for legal, regulatory, statutory, deadline, fee or
+jurisdiction-specific detail: the products must NOT contain those, and no lesson may ask
+the author to verify, cite or add them.
 Problems:
 {problems}
 Return ONLY JSON: {{"lessons": [str, ...]}}"""
