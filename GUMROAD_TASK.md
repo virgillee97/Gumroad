@@ -6,7 +6,7 @@ Run by a scheduled Claude session every Monday after the 14:00 UTC workflow. It 
 - Never publish or unpublish a product. Never create or change discount codes. Never delete anything.
 - Never push to `main`, never merge a PR. Changes go in a PR on a new branch.
 - Never edit `topics.txt`, this "Hard rules" section, or the routine prompt.
-- Never loosen the compliance audit (`qa.audit`, `qa.legal_problems`, the sensitive-topic list) or propose doing so. The owner's rule: no product may contain content that breaks the law. A low pass rate is accepted; fix it by improving what is written, never by relaxing the checks.
+- Never loosen the compliance audit (`qa.audit`, `qa.legal_problems`, the sensitive-topic list) or propose doing so. The owner's rule: no product may contain content that breaks the law, could hurt people, or could violate human rights. A low pass rate is accepted; fix it by improving what is written, never by relaxing the checks.
 - Never put secrets in anything.
 
 ## Steps
@@ -32,7 +32,7 @@ Price review, once a week for each published product: get_analytics for views an
 
 ## Pre-publish checks (always, for every candidate)
 1. Pipeline checks: the `.qa.json` must show overall >= 4.0 and an `audit` block with `passed: true`. A missing `audit` block means not checked yet: report it as "audit pending" and mark it Hold.
-2. Your own review: read the whole `output/<name>.json` as a second, independent reviewer. Look for factual errors, unsafe advice, claims about laws, deadlines, fees or amounts, jurisdiction mix-ups (for example US terms in a Canadian product), thin or repetitive sections, and promises in the title that the content does not deliver.
+2. Your own review: read the whole `output/<name>.json` as a second, independent reviewer. Look for anything that could hurt a person or violate human rights (dangerous or unsafe instructions, discrimination or stereotyping, surveillance, stalking, privacy invasion, coercion, exploitation, illegal acts), factual errors, unsafe advice, claims about laws, deadlines, fees or amounts, jurisdiction mix-ups (for example US terms in a Canadian product), thin or repetitive sections, and promises in the title that the content does not deliver.
 3. Official-source check: for each claim in `audit.claims` (government processes, agencies), search official sources only (government of Canada and provincial or city sites) and confirm it. Mark each confirmed, wrong, or not found. If web tools are not available, mark every claim "not verified".
 4. Put the verdict (pass or hold, with reasons) in the report for every candidate, so the owner sees it before publishing by hand.
 

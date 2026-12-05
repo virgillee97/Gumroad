@@ -113,7 +113,9 @@ def audit_backlog(limit: int = 3) -> list:
         report = json.loads(qa_path.read_text(encoding="utf-8"))
         name = qa_path.name[:-len(".qa.json")]
         prod_path = gp.OUT_DIR / f"{name}.json"
-        if report.get("status") != "passed" or "audit" in report or not prod_path.exists():
+        old = report.get("audit")  # re-run only missing audits and passes of an older version
+        if (report.get("status") != "passed" or not prod_path.exists()
+                or (old and (not old["passed"] or old.get("version") == qa.AUDIT_VERSION))):
             continue
         try:
             product = json.loads(prod_path.read_text(encoding="utf-8"))

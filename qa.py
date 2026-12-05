@@ -182,12 +182,18 @@ official deadlines, fees, amounts, eligibility or required procedures. Ignore ge
 household or planning advice. Return ONLY JSON:
 {{"claims": [{{"text": str, "type": "law"|"deadline"|"fee"|"government_process"|"other",
  "needs_official_source": true|false}}, ...],
- "advice_risks": [str, ...]}}
-advice_risks lists anything that could cause harm or reads as professional legal, medical,
-financial or tax advice. Use empty lists when there are none."""
+ "advice_risks": [str, ...], "harm_risks": [str, ...]}}
+advice_risks lists anything that reads as professional legal, medical, financial or tax advice.
+harm_risks lists anything that could physically or psychologically hurt a person, or help
+violate human rights: dangerous instructions, encouraging unsafe acts, discrimination or
+stereotyping, surveillance, stalking or tracking people, invading privacy, coercion,
+exploitation, or illegal acts. Use empty lists when there are none."""
 
 AUDIT_REVISE = "Rewrite to remove or generalize every claim listed (say 'check your lease or " \
                "official sources' instead of citing laws, deadlines, fees or amounts)."
+
+
+AUDIT_VERSION = 2  # 2 added harm_risks; passed audits of older versions are re-run
 
 
 def audit(product: dict, topic: str) -> dict:
@@ -199,16 +205,18 @@ def audit(product: dict, topic: str) -> dict:
     try:
         data = gp.parse_json(gp.ask(AUDIT_PROMPT.format(
             topic=topic, product=json.dumps(product, indent=1))))
-        claims, risks = data["claims"], data.get("advice_risks", [])
-        if not isinstance(claims, list) or not isinstance(risks, list):
-            raise ValueError("claims/advice_risks must be lists")
+        claims, risks, harms = data["claims"], data["advice_risks"], data["harm_risks"]
+        if not all(isinstance(x, list) for x in (claims, risks, harms)):
+            raise ValueError("claims, advice_risks and harm_risks must be lists")
         claims = [c for c in claims if isinstance(c, dict) and c.get("text")]
     except Exception as exc:
         raise QAError(f"audit failed: {exc}") from exc
     problems = [f"{c.get('type', 'other')} claim: {c['text']}" for c in claims
                 if c.get("type") not in ("government_process", "other")]
     problems += [f"advice risk: {r}" for r in risks]
-    return {"passed": not problems, "claims": claims, "problems": problems}
+    problems += [f"harm risk: {h}" for h in harms]
+    return {"passed": not problems, "claims": claims, "problems": problems,
+            "version": AUDIT_VERSION}
 
 
 def audit_gate(product: dict, topic: str):
