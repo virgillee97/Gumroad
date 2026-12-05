@@ -12,6 +12,7 @@ import generate_product as gp  # noqa: E402
 import qa  # noqa: E402
 import weekly_run as wr  # noqa: E402
 import lessons  # noqa: E402
+import pricing  # noqa: E402
 
 TOPIC = "pre-trip packing checklist for a week-long road trip"
 
@@ -359,6 +360,39 @@ class T(unittest.TestCase):
             self.assertFalse(ev(s, rules=3))
         finally:
             qa.judge, qa.rule_problems = orig
+
+
+class PricingTests(unittest.TestCase):
+    def test_recommend_uses_median_with_undercut(self):
+        r = pricing.recommend([499, 799, 999, 1200], 36)
+        self.assertEqual(r["price_cents"], 799)  # median 899 * 0.9 -> 799 point
+        self.assertIn("4 comparables", r["basis"])
+
+    def test_outliers_and_free_are_ignored(self):
+        self.assertEqual(pricing.recommend([0, 0, 9900, 12000, 700], 36)["comparables"], 1)
+
+    def test_few_comparables_use_size_fallback(self):
+        self.assertEqual(pricing.recommend([], 20)["price_cents"], 499)
+        self.assertEqual(pricing.recommend([500], 40)["price_cents"], 699)
+        self.assertEqual(pricing.recommend([], 60)["price_cents"], 799)
+
+    def test_price_stays_on_allowed_points(self):
+        for prices in ([150, 160, 170], [4900, 4800, 4700], [350, 360, 1000]):
+            self.assertIn(pricing.recommend(prices, 36)["price_cents"], pricing.POINTS)
+
+    def test_size_nudges(self):
+        base = pricing.recommend([699, 699, 699], 36)["price_cents"]
+        self.assertLess(pricing.recommend([699, 699, 699], 20)["price_cents"], base)
+        self.assertGreater(pricing.recommend([699, 699, 699], 64)["price_cents"], base)
+
+    def test_review_needs_data_and_moves_one_step(self):
+        self.assertEqual(pricing.review(699, 50, 0, 30)["change"], "none")   # too few views
+        self.assertEqual(pricing.review(699, 500, 0, 7)["change"], "none")   # too soon
+        self.assertEqual(pricing.review(699, 140, 0, 20)["price_cents"], 599)
+        self.assertEqual(pricing.review(699, 140, 14, 20)["price_cents"], 799)
+        self.assertEqual(pricing.review(699, 140, 5, 20)["change"], "none")
+        self.assertEqual(pricing.review(299, 140, 0, 20)["price_cents"], 299)  # floor
+        self.assertEqual(pricing.review(1499, 100, 50, 20)["price_cents"], 1499)  # ceiling
 
 
 if __name__ == "__main__":
