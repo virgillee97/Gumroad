@@ -39,7 +39,12 @@ Return ONLY JSON with this exact shape:
  "sections": [{{"heading": str, "body": str, "checklist": [str, ...]}}, ...],
  "closing": str}}
 Rules: 5-7 sections, 5-8 checklist items each, specific and actionable, no filler,
-no emojis, plain text only."""
+no emojis, plain text only.
+Content rules, strictly: never cite or describe laws, regulations, deadlines, fees or amounts;
+where the topic touches them, write a task to check the official sources instead. No legal,
+medical, financial, tax or insurance advice. Nothing that could hurt anyone or violate human
+rights: no unsafe instructions, no tracking or surveillance of people, no discrimination or
+stereotyping, no coercion. Every item is a concrete task, not advice."""
 
 DISCLAIMER = ("General information only, not legal, financial or medical advice. Rules, "
               "deadlines and fees differ by place and change over time; confirm details "
