@@ -11,7 +11,7 @@ Run by a scheduled Claude session every Monday after the 14:00 UTC workflow. It 
 
 ## Steps
 1. `git pull` main. Read the newest section of `digest.md`.
-2. Candidates: every `output/*.qa.json` with status `passed` and overall >= 4.0 (the Gumroad bar is above the pipeline's 3.8).
+2. Candidates: every `output/*.qa.json` with status `passed`, overall >= 4.0 (the Gumroad bar is above the pipeline's 3.8) and an `audit` block with `passed: true`. Do not draft a product whose audit failed or is missing: list it under Hold in the report instead.
 3. list_products. Skip a candidate whose listing title (first `# ` line of its `.listing.md`) is already a product name.
 4. For each remaining candidate: create_draft_product with the listing title, short description as summary, description as simple HTML plus "This checklist is general information. Rules and deadlines differ by place, so confirm details with official sources.", up to 10 tags (2-20 chars), category `self-improvement/productivity`, price from the Pricing step below.
 5. add_file with `https://raw.githubusercontent.com/virgillee97/Gumroad/main/output/<name>.pdf`. add_cover with `<name>.cover.png` from the same folder if it exists.
