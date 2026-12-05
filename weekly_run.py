@@ -20,6 +20,7 @@ from pathlib import Path
 import generate_product as gp
 import listing
 import lessons
+import notify
 import qa
 import research
 
@@ -155,8 +156,10 @@ def main() -> None:
             qa.calibrate()
         except Exception as exc:  # fail closed: a drifted or unreachable judge publishes nothing
             print(f"  judge check failed, nothing published: {exc}")
+            err = f"- ERROR (will retry) | {str(exc)[:150]}"
             with DIGEST.open("a", encoding="utf-8") as f:
-                f.write(f"\n## {stamp}\n- ERROR (will retry) | {str(exc)[:150]}\n")
+                f.write(f"\n## {stamp}\n{err}\n")
+            notify.send(notify.run_report(stamp, [err]))
             sys.exit(1)
 
     lines, published, rejected, errors, items = [], 0, 0, 0, []
@@ -207,9 +210,11 @@ def main() -> None:
                      f"{n} lessons refreshed" if tr else "- no scores recorded")
     with DIGEST.open("a", encoding="utf-8") as f:
         f.write(f"\n## {stamp}\n" + "\n".join(lines) + "\n")
-        f.write(f"- {published} published, {rejected} rejected, {errors} errors, "
-                f"{len(pending)} topics were pending\n")
+        summary = (f"- {published} products ready, {rejected} rejected, {errors} errors, "
+                   f"{len(pending)} topics were pending")
+        f.write(summary + "\n")
 
+    notify.send(notify.run_report(stamp, lines + [summary]))
     print(f"Done: {published} published, {rejected} rejected, {errors} errors.")
     if not published and not rejected:
         sys.exit(1)

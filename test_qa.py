@@ -13,6 +13,7 @@ import qa  # noqa: E402
 import weekly_run as wr  # noqa: E402
 import lessons  # noqa: E402
 import pricing  # noqa: E402
+import notify  # noqa: E402
 
 TOPIC = "pre-trip packing checklist for a week-long road trip"
 
@@ -364,6 +365,57 @@ class T(unittest.TestCase):
             self.assertFalse(ev(s, rules=3))
         finally:
             qa.judge, qa.rule_problems = orig
+
+
+class NotifyTests(unittest.TestCase):
+    def setUp(self):
+        self.sent = []
+        self.orig = notify.urllib.request.urlopen
+        notify.urllib.request.urlopen = lambda req, timeout=0: (
+            self.sent.append((req.full_url, json.loads(req.data))) or type("R", (), {"read": lambda s: b""})())
+        self.addCleanup(setattr, notify.urllib.request, "urlopen", self.orig)
+        self.addCleanup(os.environ.pop, "DISCORD_WEBHOOK_URL", None)
+
+    def test_no_webhook_means_no_send(self):
+        os.environ.pop("DISCORD_WEBHOOK_URL", None)
+        self.assertFalse(notify.send("hi"))
+        self.assertEqual(self.sent, [])
+
+    def test_send_truncates_and_blocks_mentions(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.example/hook"
+        self.assertTrue(notify.send("@everyone " + "x" * 5000))
+        url, body = self.sent[0]
+        self.assertLessEqual(len(body["content"]), notify.LIMIT)
+        self.assertEqual(body["allowed_mentions"], {"parse": []})
+
+    def test_failure_never_raises_or_leaks_url(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.example/secret-token"
+        def boom(req, timeout=0):
+            raise OSError("https://discord.example/secret-token refused")
+        notify.urllib.request.urlopen = boom
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertFalse(notify.send("hi"))
+        self.assertNotIn("secret-token", buf.getvalue())
+
+    def test_issue_report_keeps_link_when_long(self):
+        msg = notify.issue_report("Publish report 2026-12-07", "y" * 5000, "https://x/issues/1")
+        self.assertTrue(msg.endswith("https://x/issues/1"))
+        self.assertLessEqual(len(msg), notify.LIMIT)
+
+    def test_weekly_run_posts_digest_lines(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.example/hook"
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("topics.txt").write_text(TOPIC)
+        gp.call_llm = Fake([product()], [GOOD])
+        wr.main()
+        text = self.sent[-1][1]["content"]
+        self.assertIn("Weekly run", text)
+        self.assertIn("PASSED 4.2", text)
 
 
 class PricingTests(unittest.TestCase):

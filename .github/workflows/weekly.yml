@@ -37,6 +37,7 @@ jobs:
           PRODUCTS_PER_RUN: "3"
           SLEEP_SECONDS: "15"
           QA_MIN_OVERALL: ${{ vars.QA_MIN_OVERALL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
       - name: Commit results
         if: always()   # keep rejections/digest even when the run exits non-zero
