@@ -385,6 +385,12 @@ class PricingTests(unittest.TestCase):
         self.assertLess(pricing.recommend([699, 699, 699], 20)["price_cents"], base)
         self.assertGreater(pricing.recommend([699, 699, 699], 64)["price_cents"], base)
 
+    def test_short_pdf_is_priced_one_point_lower(self):
+        full = pricing.recommend([995, 995, 995], 36)["price_cents"]
+        self.assertEqual(pricing.recommend([995, 995, 995], 36, pages=4)["price_cents"],
+                         pricing.step(full, -1))
+        self.assertEqual(pricing.recommend([995, 995, 995], 36, pages=0)["price_cents"], full)
+
     def test_review_needs_data_and_moves_one_step(self):
         self.assertEqual(pricing.review(699, 50, 0, 30)["change"], "none")   # too few views
         self.assertEqual(pricing.review(699, 500, 0, 7)["change"], "none")   # too soon

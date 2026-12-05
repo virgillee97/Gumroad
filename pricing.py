@@ -2,7 +2,7 @@
 """Price recommendations, kept in code so the weekly Claude routine does no arithmetic.
 
 The routine collects comparable prices with Gumroad's search_products, then runs:
-  python pricing.py recommend --items 36 --prices 499 799 999 1200
+  python pricing.py recommend --items 36 --pages 4 --prices 499 799 999 1200
   python pricing.py review --price 699 --views 140 --sales 0 --days 20
 Prices are cents in the store currency. Stdlib only.
 """
@@ -14,6 +14,7 @@ POINTS = [299, 399, 499, 599, 699, 799, 999, 1299, 1499]  # allowed price points
 MIN_COMPARABLES = 3
 UNDERCUT = 0.9          # a new seller with no reviews prices a little under the market
 COMPARABLE_RANGE = (100, 5000)  # ignore free listings and big premium bundles
+SMALL_PAGES = 5
 MIN_VIEWS, MIN_DAYS, RAISE_CONVERSION = 100, 14, 0.08
 
 
@@ -31,7 +32,7 @@ def fallback(items: int) -> int:
     return 499 if items < 30 else 699 if items < 50 else 799
 
 
-def recommend(prices: list, items: int) -> dict:
+def recommend(prices: list, items: int, pages: int = 0) -> dict:
     comps = [p for p in prices if COMPARABLE_RANGE[0] <= p <= COMPARABLE_RANGE[1]]
     if len(comps) < MIN_COMPARABLES:
         return {"price_cents": fallback(items), "basis": "fallback (too few comparables)",
@@ -40,7 +41,7 @@ def recommend(prices: list, items: int) -> dict:
     price = snap(median * UNDERCUT)
     while price > 2 * median and price > POINTS[0]:  # never far above the market
         price = step(price, -1)
-    if items < 24:
+    if items < 24 or 0 < pages <= SMALL_PAGES:  # small product: one point under the market
         price = step(price, -1)
     elif items >= 60:
         price = step(price, +1)
@@ -68,6 +69,7 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("recommend")
     r.add_argument("--items", type=int, required=True)
+    r.add_argument("--pages", type=int, default=0, help="PDF page count, 0 if unknown")
     r.add_argument("--prices", type=int, nargs="*", default=[])
     v = sub.add_parser("review")
     v.add_argument("--price", type=int, required=True)
@@ -75,5 +77,5 @@ if __name__ == "__main__":
     v.add_argument("--sales", type=int, required=True)
     v.add_argument("--days", type=int, required=True)
     a = ap.parse_args()
-    print(json.dumps(recommend(a.prices, a.items) if a.cmd == "recommend"
+    print(json.dumps(recommend(a.prices, a.items, a.pages) if a.cmd == "recommend"
                      else review(a.price, a.views, a.sales, a.days)))
