@@ -1,0 +1,11 @@
+# One topic per line. Lines starting with # are ignored.
+# Replace these placeholders with topics for ONE specific audience you know.
+# Specific beats generic: "move-in checklist for first-time renters in Canada"
+# will outsell "home organization checklist".
+
+weekly meal prep planner and grocery checklist for busy students
+first apartment move-in checklist for first-time renters
+pre-trip packing checklist for a week-long road trip
+monthly budget reset checklist for irregular income
+new puppy first-month care checklist
+home emergency preparedness checklist for winter storms
