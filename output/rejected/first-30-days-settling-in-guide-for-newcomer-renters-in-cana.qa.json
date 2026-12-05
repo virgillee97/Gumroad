@@ -1,0 +1,156 @@
+{
+  "product": {
+    "title": "First 30 Days Settling-In Guide for Newcomer Renters in Canada",
+    "subtitle": "A practical checklist and action plan to establish your home and secure your tenancy",
+    "intro": "Arriving in Canada as a newcomer brings many exciting opportunities, but securing and settling into your first rental home requires immediate, organized action. This guide provides a step-by-step checklist for your first 30 days to ensure your tenancy is properly established, financially organized, and practically comfortable.",
+    "sections": [
+      {
+        "heading": "Week 1: Immediate Housing and Safety Essentials",
+        "body": "Your first week focuses on securing your living space, ensuring basic safety, and documenting the physical condition of the property according to your lease or official sources.",
+        "checklist": [
+          "Inspect the entire rental unit thoroughly for pre-existing damage and take detailed photographs.",
+          "Complete and sign the official move-in inspection report with your landlord or property manager.",
+          "Obtain physical copies of your signed residential tenancy agreement and keep them in a safe place.",
+          "Test all smoke detectors and carbon monoxide detectors, following instructions in your lease or official sources.",
+          "Locate the main electrical breaker panel and water shut-off valves in your unit.",
+          "Test all door locks and window latches, requesting assistance from the landlord if required.",
+          "Locate the nearest emergency services and official community safety offices."
+        ]
+      },
+      {
+        "heading": "Week 1: Essential Utilities and Communication",
+        "body": "To make your home habitable and maintain connectivity, you must set up essential utilities and communication services that may not be included in your rent.",
+        "checklist": [
+          "Contact local utility providers to transfer or open accounts for electricity and gas in your name.",
+          "Research, compare, and book a reliable home high-speed internet and Wi-Fi service provider.",
+          "Purchase a Canadian SIM card and mobile phone plan with sufficient data for navigation.",
+          "Locate the nearest post office and update your mailing address for official documents.",
+          "Set up a system for sorting household waste and recycling according to municipal guidelines.",
+          "Read your building bylaws or rental rules regarding garbage disposal and common areas."
+        ]
+      },
+      {
+        "heading": "Week 2: Financial Setup and Coverage Options",
+        "body": "Establishing local banking relationships and reviewing protection options for your personal belongings are critical steps during your second week.",
+        "checklist": [
+          "Open a Canadian chequing and savings account with a major chartered bank using your landing documents.",
+          "Set up pre-authorized debit or automated transfers for monthly rent payments to your landlord.",
+          "Check your lease or official sources regarding any specific coverage policies for personal property.",
+          "Review your coverage policy documents to ensure alignment with your personal property value.",
+          "Set up a monthly budget specifically tracking rent, utilities, and routine household expenses.",
+          "Register for online banking and enable electronic statements for proof of address records.",
+          "Keep receipts for all initial move-in expenses and deposits in a dedicated digital folder."
+        ]
+      },
+      {
+        "heading": "Week 2: Neighborhood Orientation and Local Services",
+        "body": "Familiarize yourself with your immediate neighborhood to access daily necessities, health resources, and public transportation efficiently.",
+        "checklist": [
+          "Purchase a regional transit card and load it with funds according to local transport guidelines.",
+          "Walk the immediate neighborhood to locate the nearest grocery stores, pharmacies, and banks.",
+          "Identify the closest public transit stops and major bus routes from your front door.",
+          "Check your lease or official sources for information on how to access local health resources or clinics.",
+          "Locate nearby public libraries, community centers, and newcomer settlement service agencies.",
+          "Find the closest hardware store and convenience store for minor emergency household supplies.",
+          "Test your daily commute route to your workplace or educational institution during peak hours."
+        ]
+      },
+      {
+        "heading": "Week 3: Furniture, Appliances, and Home Setup",
+        "body": "Transform your empty space into a functional home by acquiring necessary furniture, setting up a kitchen, and establishing a comfortable living environment.",
+        "checklist": [
+          "Measure all doorways, hallways, and room dimensions before purchasing large furniture items.",
+          "Source affordable furniture through local online marketplaces, secondhand stores, or discount retailers.",
+          "Purchase essential kitchen cookware, plates, utensils, and basic food storage containers.",
+          "Buy cleaning supplies, a vacuum cleaner, a mop, and basic waste bins for every room.",
+          "Set up your bed with a mattress, pillows, and clean linens to ensure proper rest.",
+          "Purchase basic lighting, window coverings or curtains, and power surge protectors.",
+          "Dispose of all moving boxes and packing materials safely in designated recycling bins."
+        ]
+      },
+      {
+        "heading": "Week 4: Administrative Compliance and Long-Term Integration",
+        "body": "Finalize all official updates to your personal records, build positive relationships with your landlord, and integrate into the local community infrastructure.",
+        "checklist": [
+          "Update your residential address with Immigration, Refugees and Citizenship Canada (IRCC).",
+          "Update your new address on your provincial documents and driver license if applicable.",
+          "Notify your employer, bank, and mobile provider of your permanent residential address.",
+          "Introduce yourself briefly to your immediate neighbors or building superintendent as a courtesy.",
+          "Review your tenancy agreement clauses regarding guest policies and notice periods.",
+          "Establish a routine maintenance schedule for cleaning air filters, checking drains, and testing alarms.",
+          "Save emergency maintenance contact numbers for your landlord or property management company."
+        ]
+      }
+    ],
+    "closing": "Completing these steps within your first 30 days establishes a secure foundation for your life in Canada. Keep all receipts, lease agreements, and utility accounts organized in a single folder for easy access throughout your tenancy."
+  },
+  "status": "rejected",
+  "revised": false,
+  "revision_discarded": true,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [
+    "legal or regulatory claim 'legally': Arriving in Canada as a newcomer brings many exciting opportunities, but securing and settling into ",
+    "legal or regulatory claim 'bylaws': Read your building bylaws or strata rules regarding garbage disposal, moving hours, and common areas"
+  ],
+  "judge_problems": [
+    "advice risk: Check your lease or official sources regarding any specific coverage policies for personal property.",
+    "advice risk: Review your coverage policy documents to ensure alignment with your personal property value.",
+    "legal or regulatory claim 'bylaws': Read your building bylaws or rental rules regarding garbage disposal and common areas.",
+    "Item 'Research, compare, and book a reliable home high-speed internet and Wi-Fi service provider' lacks concrete lead times, which is problematic since internet installation in Canada can sometimes take over a week.",
+    "Item 'Research and register with a local family doctor or visit the nearest walk-in medical clinic' is overly broad for newcomers; finding an accepting family doctor in Canada can take years, so the checklist should specify joining provincial waitlists.",
+    "Item 'Update your residential address with Immigration, Refugees and Citizenship Canada (IRCC)' lacks the specific legal timeframe mandated for notifying IRCC of an address change (typically within 30 days of moving)."
+  ],
+  "second_try": {
+    "passed": false,
+    "overall": 3.8,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 4,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The item 'Test all smoke detectors and carbon monoxide detectors, replacing batteries if necessary' is unsafe; tenants in Canada are typically not responsible for replacing hardwired or building-wide safety device components, and testing should involve pressing the test button rather than opening or servicing them without landlord consent.",
+      "The item 'Join provincial medical waitlists to find an accepting family doctor and identify the nearest walk-in clinic' is overly generic and lacks specific provincial portal names or actionable intake steps (e.g., Health Care Connect in Ontario, Health Line in BC).",
+      "The item 'Update your new address on your provincial health card application and driver license if applicable' is too vague regarding statutory timelines, which vary by province (often 30 to 90 days), though general guidance is given, specific provincial links or exact reporting requirements are omitted.",
+      "The item 'Test your daily commute route to your workplace or educational institution during peak hours' is more of an optional lifestyle tip than a strict settling-in or tenancy security task.",
+      "The intro and subtitle promise a comprehensive 'action plan to secure your tenancy', but the content lacks proactive advice on tenant rights, documenting maintenance requests in writing, or handling dispute resolutions with landlords."
+    ]
+  },
+  "sensitive": false,
+  "audit": {
+    "passed": false,
+    "claims": [
+      {
+        "text": "Update your residential address with Immigration, Refugees and Citizenship Canada (IRCC).",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Update your new address on your provincial documents and driver license if applicable.",
+        "type": "government_process",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [
+      "advice risk: Check your lease or official sources regarding any specific coverage policies for personal property.",
+      "advice risk: Review your coverage policy documents to ensure alignment with your personal property value.",
+      "legal or regulatory claim 'bylaws': Read your building bylaws or rental rules regarding garbage disposal and common areas."
+    ],
+    "revised": true,
+    "first_problems": [
+      "advice risk: The guide mentions obtaining mandatory tenant insurance, which could be interpreted as specific financial/legal insurance advice, though it is standard renter guidance.",
+      "advice risk: The guide suggests registering with a local family doctor or visiting a walk-in clinic, which touches upon healthcare navigation."
+    ]
+  }
+}

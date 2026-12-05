@@ -19,5 +19,14 @@
     "The item 'Provide constant access to fresh, clean water in a tip-resistant bowl' is a continuous state rather than a discrete check-off task.",
     "Consider adding specific actionable prompts for parasite testing frequency and emergency vet contacts.",
     "Some training tasks like 'Teach a gentle take cue' could benefit from slightly more explicit procedural guidance to ensure successful execution by novice owners."
-  ]
+  ],
+  "audit": {
+    "passed": false,
+    "claims": [],
+    "problems": [
+      "advice risk: Medical advice regarding puppy vaccination schedules, parasite screening, flea/tick/heartworm prevention, and monitoring for illness.",
+      "advice risk: Veterinary care directives including scheduling a wellness checkup within 48 to 72 hours and spaying/neutering timelines."
+    ],
+    "revised": false
+  }
 }

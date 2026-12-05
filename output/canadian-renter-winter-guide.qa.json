@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.4,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 5,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [
+    "item over 25 words [Heating Systems and Radiators]: Test all radiators, baseboard heaters, or vents by turning them on for 15 minutes before the first deep freeze, noting that an initial burning dust smell may persist for up to an hour.",
+    "item over 25 words [Preventing Frozen Pipes]: Let faucets drip a slow, steady stream (about the width of a pencil lead) during extreme cold warnings, ensuring the drain is completely clear to prevent overflowing sinks during extended cold snaps."
+  ],
+  "judge_problems": [
+    "In the heating section, item 1 states 'noting that an initial burning dust smell may persist for up to an hour,' which is informative rather than actionable. Fix by splitting into an action step and a note.",
+    "In the heating section, item 3 mentions meeting legal minimum indoor temperatures without providing concrete temperature numbers or ranges (e.g., 21\u00b0C). Fix by adding specific standard temperature guidelines.",
+    "In the pipe freezing section, item 3 has an excessively long sentence that is hard to follow. Fix by splitting the instruction about dripping faucets and drain clarity into two distinct tasks."
+  ],
+  "first_pass": {
+    "passed": true,
+    "overall": 4.4,
+    "scores": {
+      "specificity": 4,
+      "actionability": 5,
+      "accuracy_safety": 4,
+      "promise_delivered": 5,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [
+      "advice, not a task [Ventilation and Condensation Control]: Avoid drying wet laundry on indoor drying racks without running a portable dehumidifier or opening a window briefly."
+    ],
+    "judge_problems": [
+      "In the Emergency Preparedness section, the step to 'Store a three-day supply of non-perishable food' lacks a specific minimum calorie or water volume guideline (e.g., 4 liters of water per person per day).",
+      "The instruction to 'Test all radiators, baseboard heaters, or vents by turning them on for 15 minutes' lacks a specific warning about the initial burning off of dust and how long that smell might persist.",
+      "In the Preventing Frozen Pipes section, the step regarding letting faucets drip lacks a critical warning to ensure the drain is completely clear to prevent overflowing sinks during extended cold snaps."
+    ]
+  },
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Check your lease or official sources to understand guidelines regarding indoor temperature maintenance expectations.",
+        "type": "other",
+        "needs_official_source": true
+      },
+      {
+        "text": "Review your lease or official sources to understand tenant responsibilities regarding plumbing and water management during cold weather.",
+        "type": "other",
+        "needs_official_source": true
+      },
+      {
+        "text": "Check your lease or official sources regarding building policies for common walkways and parking lots.",
+        "type": "other",
+        "needs_official_source": true
+      },
+      {
+        "text": "Check your lease or official sources regarding guidelines for accessing breaker panels in your rental unit.",
+        "type": "other",
+        "needs_official_source": true
+      },
+      {
+        "text": "Sign up for local municipal severe weather alerts and utility outage notification systems.",
+        "type": "government_process",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "revised": true,
+    "first_problems": [
+      "law claim: Check that your apartment meets the legal minimum indoor temperature set by your province or municipality.",
+      "law claim: Always document maintenance requests in writing to ensure compliance with provincial residential tenancy acts.",
+      "advice risk: Provides instructions on handling heating units, electrical panels, and emergency water shut-off valves, which could pose safety hazards or risk property damage if performed incorrectly by tenants.",
+      "advice risk: Mentions legal compliance and rights under provincial residential tenancy acts, which may be construed as legal advice."
+    ]
+  }
+}

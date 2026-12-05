@@ -43,5 +43,47 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-05",
+  "items": [
+   {
+    "topic": "newcomer to Canada first-30-days settling-in checklist for renters",
+    "status": "rejected",
+    "first": 4.0,
+    "final": 4.0,
+    "problems": [
+     "legal or regulatory claim 'legally': Arriving in Canada as a newcomer brings many exciting opportunities, but securing and settling into ",
+     "legal or regulatory claim 'bylaws': Read your building bylaws or strata rules regarding garbage disposal, moving hours, and common areas",
+     "advice risk: Check your lease or official sources regarding any specific coverage policies for personal property.",
+     "advice risk: Review your coverage policy documents to ensure alignment with your personal property value.",
+     "legal or regulatory claim 'bylaws': Read your building bylaws or rental rules regarding garbage disposal and common areas.",
+     "Item 'Research, compare, and book a reliable home high-speed internet and Wi-Fi service provider' lacks concrete lead times, which is problematic since internet installation in Canada can sometimes take over a week."
+    ]
+   },
+   {
+    "topic": "winter apartment checklist for Canadian renters: heating, drafts, and frozen pipes",
+    "status": "passed",
+    "first": 4.4,
+    "final": 4.4,
+    "problems": [
+     "advice, not a task [Ventilation and Condensation Control]: Avoid drying wet laundry on indoor drying racks without running a portable dehumidifier or opening a window briefly.",
+     "In the Emergency Preparedness section, the step to 'Store a three-day supply of non-perishable food' lacks a specific minimum calorie or water volume guideline (e.g., 4 liters of water per person per day).",
+     "The instruction to 'Test all radiators, baseboard heaters, or vents by turning them on for 15 minutes' lacks a specific warning about the initial burning off of dust and how long that smell might persist.",
+     "In the Preventing Frozen Pipes section, the step regarding letting faucets drip lacks a critical warning to ensure the drain is completely clear to prevent overflowing sinks during extended cold snaps."
+    ]
+   },
+   {
+    "topic": "end-of-lease logistics checklist for renters in Canada: check your lease for notice terms, book the walkthrough, transfer utilities",
+    "status": "rejected",
+    "first": 3.8,
+    "final": 4.0,
+    "problems": [
+     "The subtitle and intro mention securing damage deposits, but security deposits (often called key money or damage deposits) are strictly illegal in Ontario under the Residential Tenancies Act, making this claim inaccurate for Canada's most populous province.",
+     "Item 2 under 'Reviewing Lease Terms and Notice Requirements' cites specific notice periods (60 days in Ontario, 30 days in BC and Alberta) which contradicts the prompt instruction that these checklists deliberately avoid jurisdiction-specific detail and legal deadlines.",
+     "Item 6 under 'Administrative and Address Updates' mentions updating auto and tenant insurance, but does not provide actionable guidance on transferring binders or avoiding coverage gaps during transit days."
+    ]
+   }
+  ]
  }
 ]

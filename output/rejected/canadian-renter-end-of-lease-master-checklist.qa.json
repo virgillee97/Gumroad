@@ -1,0 +1,161 @@
+{
+  "product": {
+    "title": "Canadian Renter End-of-Lease Master Checklist",
+    "subtitle": "A practical guide to managing your move-out logistics seamlessly across Canadian rental markets.",
+    "intro": "Moving out of a rental property requires precise scheduling and meticulous coordination with landlords, utility providers, and moving companies. Use this guide to ensure a smooth transition.",
+    "sections": [
+      {
+        "heading": "Reviewing Lease Terms and Notice Requirements",
+        "body": "Before taking any physical action, review your lease agreement to understand your obligations regarding notice periods, lease termination dates, and specific move-out clauses.",
+        "checklist": [
+          "Locate and read your original residential tenancy agreement to verify the exact end-of-lease date.",
+          "Check your lease or official sources to determine the required notice period.",
+          "Draft a formal written notice to vacate addressed to your landlord or property management company.",
+          "Deliver the notice via an agreed-upon traceable method such as registered mail or email.",
+          "Obtain written confirmation of receipt and acceptance of your notice from the landlord.",
+          "Review your lease for any specific carpet cleaning or professional cleaning clauses.",
+          "Check your lease or official sources regarding final partial month payment terms and proration."
+        ]
+      },
+      {
+        "heading": "Scheduling Move-Out Inspections",
+        "body": "The move-out walkthrough is your primary evidence of the property's condition. Participate in this inspection alongside your landlord.",
+        "checklist": [
+          "Contact your landlord at least three weeks prior to moving to schedule the final walkthrough inspection.",
+          "Schedule the inspection for after all your belongings are removed and deep cleaning is complete.",
+          "Review your original move-in inspection report to compare baseline wear and tear against current condition.",
+          "Test all smoke detectors and carbon monoxide detectors, replacing batteries if necessary.",
+          "Check all light fixtures and replace any burned-out incandescent or LED bulbs.",
+          "Inspect walls, baseboards, and doors for scuffs, nail holes, or damage that requires patching.",
+          "Ensure all keys, garage door openers, mailbox keys, and fob passcodes are gathered for handover."
+        ]
+      },
+      {
+        "heading": "Transferring and Disconnecting Utilities",
+        "body": "Failing to disconnect utilities on time can result in paying for the incoming tenant's consumption. Plan these requests in advance.",
+        "checklist": [
+          "Contact your electricity provider to schedule service termination for your exact move-out date.",
+          "Contact your natural gas provider to schedule service disconnection or transfer.",
+          "Notify your internet and cable service providers of your move date and schedule cancellation or relocation.",
+          "Contact your municipal water utility if billed separately from rent to close your account.",
+          "Record final meter readings for electricity, gas, and water on your last day and take clear photographs.",
+          "Request final paperless billing statements and ensure your forwarding address is updated with each utility.",
+          "Set up utility accounts for your new residence to ensure continuity of service upon arrival."
+        ]
+      },
+      {
+        "heading": "Deep Cleaning and Property Restoration",
+        "body": "Leave the property in pristine condition to avoid disputes over cleanliness standards. Clean thoroughly room by room.",
+        "checklist": [
+          "Wipe down all baseboards, door frames, and interior doors with a damp microfiber cloth.",
+          "Clean the interior and exterior of kitchen appliances, including the oven, range hood, and refrigerator.",
+          "Scrub bathroom tiles, grout, tubs, sinks, and toilets to remove soap scum and mineral deposits.",
+          "Wash all interior windows, window sills, and window tracks.",
+          "Vacuum all carpets thoroughly, and hire a professional steam cleaner if required by your lease or pet addendum.",
+          "Mop all hard surface floors with appropriate cleaner.",
+          "Empty and wipe out all kitchen and bathroom cabinets and drawers."
+        ]
+      },
+      {
+        "heading": "Administrative and Address Updates",
+        "body": "Ensure your personal data, mail delivery, and government documentation reflect your new address immediately to prevent identity theft or missed correspondence.",
+        "checklist": [
+          "Submit a Change of Address request with postal services to forward your mail for a minimum of six months.",
+          "Update your address with the national tax agency via online account access or by phone.",
+          "Update your provincial health insurance card and driver's license address within official timelines.",
+          "Notify your employer's human resources and payroll department of your new residential address.",
+          "Update your banking, credit card, and investment institutions.",
+          "Transfer your tenant insurance binder to the new address in advance and notify your auto insurance provider.",
+          "Cancel or update local subscriptions, gym memberships, and delivery services."
+        ]
+      },
+      {
+        "heading": "Key Handover and Final Inspection",
+        "body": "The final step involves officially surrendering possession of the unit and completing all exit documentation according to guidelines.",
+        "checklist": [
+          "Complete the final cleaning and pack out all personal property before the official handover time.",
+          "Attend the scheduled move-out inspection with the landlord and sign the final condition report.",
+          "Request a copy of the signed move-out inspection report immediately for your records.",
+          "Hand over all sets of physical keys, parking passes, storage locker keys, and electronic fobs.",
+          "Provide your landlord with a clear, written forwarding address for future correspondence.",
+          "Check your lease or official sources regarding timelines for final account reconciliations or return payouts.",
+          "Follow up in writing if itemized statements or final administrative documents are not received within expected timeframes."
+        ]
+      }
+    ],
+    "closing": "Keep this checklist along with your lease agreement, move-in report, move-out report, and utility confirmation numbers in a dedicated folder. Having a documented paper trail protects your rights and ensures a dispute-free end to your tenancy."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "advice risk: Provides specific guidance on legal tenancy notice periods and lease termination clauses which may vary significantly by Canadian province or territory.",
+    "advice risk: Instructs users on deposit return timelines and final account reconciliations, which are governed by specific provincial residential tenancy acts.",
+    "The checklist covers standard end-of-lease logistics well, but misses critical safety and money-related steps like documenting existing pre-existing damages with photos on the final day, and explicitly requesting the security deposit (or damage deposit) return timeline.",
+    "Item 'Test all smoke detectors and carbon monoxide detectors, replacing batteries if necessary' is good, but should explicitly remind renters to leave them working and not remove batteries they installed.",
+    "The intro mentions provincial tenancy guidelines, but the checklist items could be slightly tighter on ensuring final deposit settlement requests are put in writing alongside the forwarding address."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.8,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 4,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The subtitle and intro mention securing damage deposits, but security deposits (often called key money or damage deposits) are strictly illegal in Ontario under the Residential Tenancies Act, making this claim inaccurate for Canada's most populous province.",
+      "Item 2 under 'Reviewing Lease Terms and Notice Requirements' cites specific notice periods (60 days in Ontario, 30 days in BC and Alberta) which contradicts the prompt instruction that these checklists deliberately avoid jurisdiction-specific detail and legal deadlines.",
+      "Item 6 under 'Administrative and Address Updates' mentions updating auto and tenant insurance, but does not provide actionable guidance on transferring binders or avoiding coverage gaps during transit days."
+    ]
+  },
+  "sensitive": false,
+  "audit": {
+    "passed": false,
+    "claims": [
+      {
+        "text": "Deliver the notice via an agreed-upon traceable method such as registered mail or email.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Submit a Change of Address request with postal services to forward your mail for a minimum of six months.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Update your address with the national tax agency via online account access or by phone.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Update your provincial health insurance card and driver's license address within official timelines.",
+        "type": "government_process",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [
+      "advice risk: Provides specific guidance on legal tenancy notice periods and lease termination clauses which may vary significantly by Canadian province or territory.",
+      "advice risk: Instructs users on deposit return timelines and final account reconciliations, which are governed by specific provincial residential tenancy acts."
+    ],
+    "revised": true,
+    "first_problems": [
+      "law claim: Confirm whether your province requires rent to be paid in full for the final partial month or if proration applies.",
+      "law claim: Review statutory timelines for final account reconciliations or return payouts in your province.",
+      "advice risk: Provides instructions on how to legally terminate a residential lease agreement, which borders on legal guidance regarding tenancy laws.",
+      "advice risk: Advises on statutory timelines and provincial board requirements, which varies heavily by jurisdiction and requires formal legal or regulatory verification."
+    ]
+  }
+}
