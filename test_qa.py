@@ -14,16 +14,26 @@ import weekly_run as wr  # noqa: E402
 TOPIC = "pre-trip packing checklist for a week-long road trip"
 
 
-WORDS = ["charger", "sunscreen", "tire gauge", "maps", "snacks", "towels", "umbrella",
-         "first aid kit", "water bottles", "sunglasses", "jumper cables", "pillow"]
+ITEMS = ["Charge the phone and portable battery", "Print paper maps for dead zones",
+         "Check tire pressure with a gauge", "Pack a first aid kit in the glovebox",
+         "Fill four reusable water bottles", "Buy sunscreen and apply before driving",
+         "Book the first night's hotel", "Download offline playlists",
+         "Wash the windshield and top up fluid", "Put jumper cables under the seat",
+         "Photograph insurance and registration papers", "Pack towels for beach stops"]
 
 
 def product(n=3):
     secs = [{"heading": f"Section {i}", "body": f"Body {i}",
-             "checklist": [f"Check the {WORDS[i * 4 + j]} is packed" for j in range(4)]}
+             "checklist": [ITEMS[i * 4 + j] for j in range(4)]}
             for i in range(n)]
     return {"title": "Road Trip Pack", "subtitle": "s", "intro": "i",
             "sections": secs, "closing": "c"}
+
+
+def one_rule_product():
+    p = product()
+    p["sections"][0]["checklist"][0] = "Avoid overpacking the trunk"
+    return p
 
 
 def bad_product():
@@ -112,6 +122,21 @@ class T(unittest.TestCase):
         self.assertIn("REJECTED 3.0 |", dg)
         self.assertFalse(any(x.endswith(".pdf") for x in files))
         self.assertEqual(code, 0)
+
+    def test_passing_product_with_rule_problem_gets_cleanup_pass(self):
+        f = Fake([one_rule_product()], [GOOD, GOOD], [product()])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "listing"])
+        self.assertNotIn("Avoid", Path("output/road-trip-pack.json").read_text())
+        self.assertEqual(st["done"], [TOPIC])
+
+    def test_worse_cleanup_keeps_original(self):
+        f = Fake([one_rule_product()], [GOOD, BAD], [product()])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "listing"])
+        self.assertIn("Avoid", Path("output/road-trip-pack.json").read_text())
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertIn("PASSED 4.2", dg)
 
     def test_listing_failure_does_not_block_publish(self):
         f = Fake([product()], [GOOD], listings=[RuntimeError("503")])

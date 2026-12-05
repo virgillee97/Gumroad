@@ -1,5 +1,7 @@
 """Quality gate: rule checks + LLM judge + one revision pass. Stdlib only.
 
+A product that fails, or passes with leftover rule problems, gets one revision pass.
+
 gate() returns a report dict with status "passed" or "rejected".
 It raises QAError when the judge/revision call or its JSON fails, so the caller can
 fail closed (publish nothing) and retry the topic next week without recording it.
@@ -33,7 +35,10 @@ titles/subtitles that promise more than the content delivers, and generic filler
 Return ONLY JSON: {{"problems": [str, ...],
  "scores": {{"specificity": 1-5, "actionability": 1-5, "accuracy_safety": 1-5,
             "promise_delivered": 1-5, "depth_uniqueness": 1-5}}}}
-Scores are integers, 5 = excellent, 1 = unacceptable. Put concrete fixes in problems."""
+Scores are integers, 5 = excellent, 1 = unacceptable. Put concrete fixes in problems.
+If the topic involves safety, health, emergencies, pets, children, money or legal matters,
+check that the critical steps are present and specific (distances, amounts, frequencies).
+A missing critical step is a problem and lowers accuracy_safety and promise_delivered."""
 
 REVISE_PROMPT = """Rewrite this printable checklist product to fix every problem listed.
 Topic: {topic}
@@ -121,10 +126,14 @@ def revise(product: dict, topic: str, problems: list) -> dict:
 def gate(product: dict, topic: str):
     """Returns (final_product, report). Raises QAError -> caller publishes nothing."""
     first = evaluate(product, topic)
-    if first["passed"]:
+    if first["passed"] and not first["rule_problems"]:
         return product, {"status": "passed", "revised": False, **first}
     revised = revise(product, topic, first["rule_problems"] + first["judge_problems"])
     second = evaluate(revised, topic)
+    if first["passed"] and not second["passed"]:
+        # Cleanup attempt made it worse; the original already passed, so keep it.
+        return product, {"status": "passed", "revised": False, "revision_discarded": True,
+                         **first, "second_try": second}
     report = {"status": "passed" if second["passed"] else "rejected", "revised": True,
               **second, "first_pass": first}
     return revised, report
