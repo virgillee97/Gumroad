@@ -277,6 +277,11 @@ class T(unittest.TestCase):
         self.assertIn("Do NOT list missing", qa.JUDGE_PROMPT)
         self.assertIn("must NOT contain those", lessons.PROMPT)
 
+    def test_writing_prompt_states_the_content_rules(self):
+        p = gp.build_prompt("t")
+        for needle in ("never cite or describe laws", "No legal", "violate human", "official sources"):
+            self.assertIn(needle, p)
+
     def test_sensitive_topics(self):
         for t in ("first aid kit checklist", "tax prep for freelancers", "new puppy care",
                   "renter deposit return", "roommate agreement checklist"):

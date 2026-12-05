@@ -1,3 +1,4 @@
 Audience: renters and people moving in Canada.
 Style: general, practical checklists a first-time renter can finish in one sitting. Name Canada in every topic.
-Avoid: provincial law or statute citations, legal, medical, financial or tax advice, safety-critical or health topics, anything about children or pets' health.
+Prefer: packing, cleaning, organising, planning, moving-day logistics, setting up a home, seasonal home prep, getting to know a new city, keeping records and photos.
+Avoid: anything about leases, deposits, notice periods, rent rules, evictions, insurance, taxes, immigration, health, safety-critical situations, children or pets' health, or any law, deadline or fee. Skip topics where the right answer depends on a province's rules.
