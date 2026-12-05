@@ -1,0 +1,11 @@
+{
+  "type": "calendar",
+  "style": "planner",
+  "year": 2027,
+  "week_start": "monday",
+  "title": "2027 Monthly Planner (A4)",
+  "subtitle": "Month pages with goals and notes, weeks start on Monday",
+  "intro": "A clean printable calendar for 2027: a year-at-a-glance page, then one page for every month with space to write. No holidays are printed, so it works wherever you live. Print the months you need on A4 paper.",
+  "closing": "Print a new month whenever you need one.",
+  "sections": []
+}

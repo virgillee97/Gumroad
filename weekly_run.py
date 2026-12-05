@@ -56,7 +56,7 @@ def make_product(topic: str):
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             product = gp.parse_json(gp.ask(gp.build_prompt(topic)))
-            problems = gp.validate(product)
+            problems = gp.validate(product, need_trackers=gp.is_tracker(topic))
             if not problems:
                 return product
             print(f"  attempt {attempt}: rejected ({'; '.join(problems)})")
@@ -109,6 +109,24 @@ def save_cover(path: Path) -> bool:
     except Exception as exc:
         print(f"  cover failed ({exc})")
         return False
+
+
+def ensure_calendars(now=None) -> list:
+    """From October, make next year's calendars (code only, no LLM) if they are missing.
+    The audit backlog then audits them like any other product."""
+    import calendars
+    if os.environ.get("MAKE_CALENDARS", "1") == "0":
+        return []
+    now = now or datetime.now(timezone.utc)
+    year = now.year + 1 if now.month >= 10 else now.year if now.month == 1 else None
+    if not year:
+        return []
+    try:
+        made = calendars.make_all(year, gp.OUT_DIR, cover=save_cover)
+    except Exception as exc:
+        print(f"  calendars failed ({exc}); will retry")
+        return [f"- CALENDAR ERROR (will retry) | {str(exc)[:120]}"]
+    return [f"- CALENDAR MADE | {p.name} (audit follows)" for p in made]
 
 
 def audit_backlog(limit: int = 3) -> list:
@@ -210,6 +228,7 @@ def main() -> None:
                          f" | {topic}")
         STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
+    lines += ensure_calendars()
     lines += audit_backlog()
     if items:
         lessons.record(stamp, items)
