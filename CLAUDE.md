@@ -13,7 +13,8 @@
 ## Status
 - Pipeline runs end to end (one Actions run made 3 PDFs from placeholder topics). The owner's manual review scored those drafts 6-7/10: duplicate items, advice lines that aren't tasks, US-only terms with no country stated, missing key items, thin depth.
 - Done: quality gate (`qa.py`, merged in PR #1); listing text (`listing.py`, PR #2).
-- Not done: real niche topics, publishing and marketing. No revenue yet.
+- Done: weekly cover image (PDF page 1 via poppler) and `GUMROAD_TASK.md`, a scheduled Claude task that drafts passed products on Gumroad (never publishes).
+- Not done: marketing. No revenue yet. First Gumroad draft: Canadian Relocation Checklist.
 - The QA judge and listing prompts have only been tested with a fake LLM, never the real Gemini API.
 
 ## Repo map
@@ -23,3 +24,4 @@
 - `weekly_run.py`: batch runner (`PRODUCTS_PER_RUN`=3); writes `state.json`, `digest.md` (`PASSED` / `REJECTED` / `ERROR (will retry)`).
 - `.github/workflows/weekly.yml`: Mondays 14:00 UTC plus manual run; secret `GEMINI_API_KEY`.
 - `test_qa.py`: offline fake-LLM tests. Run `python test_qa.py`.
+- `GUMROAD_TASK.md`: procedure for the scheduled Claude task that creates Gumroad drafts and proposes improvements.

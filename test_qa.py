@@ -138,6 +138,25 @@ class T(unittest.TestCase):
         self.assertEqual(st["done"], [TOPIC])
         self.assertIn("PASSED 4.2", dg)
 
+    def test_cover_is_best_effort(self):
+        orig = wr.shutil.which
+        try:
+            wr.shutil.which = lambda _: None  # no poppler: product must still publish
+            f = Fake([product()], [GOOD])
+            code, st, dg, files = self.run_weekly(f)
+        finally:
+            wr.shutil.which = orig
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertIn("NO COVER", dg)
+        self.assertFalse(any(x.endswith(".cover.png") for x in files))
+
+    def test_cover_created_when_pdftoppm_exists(self):
+        if not wr.shutil.which("pdftoppm"):
+            self.skipTest("pdftoppm not installed")
+        code, st, dg, files = self.run_weekly(Fake([product()], [GOOD]))
+        self.assertTrue(any(x.endswith("road-trip-pack.cover.png") for x in files))
+        self.assertNotIn("NO COVER", dg)
+
     def test_listing_failure_does_not_block_publish(self):
         f = Fake([product()], [GOOD], listings=[RuntimeError("503")])
         code, st, dg, files = self.run_weekly(f)
