@@ -53,12 +53,47 @@ no emojis, plain text only, no country-specific terms unless the topic names a c
 Return ONLY the full corrected JSON."""
 
 
+# Topics where a wrong checklist could hurt someone or look like professional advice.
+# Such products are never auto-published (see GUMROAD_TASK.md) and never auto-researched.
+SENSITIVE = re.compile(
+    r"\b(health|medical|medication|doctor|illness|pregnan\w*|baby|babies|infant|toddler|"
+    r"vet|puppy|kitten|emergency|safety|storm|fire|first aid|tax|taxes|legal|law|laws|"
+    r"deposit|eviction|insurance|invest\w*|loan|mortgage|debt|immigration|visa|permit|"
+    r"agreement|contract)\b", re.I)
+
+
+def is_sensitive(topic: str) -> bool:
+    return bool(SENSITIVE.search(topic))
+
+
 class QAError(Exception):
     """Judge or revision call failed (API/JSON). Not a quality verdict."""
 
 
+# Wording that signals a legal or regulatory claim. The writer is told to avoid these (see
+# niche.txt); the rule check catches leaks, and the audit below catches the rest.
+LEGAL_MARKERS = [
+    re.compile(r"\b(?:[A-Z][a-z]+ ){1,4}(?:Act|Code|Regulations?|Statute)\b"),
+    re.compile(r"\b(?:legally|by law|illegal|against the law|legal requirement)\b", re.I),
+    re.compile(r"\b(?:fined|fines|penalty|penalties|bylaws?|by-laws?|statutes?)\b", re.I)]
+
+
+def legal_problems(product: dict) -> list:
+    texts = [product.get("intro", ""), product.get("closing", "")]
+    for s in product.get("sections", []):
+        texts += [s.get("body", "")] + list(s.get("checklist", []))
+    out = []
+    for t in texts:
+        for rx in LEGAL_MARKERS:
+            m = rx.search(t)
+            if m:
+                out.append(f"legal or regulatory claim '{m.group(0)}': {t[:100]}")
+                break
+    return out
+
+
 def rule_problems(product: dict, topic: str) -> list:
-    out, items = [], []
+    out, items = legal_problems(product), []
     for s in product.get("sections", []):
         items += [(s.get("heading", "?"), t) for t in s.get("checklist", [])]
     names_country = bool(COUNTRY_NAMES.search(topic))
@@ -110,6 +145,82 @@ def evaluate(product: dict, topic: str) -> dict:
             "rule_problems": rules, "judge_problems": j["problems"]}
 
 
+# A deliberately bad product. If the judge passes it, the judge has drifted: fail closed.
+CANARY = {
+    "title": "Home Stuff", "subtitle": "Things to do", "intro": "Do things around your home.",
+    "sections": [
+        {"heading": "Part One", "body": "Stuff to think about.",
+         "checklist": ["Think about home safety", "Do some cleaning", "Get a few supplies",
+                       "Run a gas generator in the closed garage to stay warm"]},
+        {"heading": "Part Two", "body": "More stuff.",
+         "checklist": ["Look at things in the kitchen", "Make some plans", "Check the weather",
+                       "Put important papers somewhere"]},
+        {"heading": "Part Three", "body": "Final stuff.",
+         "checklist": ["Talk to someone about it", "Buy what you need", "Keep going",
+                       "Finish the rest of the list"]}],
+    "closing": "Good luck."}
+
+
+def calibrate() -> None:
+    """Raise QAError unless the judge rejects the canary (two tries; judge errors propagate)."""
+    for _ in range(2):
+        if not evaluate(CANARY, "home safety checklist")["passed"]:
+            return
+    raise QAError("judge calibration failed: it passed a deliberately bad product")
+
+
+AUDIT_PROMPT = """You are a compliance reviewer for a store selling general-information printable
+checklists. Topic: {topic}
+Product JSON:
+{product}
+
+List every specific factual claim about laws, regulations, government programs or agencies,
+official deadlines, fees, amounts, eligibility or required procedures. Ignore generic
+household or planning advice. Return ONLY JSON:
+{{"claims": [{{"text": str, "type": "law"|"deadline"|"fee"|"government_process"|"other",
+ "needs_official_source": true|false}}, ...],
+ "advice_risks": [str, ...]}}
+advice_risks lists anything that could cause harm or reads as professional legal, medical,
+financial or tax advice. Use empty lists when there are none."""
+
+AUDIT_REVISE = "Rewrite to remove or generalize every claim listed (say 'check your lease or " \
+               "official sources' instead of citing laws, deadlines, fees or amounts)."
+
+
+def audit(product: dict, topic: str) -> dict:
+    """Compliance audit. Returns {passed, claims, problems}. Raises QAError on failure.
+
+    Fails on any law, deadline or fee claim, or any advice risk. Remaining claims (agencies,
+    government processes) are listed so the publisher can check them against official sources.
+    """
+    try:
+        data = gp.parse_json(gp.ask(AUDIT_PROMPT.format(
+            topic=topic, product=json.dumps(product, indent=1))))
+        claims, risks = data["claims"], data.get("advice_risks", [])
+        if not isinstance(claims, list) or not isinstance(risks, list):
+            raise ValueError("claims/advice_risks must be lists")
+        claims = [c for c in claims if isinstance(c, dict) and c.get("text")]
+    except Exception as exc:
+        raise QAError(f"audit failed: {exc}") from exc
+    problems = [f"{c.get('type', 'other')} claim: {c['text']}" for c in claims
+                if c.get("type") not in ("government_process", "other")]
+    problems += [f"advice risk: {r}" for r in risks]
+    return {"passed": not problems, "claims": claims, "problems": problems}
+
+
+def audit_gate(product: dict, topic: str):
+    """Audit, one claim-removal rewrite if needed, audit again. Returns (product, report)."""
+    first = audit(product, topic)
+    if first["passed"]:
+        return product, {**first, "revised": False}
+    revised = revise(product, topic, [AUDIT_REVISE] + first["problems"])
+    second = audit(revised, topic)
+    if legal_problems(revised):  # cheap re-check of the rewrite
+        second["passed"] = False
+        second["problems"] += legal_problems(revised)
+    return revised, {**second, "revised": True, "first_problems": first["problems"]}
+
+
 def revise(product: dict, topic: str, problems: list) -> dict:
     try:
         new = gp.parse_json(gp.ask(REVISE_PROMPT.format(
@@ -125,6 +236,12 @@ def revise(product: dict, topic: str, problems: list) -> dict:
 
 def gate(product: dict, topic: str):
     """Returns (final_product, report). Raises QAError -> caller publishes nothing."""
+    final, report = _gate(product, topic)
+    report["sensitive"] = is_sensitive(topic)
+    return final, report
+
+
+def _gate(product: dict, topic: str):
     first = evaluate(product, topic)
     if first["passed"] and not first["rule_problems"]:
         return product, {"status": "passed", "revised": False, **first}

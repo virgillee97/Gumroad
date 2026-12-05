@@ -19,20 +19,24 @@ from pathlib import Path
 
 import generate_product as gp
 import listing
+import lessons
 import qa
+import research
 
 TOPICS = Path("topics.txt")
 STATE = Path("state.json")
 DIGEST = Path("digest.md")
 PER_RUN = int(os.environ.get("PRODUCTS_PER_RUN") or 3)
 MAX_ATTEMPTS = 3
+QUEUE_TARGET = 10  # refill the topic queue up to this many unused topics
 
 
 def load_topics() -> list:
     if not TOPICS.exists():
         sys.exit("topics.txt not found")
     lines = [l.strip() for l in TOPICS.read_text(encoding="utf-8").splitlines()]
-    return [l for l in lines if l and not l.startswith("#")]
+    human = [l for l in lines if l and not l.startswith("#")]
+    return human + [t for t in research.auto_topics() if t not in human]
 
 
 def load_state() -> dict:
@@ -49,7 +53,7 @@ def make_product(topic: str):
     """Ask the LLM, validate, retry. Returns a product dict or None."""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            product = gp.parse_json(gp.ask(gp.PROMPT.format(topic=topic)))
+            product = gp.parse_json(gp.ask(gp.build_prompt(topic)))
             problems = gp.validate(product)
             if not problems:
                 return product
@@ -99,6 +103,31 @@ def save_cover(path: Path) -> bool:
         return False
 
 
+def audit_backlog(limit: int = 3) -> list:
+    """Audit passed products made before the audit existed (verdict only, no rewrite)."""
+    lines = []
+    for qa_path in sorted(gp.OUT_DIR.glob("*.qa.json")):
+        if len(lines) >= limit:
+            break
+        report = json.loads(qa_path.read_text(encoding="utf-8"))
+        name = qa_path.name[:-len(".qa.json")]
+        prod_path = gp.OUT_DIR / f"{name}.json"
+        if report.get("status") != "passed" or "audit" in report or not prod_path.exists():
+            continue
+        try:
+            product = json.loads(prod_path.read_text(encoding="utf-8"))
+            report["audit"] = {**qa.audit(product, name.replace("-", " ")), "revised": False}
+        except Exception as exc:
+            print(f"  backlog audit of {name} failed ({exc}); will retry")
+            lines.append(f"- AUDIT ERROR (will retry) | {name}")
+            continue
+        qa_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        a = report["audit"]
+        lines.append(f"- AUDIT {'PASSED' if a['passed'] else 'FAILED'} | {name}"
+                     + ("" if a["passed"] else f" | {'; '.join(a['problems'][:3])}"))
+    return lines
+
+
 def save_rejected(product: dict, report: dict) -> None:
     """Keep the verdict of a rejected product for review (no PDF is made)."""
     d = gp.OUT_DIR / "rejected"
@@ -111,11 +140,26 @@ def main() -> None:
     state = load_state()
     skip = set(state["done"]) | set(state["rejected"])
     pending = [t for t in load_topics() if t not in skip]
+    if len(pending) < PER_RUN:  # queue is low: research new topics (best effort)
+        added = research.refill(sorted(skip | set(pending)), QUEUE_TARGET - len(pending))
+        if added:
+            print(f"Researched {len(added)} new topic(s)")
+            pending = [t for t in load_topics() if t not in skip]
     if not pending:
         print("No unused topics left. Add more lines to topics.txt.")
         return
 
-    lines, published, rejected, errors = [], 0, 0, 0
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if os.environ.get("QA_CALIBRATE", "1") != "0":
+        try:
+            qa.calibrate()
+        except Exception as exc:  # fail closed: a drifted or unreachable judge publishes nothing
+            print(f"  judge check failed, nothing published: {exc}")
+            with DIGEST.open("a", encoding="utf-8") as f:
+                f.write(f"\n## {stamp}\n- ERROR (will retry) | {str(exc)[:150]}\n")
+            sys.exit(1)
+
+    lines, published, rejected, errors, items = [], 0, 0, 0, []
     for topic in pending[:PER_RUN]:
         print(f"Topic: {topic}")
         try:
@@ -123,12 +167,21 @@ def main() -> None:
             if product is None:
                 raise qa.QAError("generation failed after repeated attempts")
             product, report = qa.gate(product, topic)  # QAError = fail closed
+            if report["status"] == "passed":  # compliance audit: laws, deadlines, fees, advice
+                product, report["audit"] = qa.audit_gate(product, topic)
+                if not report["audit"]["passed"]:
+                    report["status"] = "rejected"
+                    report["judge_problems"] = report["audit"]["problems"] + report["judge_problems"]
         except Exception as exc:  # judge outage, bad JSON, anything unexpected
             print(f"  ERROR, nothing published, will retry next run: {exc}")
             errors += 1
             lines.append(f"- ERROR (will retry) | {topic} | {str(exc)[:120]}")
             continue
         score = report["overall"]
+        first = report.get("first_pass", report)
+        items.append({"topic": topic, "status": report["status"], "first": first["overall"],
+                      "final": score, "problems": (first["rule_problems"]
+                                                   + first["judge_problems"])[:6]})
         if report["status"] == "passed":
             path = save(product, report)
             state["done"].append(topic)
@@ -145,7 +198,13 @@ def main() -> None:
                          f" | {topic}")
         STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    lines += audit_backlog()
+    if items:
+        lessons.record(stamp, items)
+        n = lessons.refresh()
+        tr = lessons.trend()
+        lines.append(f"- first-draft score this run {tr[0]}, previous runs {tr[1]}; "
+                     f"{n} lessons refreshed" if tr else "- no scores recorded")
     with DIGEST.open("a", encoding="utf-8") as f:
         f.write(f"\n## {stamp}\n" + "\n".join(lines) + "\n")
         f.write(f"- {published} published, {rejected} rejected, {errors} errors, "

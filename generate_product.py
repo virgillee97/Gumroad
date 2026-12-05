@@ -41,6 +41,21 @@ Return ONLY JSON with this exact shape:
 Rules: 5-7 sections, 5-8 checklist items each, specific and actionable, no filler,
 no emojis, plain text only."""
 
+DISCLAIMER = ("General information only, not legal, financial or medical advice. Rules, "
+              "deadlines and fees differ by place and change over time; confirm details "
+              "with official sources.")
+LESSONS = Path("lessons.txt")
+
+
+def build_prompt(topic: str) -> str:
+    """PROMPT plus the current lessons (written weekly by lessons.py), if any."""
+    prompt = PROMPT.format(topic=topic)
+    lessons = LESSONS.read_text(encoding="utf-8").strip() if LESSONS.exists() else ""
+    if lessons:
+        prompt += "\nLessons from past editor reviews (follow them):\n" + lessons
+    return prompt
+
+
 SAMPLE = {
     "title": "The Weekly Reset Checklist",
     "subtitle": "A one-page-per-area routine for a calmer home",
@@ -180,7 +195,10 @@ def render(p: dict, path: Path) -> None:
         block.append(table)
         story.append(KeepTogether(block))
 
-    story += [Spacer(1, 14), Paragraph(clean(p["closing"]), body)]
+    small = ParagraphStyle("D", parent=body, fontSize=8.5, leading=11, textColor=MUTED,
+                           spaceBefore=10)
+    story += [Spacer(1, 14), Paragraph(clean(p["closing"]), body),
+              Paragraph(clean(DISCLAIMER), small)]
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 
@@ -198,7 +216,7 @@ def main() -> None:
     elif args.json:
         product = json.loads(Path(args.json).read_text(encoding="utf-8"))
     else:
-        product = parse_json(ask(PROMPT.format(topic=args.topic)))
+        product = parse_json(ask(build_prompt(args.topic)))
 
     problems = validate(product)
     if problems:

@@ -13,7 +13,7 @@
 ## Status
 - Pipeline runs end to end (one Actions run made 3 PDFs from placeholder topics). The owner's manual review scored those drafts 6-7/10: duplicate items, advice lines that aren't tasks, US-only terms with no country stated, missing key items, thin depth.
 - Done: quality gate (`qa.py`, merged in PR #1); listing text (`listing.py`, PR #2).
-- Done: weekly cover image (PDF page 1 via poppler) and `GUMROAD_TASK.md`, a scheduled Claude task that drafts passed products on Gumroad (never publishes).
+- Done: weekly cover image (PDF page 1 via poppler); `research.py` refills the topic queue from `niche.txt` into `topics_auto.txt`; `GUMROAD_TASK.md`, a scheduled Claude task that drafts products on Gumroad and, after the owner has published 3 by hand, auto-publishes only non-sensitive products scoring 4.2+ (max 2 per week; a `PAUSE` file in the repo root stops it).
 - Not done: marketing. No revenue yet. First Gumroad draft: Canadian Relocation Checklist.
 - The QA judge and listing prompts have only been tested with a fake LLM, never the real Gemini API.
 
@@ -25,3 +25,6 @@
 - `.github/workflows/weekly.yml`: Mondays 14:00 UTC plus manual run; secret `GEMINI_API_KEY`.
 - `test_qa.py`: offline fake-LLM tests. Run `python test_qa.py`.
 - `GUMROAD_TASK.md`: procedure for the scheduled Claude task that creates Gumroad drafts and proposes improvements.
+- `research.py`, `niche.txt`, `topics_auto.txt`: automatic topic research. `topics.txt` stays human-curated.
+- `lessons.py`, `history.json`, `lessons.txt`: automatic learning loop. Judge complaints from first drafts are condensed weekly into <= 8 writing lessons that go into the writing prompt (data only). `qa.CANARY` is a deliberately bad product the judge must reject each run, or nothing is published (set `QA_CALIBRATE=0` to skip, tests do).
+- Compliance: `qa.audit_gate()` (compliance reviewer LLM) fails any law, deadline or fee claim and any advice risk, with one rewrite; `qa.legal_problems()` flags legal wording; every PDF carries a general-information disclaimer; old products get an audit backlog pass. Publishing needs the audit, the routine's own review and official-source checks (see `GUMROAD_TASK.md`).

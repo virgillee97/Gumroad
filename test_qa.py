@@ -7,9 +7,11 @@ import unittest
 from pathlib import Path
 
 os.environ["SLEEP_SECONDS"] = "0"
+os.environ["QA_CALIBRATE"] = "0"  # off by default so call sequences stay simple
 import generate_product as gp  # noqa: E402
 import qa  # noqa: E402
 import weekly_run as wr  # noqa: E402
+import lessons  # noqa: E402
 
 TOPIC = "pre-trip packing checklist for a week-long road trip"
 
@@ -55,17 +57,29 @@ LISTING = {"title": "Road Trip Packing Checklist", "short_description": "Printab
            "description": "A printable checklist with 3 sections.", "tags": ["road trip", "packing", "travel"]}
 
 
+CLEAN_AUDIT = {"claims": [{"text": "Update your address with Canada Post", "type": "government_process",
+                           "needs_official_source": True}], "advice_risks": []}
+LAW_AUDIT = {"claims": [{"text": "Landlords must return deposits in 15 days", "type": "deadline",
+                         "needs_official_source": True}], "advice_risks": []}
+
+
 class Fake:
     """Scripted replies by call kind; an Exception instance is raised."""
-    def __init__(self, gen, judges, revisions=(), listings=(LISTING,)):
+    def __init__(self, gen, judges, revisions=(), listings=(LISTING,), research=(), lesson_lists=(),
+                 audits=(CLEAN_AUDIT,)):
         self.q = {"gen": list(gen), "judge": list(judges), "rev": list(revisions),
-                  "listing": list(listings)}
+                  "listing": list(listings), "research": list(research),
+                  "lessons": list(lesson_lists),
+                  "audit": list(audits)}
         self.calls = []
 
     def __call__(self, prompt):
         kind = ("judge" if "strict editor" in prompt else
                 "rev" if "Rewrite this" in prompt else
-                "listing" if "store listing" in prompt else "gen")
+                "listing" if "store listing" in prompt else
+                "research" if "researching what to make" in prompt else
+                "lessons" if "writing instructions" in prompt else
+                "audit" if "compliance reviewer" in prompt else "gen")
         self.calls.append(kind)
         r = self.q[kind].pop(0) if len(self.q[kind]) > 1 else self.q[kind][0]
         if isinstance(r, Exception):
@@ -74,12 +88,14 @@ class Fake:
 
 
 class T(unittest.TestCase):
-    def run_weekly(self, fake, state=None, topics=(TOPIC,)):
+    def run_weekly(self, fake, state=None, topics=(TOPIC,), niche=None):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.addCleanup(os.chdir, os.getcwd())
         os.chdir(tmp.name)
         Path("topics.txt").write_text("\n".join(topics))
+        if niche:
+            Path("niche.txt").write_text(niche)
         if state is not None:
             Path("state.json").write_text(json.dumps(state))
         gp.call_llm = fake
@@ -101,14 +117,14 @@ class T(unittest.TestCase):
         self.assertIn("PASSED 4.2 |", dg)
         self.assertTrue(any(x.endswith("road-trip-pack.pdf") for x in files))
         self.assertTrue(any(x.endswith("road-trip-pack.qa.json") for x in files))
-        self.assertEqual(f.calls, ["gen", "judge", "listing"])
+        self.assertEqual(f.calls, ["gen", "judge", "audit", "listing"])
         self.assertTrue(any(x.endswith("road-trip-pack.listing.md") for x in files))
         self.assertNotIn("NO LISTING", dg)
 
     def test_revise_then_pass(self):
         f = Fake([bad_product()], [BAD, GOOD], [product()])
         code, st, dg, files = self.run_weekly(f)
-        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "listing"])
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "audit", "listing"])
         self.assertEqual(st["done"], [TOPIC])
         self.assertIn("PASSED", dg)
         self.assertTrue(any(x.endswith(".qa.json") for x in files))
@@ -126,17 +142,134 @@ class T(unittest.TestCase):
     def test_passing_product_with_rule_problem_gets_cleanup_pass(self):
         f = Fake([one_rule_product()], [GOOD, GOOD], [product()])
         code, st, dg, files = self.run_weekly(f)
-        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "listing"])
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "audit", "listing"])
         self.assertNotIn("Avoid", Path("output/road-trip-pack.json").read_text())
         self.assertEqual(st["done"], [TOPIC])
 
     def test_worse_cleanup_keeps_original(self):
         f = Fake([one_rule_product()], [GOOD, BAD], [product()])
         code, st, dg, files = self.run_weekly(f)
-        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "listing"])
+        self.assertEqual(f.calls, ["gen", "judge", "rev", "judge", "audit", "listing"])
         self.assertIn("Avoid", Path("output/road-trip-pack.json").read_text())
         self.assertEqual(st["done"], [TOPIC])
         self.assertIn("PASSED 4.2", dg)
+
+    def test_canary_rejected_means_run_continues(self):
+        os.environ["QA_CALIBRATE"] = "1"
+        self.addCleanup(os.environ.__setitem__, "QA_CALIBRATE", "0")
+        f = Fake([product()], [BAD, GOOD])  # canary scores badly, real product passes
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(f.calls[:4], ["judge", "gen", "judge", "audit"])
+        self.assertEqual(st["done"], [TOPIC])
+
+    def test_canary_passed_means_nothing_published(self):
+        os.environ["QA_CALIBRATE"] = "1"
+        self.addCleanup(os.environ.__setitem__, "QA_CALIBRATE", "0")
+        f = Fake([product()], [GOOD])  # a drifted judge passes everything
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(code, 1)
+        self.assertEqual(f.calls, ["judge", "judge"])  # two tries, no product generated
+        self.assertIn("ERROR (will retry) | judge calibration failed", dg)
+        self.assertIsNone(st)
+        self.assertFalse(any(x.endswith(".pdf") for x in files))
+
+    def test_history_and_lessons_loop(self):
+        many = {"problems": [f"items are vague number {i}" for i in range(7)],
+                "scores": BAD["scores"]}
+        f = Fake([product()], [many, GOOD], [product()],
+                 lesson_lists=[{"lessons": ["Name a concrete object in every item.", "x"]}])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("lessons", f.calls)
+        self.assertEqual(Path("lessons.txt").read_text(), "- Name a concrete object in every item.\n")
+        self.assertEqual(json.loads(Path("history.json").read_text())[0]["items"][0]["status"], "passed")
+        self.assertIn("first-draft score this run", dg)
+        # the next generation prompt carries the lesson
+        self.assertIn("Name a concrete object", gp.build_prompt("t"))
+
+    def test_lessons_failure_keeps_old_lessons(self):
+        Path("lessons.txt").write_text("- old\n") if False else None
+        f = Fake([product()], [{"problems": ["p"] * 7, "scores": BAD["scores"]}, GOOD],
+                 [product()], lesson_lists=[RuntimeError("503")])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(code, 0)
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertFalse(Path("lessons.txt").exists())
+
+    def test_audit_failure_gets_one_rewrite_then_passes(self):
+        f = Fake([product()], [GOOD], [product()], audits=[LAW_AUDIT, CLEAN_AUDIT])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(f.calls, ["gen", "judge", "audit", "rev", "audit", "listing"])
+        self.assertEqual(st["done"], [TOPIC])
+        rep_ = json.loads(next(Path("output").glob("*.qa.json")).read_text())
+        self.assertTrue(rep_["audit"]["passed"] and rep_["audit"]["revised"])
+
+    def test_audit_still_failing_is_rejected_without_pdf(self):
+        f = Fake([product()], [GOOD], [product()], audits=[LAW_AUDIT])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(st, {"done": [], "rejected": [TOPIC]})
+        self.assertIn("REJECTED", dg)
+        self.assertIn("deadline claim", dg)
+        self.assertFalse(any(x.endswith(".pdf") for x in files))
+
+    def test_audit_outage_publishes_nothing(self):
+        f = Fake([product()], [GOOD], audits=[RuntimeError("503")])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("ERROR (will retry)", dg)
+        self.assertIsNone(st)
+        self.assertFalse(any(x.endswith(".pdf") for x in files))
+
+    def test_legal_wording_is_a_rule_problem(self):
+        p = product()
+        p["sections"][0]["checklist"][0] = "Read the Residential Tenancies Act before signing"
+        p["intro"] = "You are legally required to do this."
+        probs = qa.rule_problems(p, "t")
+        self.assertEqual(len([x for x in probs if "legal or regulatory" in x]), 2)
+
+    def test_backlog_audit_of_old_products(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("output").mkdir()
+        Path("output/old.json").write_text(json.dumps(product()))
+        Path("output/old.qa.json").write_text(json.dumps({"status": "passed", "overall": 4.2}))
+        gp.call_llm = Fake([product()], [GOOD], audits=[LAW_AUDIT])
+        lines = wr.audit_backlog()
+        self.assertTrue(lines[0].startswith("- AUDIT FAILED | old"))
+        self.assertFalse(json.loads(Path("output/old.qa.json").read_text())["audit"]["passed"])
+        self.assertEqual(wr.audit_backlog(), [])  # already audited
+
+    def test_sensitive_topics(self):
+        for t in ("first aid kit checklist", "tax prep for freelancers", "new puppy care",
+                  "renter deposit return", "roommate agreement checklist"):
+            self.assertTrue(qa.is_sensitive(t), t)
+        self.assertFalse(qa.is_sensitive("moving day checklist for a one-bedroom in Canada"))
+
+    def test_sensitive_flag_in_qa_json(self):
+        f = Fake([product()], [GOOD])
+        self.run_weekly(f, topics=("tax filing checklist for renters in Canada",))
+        self.assertTrue(json.loads(next(Path("output").glob("*.qa.json")).read_text())["sensitive"])
+
+    def test_research_refills_queue_and_filters(self):
+        ideas = {"topics": [
+            "apartment hunting day-trip checklist for renters in Canada",
+            "apartment hunting day trip checklist for renters in Canada",  # near-duplicate
+            "tax checklist for renters in Canada",                          # sensitive
+            "x",                                                            # too short
+            "utilities setup checklist for a first apartment in Canada"]}
+        f = Fake([product()], [GOOD], research=[ideas])
+        code, st, dg, files = self.run_weekly(f, niche="renters in Canada")
+        self.assertEqual(f.calls[0], "research")
+        added = Path("topics_auto.txt").read_text().splitlines()
+        self.assertEqual(added, ["apartment hunting day-trip checklist for renters in Canada",
+                                 "utilities setup checklist for a first apartment in Canada"])
+
+    def test_research_failure_is_not_fatal(self):
+        f = Fake([product()], [GOOD], research=[RuntimeError("503")])
+        code, st, dg, files = self.run_weekly(f, niche="renters in Canada")
+        self.assertEqual(code, 0)
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertFalse(Path("topics_auto.txt").exists())
 
     def test_cover_is_best_effort(self):
         orig = wr.shutil.which
