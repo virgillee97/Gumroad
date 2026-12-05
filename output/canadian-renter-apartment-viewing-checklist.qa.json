@@ -37,5 +37,38 @@
       "The section on utilities does not advise checking average historical utility costs or asking for utility disclosure statements, which is a major financial red flag in older Canadian buildings with electric baseboard heating.",
       "The rent control item asks to 'Confirm whether the unit falls under provincial rent control guidelines or is exempt' but does not provide the crucial rule for newer builds (e.g., the November 15, 2018 exemption date in Ontario)."
     ]
+  },
+  "audit": {
+    "passed": false,
+    "claims": [
+      {
+        "text": "November 15, 2018 exemption date for rent control on newer builds in Ontario",
+        "type": "law",
+        "needs_official_source": true
+      },
+      {
+        "text": "Ontario prohibits security deposits entirely",
+        "type": "law",
+        "needs_official_source": true
+      },
+      {
+        "text": "British Columbia allows a maximum of half a month's rent for security deposits",
+        "type": "law",
+        "needs_official_source": true
+      },
+      {
+        "text": "Demanding post-dated cheques is often discouraged or restricted",
+        "type": "law",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [
+      "law claim: November 15, 2018 exemption date for rent control on newer builds in Ontario",
+      "law claim: Ontario prohibits security deposits entirely",
+      "law claim: British Columbia allows a maximum of half a month's rent for security deposits",
+      "law claim: Demanding post-dated cheques is often discouraged or restricted",
+      "advice risk: Provides specific legal interpretations and statements regarding provincial tenancy acts (Ontario and British Columbia security deposits, rent control, and post-dated cheques), which reads as professional legal advice and requires verification against current provincial legislation."
+    ],
+    "revised": false
   }
 }

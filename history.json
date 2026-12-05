@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "date": "2026-12-05",
+  "items": [
+   {
+    "topic": "renter's insurance claim prep checklist after a water leak or theft in Canada",
+    "status": "rejected",
+    "first": 4.2,
+    "final": 4.2,
+    "problems": [
+     "deadline claim: Check your lease or official sources regarding required timelines for submissions.",
+     "advice risk: Provides procedural instructions on how to handle insurance claims, which borders on insurance claim adjusting advice.",
+     "advice risk: Advises on reviewing specific insurance policy terms like Replacement Cost and Additional Living Expense limits, which can be construed as financial/insurance guidance.",
+     "The subtitle and intro mention both water damage and theft, but the specific legal and procedural differences between a Canadian water damage claim (often involving restoration companies and condo bylaws) and a theft claim (involving police reports and unique sub-limits) could be more sharply delineated in the mitigation sections.",
+     "Under 'Reviewing Your Insurance Policy', the action 'Locate your insurance policy document' lacks a critical frequency or preventive step (e.g., 'Keep a digital backup in cloud storage before an emergency occurs').",
+     "Under 'Managing Temporary Displacement', the advice to consult an adjuster before booking temporary accommodation is good, but lacks emergency fallback steps if displacement happens late at night outside of regular business hours."
+    ]
+   },
+   {
+    "topic": "roommate move-in agreement and shared expenses checklist for renters in Canada",
+    "status": "rejected",
+    "first": 3.8,
+    "final": 3.8,
+    "problems": [
+     "legal or regulatory claim 'legally': Establish who is legally responsible for the lease agreement with the landlord. Co-signers share joi",
+     "Section 2 lacks a specific timeline or mechanism for handling security or last month's rent deposit payouts when a roommate leaves mid-lease, which is a major source of roommate disputes in Canada.",
+     "Section 3 mentions utility account splitting for 'credit building,' but utility companies in Canada typically only put accounts in one or two names, meaning others don't build credit; this claim is inaccurate.",
+     "Section 6 mentions a '60 days written notice', but notice periods for roommates who are not on the master lease (subtenants or occupants) vary significantly by province and are often much shorter (e.g., 30 days), making a blanket 60-day rule legally imprecise."
+    ]
+   },
+   {
+    "topic": "moving day checklist for a one-bedroom apartment move in Canada",
+    "status": "rejected",
+    "first": 3.2,
+    "final": 3.8,
+    "problems": [
+     "legal or regulatory claim 'fines': Canadian apartment buildings and condos have strict rules regarding moves. Violating elevator bookin",
+     "In the section 'Protecting Common Areas and Building Rules', the checklist mentions 'Take date-stamped photos of any pre-existing hallway or lobby damage', but it misses the critical legal task of taking photo/video evidence of the actual apartment interior (both old and new) to protect against wrongful deposit deductions or landlord claims.",
+     "In the section 'Final Walkthrough of the Old Apartment', the checklist mentions 'safeguarding your full security or damage deposit return', but in many Canadian provinces (e.g., Ontario), security deposits for rent are strictly illegal (only last month's rent deposit is allowed), making the reference to 'security deposit return' legally inaccurate for a significant portion of Canada.",
+     "The checklist misses a critical logistical step for Canadian moves: updating your address with official entities (ServiceOntario/ServiceQu\u00e9bec/etc., driver's license, health card, CRA, and insurance) which must be done within strict legal timeframes (e.g., 6 days in Ontario for driver's licenses).",
+     "The section on 'Morning Logistics' includes 'Eat a substantial breakfast and keep bottled water accessible', which is general lifestyle advice rather than an actionable moving task.",
+     "The section on 'Unloading and Arrival at the New Apartment' includes 'Check that all utilities including electricity and water are functioning', but misses the critical task of calling utility providers ahead of time or transferring accounts to avoid service cutoffs."
+    ]
+   }
+  ]
+ }
+]

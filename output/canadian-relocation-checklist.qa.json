@@ -16,5 +16,53 @@
     "Vehicle inspection requirements vary wildly by province (e.g., passing safety checks), but the item 'Have your vehicle inspected if required' is too vague and should prompt checking specific provincial safety certificate rules.",
     "Financial institution updates omit specific mentions of updating beneficiary designations on registered accounts (like RRSPs/TFSAs) which can be legally impacted by a provincial move.",
     "Pets section mentions updating licenses but lacks a warning about municipal licensing deadlines or rabies vaccination certificate requirements usually mandated by Canadian cities."
-  ]
+  ],
+  "audit": {
+    "passed": false,
+    "claims": [
+      {
+        "text": "Update your address with Canada Revenue Agency My Account to update your mailing address.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Update your address with Service Canada for Employment Insurance, Old Age Security, or Canada Pension Plan.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "File a change of address with Canada Post to forward your mail for at least six months.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Notify Elections Canada online or by mail to update your voter registration.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Update your address with Immigration, Refugees and Citizenship Canada if you are a permanent resident.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Canada's healthcare is provincially managed. You must apply for the health insurance plan of your new province, noting that there is typically a three-month waiting period covered by your previous province.",
+        "type": "law",
+        "needs_official_source": true
+      },
+      {
+        "text": "Provinces have strict legal deadlines, usually ranging from 30 to 90 days, for exchanging your out-of-province driver's license and registering your vehicle.",
+        "type": "deadline",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [
+      "law claim: Canada's healthcare is provincially managed. You must apply for the health insurance plan of your new province, noting that there is typically a three-month waiting period covered by your previous province.",
+      "deadline claim: Provinces have strict legal deadlines, usually ranging from 30 to 90 days, for exchanging your out-of-province driver's license and registering your vehicle.",
+      "advice risk: Provides instructions regarding tax documents and Canada Revenue Agency accounts, which could be misconstrued as tax or financial guidance.",
+      "advice risk: Provides instructions regarding government benefits like Employment Insurance, Old Age Security, and Canada Pension Plan.",
+      "advice risk: Provides guidance on provincial healthcare waiting periods and coverage continuity."
+    ],
+    "revised": false
+  }
 }

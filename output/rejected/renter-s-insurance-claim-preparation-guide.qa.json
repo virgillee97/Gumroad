@@ -1,0 +1,140 @@
+{
+  "product": {
+    "title": "Renter's Insurance Claim Preparation Guide",
+    "subtitle": "A Step-by-Step Practical Checklist for Water Damage and Theft Incidents",
+    "intro": "Navigating a renter's insurance claim requires immediate action, detailed documentation, and adherence to your policy provider's guidelines. This guide provides a systematic checklist to help you secure your living space, document losses accurately, and communicate effectively with your adjuster.",
+    "sections": [
+      {
+        "heading": "Immediate Safety and Mitigation",
+        "body": "Your first priority is ensuring personal safety and preventing further damage to the rental unit or your personal property. Check your lease or official sources regarding reasonable steps to mitigate loss.",
+        "checklist": [
+          "Ensure all human occupants and pets are safe and moved to a dry area.",
+          "Shut off the main electrical breaker if water is near outlets or appliances.",
+          "Contact your landlord or property manager immediately to report the leak or break-in.",
+          "Call local emergency services if there is a security threat, active break-in, or severe structural hazard.",
+          "Take wide-angle photographs and videos of the affected areas before moving any items.",
+          "Stop the source of water if safely possible, such as turning off the unit water valve.",
+          "Do not throw away damaged items yet, as the adjuster may need to inspect them."
+        ]
+      },
+      {
+        "heading": "Securing the Property After a Theft",
+        "body": "If you experienced a break-in, police involvement is typically required for insurance validation. You must secure the premises to prevent subsequent incidents.",
+        "checklist": [
+          "File an official police report immediately and obtain the police report number.",
+          "Request a copy of the police report for your insurance submission file.",
+          "Contact your landlord to repair broken locks, windows, or doors right away.",
+          "Keep all receipts for emergency locksmith or boarding-up services.",
+          "Make a preliminary list of stolen items based on memory before deep auditing.",
+          "Check if your credit cards or ID were stolen and freeze them immediately.",
+          "Notify your employer or financial institutions if work laptops or sensitive documents were taken."
+        ]
+      },
+      {
+        "heading": "Reviewing Your Insurance Policy",
+        "body": "Before speaking in depth with your insurance adjuster, review your specific renter's insurance contract and check your lease or official sources regarding coverage guidelines.",
+        "checklist": [
+          "Locate your insurance policy document and digital certificate of insurance.",
+          "Identify your specific deductible amount for water damage or theft.",
+          "Check if your policy includes Actual Cash Value or Replacement Cost coverage.",
+          "Review temporary living expenses or Additional Living Expense limits if displaced.",
+          "Note any special limits on high-value items like jewelry, art, or electronics.",
+          "Check your lease or official sources regarding required timelines for submissions.",
+          "Call your insurance broker to open the formal claim file and get a claim number."
+        ]
+      },
+      {
+        "heading": "Documenting the Damage and Loss",
+        "body": "A successful claim relies on comprehensive evidence. You must build a detailed inventory of every damaged or stolen item.",
+        "checklist": [
+          "Create a master spreadsheet listing item name, brand, model, and serial number.",
+          "Estimate the original purchase date and approximate purchase price for each item.",
+          "Gather original receipts, bank statements, or email order confirmations where possible.",
+          "Take close-up photographs of serial numbers and specific damage on items.",
+          "Record video walkthroughs panning slowly across every room and storage closet.",
+          "Include photos of damaged structural elements if your policy covers tenant improvements.",
+          "Organize all gathered documentation into a single digital folder for easy emailing."
+        ]
+      },
+      {
+        "heading": "Managing Temporary Displacement",
+        "body": "If water damage makes your rental unit uninhabitable, your Additional Living Expense coverage may apply. You must manage these costs carefully.",
+        "checklist": [
+          "Consult your adjuster before booking temporary accommodation to confirm approval.",
+          "Keep detailed itemized receipts for all hotel stays, parking, and transit changes.",
+          "Save all restaurant and grocery receipts if your temporary lodgings lack a kitchen.",
+          "Ask your adjuster about daily food and lodging spending limits under your policy.",
+          "Notify the postal service to hold or forward your mail if you are displaced long-term.",
+          "Keep records of any lost wages if you had to miss work to manage the emergency.",
+          "Maintain a log of all communications with your adjuster regarding living expenses."
+        ]
+      },
+      {
+        "heading": "Submitting the Claim and Proof of Loss",
+        "body": "The final stage involves formalizing your submission through the documentation required by your insurer.",
+        "checklist": [
+          "Complete the official Proof of Loss form provided by your insurance company.",
+          "Attach your master inventory spreadsheet and all corresponding receipts and photos.",
+          "Sign and date the declaration, ensuring all statements are accurate to your knowledge.",
+          "Submit the complete package to your adjuster via secure email or their online portal.",
+          "Request written confirmation of receipt for your submitted claim package.",
+          "Schedule a date for the insurance adjuster or restoration contractor to visit the unit.",
+          "Review the final settlement offer against your inventory before signing off."
+        ]
+      }
+    ],
+    "closing": "Keep this checklist updated alongside your insurance policy documents, and remember that thorough, timely documentation is your strongest asset when filing a successful claim."
+  },
+  "status": "rejected",
+  "revised": false,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "deadline claim: Check your lease or official sources regarding required timelines for submissions.",
+    "advice risk: Provides procedural instructions on how to handle insurance claims, which borders on insurance claim adjusting advice.",
+    "advice risk: Advises on reviewing specific insurance policy terms like Replacement Cost and Additional Living Expense limits, which can be construed as financial/insurance guidance.",
+    "The subtitle and intro mention both water damage and theft, but the specific legal and procedural differences between a Canadian water damage claim (often involving restoration companies and condo bylaws) and a theft claim (involving police reports and unique sub-limits) could be more sharply delineated in the mitigation sections.",
+    "Under 'Reviewing Your Insurance Policy', the action 'Locate your insurance policy document' lacks a critical frequency or preventive step (e.g., 'Keep a digital backup in cloud storage before an emergency occurs').",
+    "Under 'Managing Temporary Displacement', the advice to consult an adjuster before booking temporary accommodation is good, but lacks emergency fallback steps if displacement happens late at night outside of regular business hours."
+  ],
+  "sensitive": true,
+  "audit": {
+    "passed": false,
+    "claims": [
+      {
+        "text": "File an official police report immediately and obtain the police report number.",
+        "type": "government_process",
+        "needs_official_source": false
+      },
+      {
+        "text": "Check your lease or official sources regarding required timelines for submissions.",
+        "type": "deadline",
+        "needs_official_source": true
+      },
+      {
+        "text": "Complete the official Proof of Loss form provided by your insurance company.",
+        "type": "other",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [
+      "deadline claim: Check your lease or official sources regarding required timelines for submissions.",
+      "advice risk: Provides procedural instructions on how to handle insurance claims, which borders on insurance claim adjusting advice.",
+      "advice risk: Advises on reviewing specific insurance policy terms like Replacement Cost and Additional Living Expense limits, which can be construed as financial/insurance guidance."
+    ],
+    "revised": true,
+    "first_problems": [
+      "law claim: Canadian policies generally require you to take reasonable steps to mitigate loss.",
+      "deadline claim: Verify the deadline window for submitting a formal proof of loss in your province.",
+      "advice risk: The product advises users on how to handle insurance contract coverage limits, deductibles, and claim proof submissions, which could be misconstrued as professional insurance or legal advice."
+    ]
+  }
+}

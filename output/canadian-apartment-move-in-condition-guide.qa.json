@@ -35,5 +35,44 @@
       "The subtitle promises 'The Definitive Photographic and Written Documentation Checklist', but the checklist items rely entirely on photos and a landlord form, lacking an explicit prompt to write specific descriptions of damage (e.g., exact measurements or detailed written logs of scratches) inside the inspection form itself.",
       "In Section 7, the instruction 'Email the complete photographic report and signed checklist to your landlord within 7 days of moving in' is arbitrary because statutory timelines to submit condition inspection reports vary widely by province in Canada (e.g., BC requires the walkthrough within specific windows, whereas Ontario tenants use different forms)."
     ]
+  },
+  "audit": {
+    "passed": false,
+    "claims": [
+      {
+        "text": "Note provincial differences such as rent deposits in Ontario versus security deposits in British Columbia and Alberta.",
+        "type": "law",
+        "needs_official_source": true
+      },
+      {
+        "text": "Print two physical copies of the landlord's move-in inspection form or provincial Residential Tenancies Act form.",
+        "type": "law",
+        "needs_official_source": true
+      },
+      {
+        "text": "Submit the evidence to your landlord or property manager within the legally mandated timeframe under your provincial Residential Tenancies Act, such as Ontario LTB timelines or British Columbia condition inspection windows.",
+        "type": "deadline",
+        "needs_official_source": true
+      },
+      {
+        "text": "Deliver the complete photographic report, written damage descriptions, and signed checklist to your landlord within your specific provincial statutory deadline.",
+        "type": "deadline",
+        "needs_official_source": true
+      },
+      {
+        "text": "This record serves as your primary legal protection when claiming your full deposit return at the end of your lease, in compliance with provincial rental regulations.",
+        "type": "law",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [
+      "law claim: Note provincial differences such as rent deposits in Ontario versus security deposits in British Columbia and Alberta.",
+      "law claim: Print two physical copies of the landlord's move-in inspection form or provincial Residential Tenancies Act form.",
+      "deadline claim: Submit the evidence to your landlord or property manager within the legally mandated timeframe under your provincial Residential Tenancies Act, such as Ontario LTB timelines or British Columbia condition inspection windows.",
+      "deadline claim: Deliver the complete photographic report, written damage descriptions, and signed checklist to your landlord within your specific provincial statutory deadline.",
+      "law claim: This record serves as your primary legal protection when claiming your full deposit return at the end of your lease, in compliance with provincial rental regulations.",
+      "advice risk: The guide discusses legal protections regarding deposit returns and provincial Residential Tenancies Act compliance, which could be perceived as legal advice regarding tenant rights and landlord disputes."
+    ],
+    "revised": false
   }
 }

@@ -1,0 +1,132 @@
+{
+  "product": {
+    "title": "The Ultimate One-Bedroom Apartment Moving Day Checklist",
+    "subtitle": "A Practical Guide for Moving Day Success in Canada",
+    "intro": "Moving day requires organization, timing, and execution. This guide and checklist is tailored for a standard one-bedroom apartment move within Canada, keeping weather, elevator bookings, and essential logistics in mind.",
+    "sections": [
+      {
+        "heading": "Morning Logistics and Final Preparation",
+        "body": "Start early before traffic and building congestion peak. Confirm all bookings and ensure your personal essentials are packed separately so they do not end up at the bottom of a truck.",
+        "checklist": [
+          "Confirm arrival time with the moving company or truck rental agency",
+          "Test all keys and fobs for both the old and new apartments",
+          "Pack a personal essentials bag with chargers, medications, and toiletries",
+          "Keep important documents like lease agreements and ID in an accessible folder",
+          "Charge your mobile phone fully and keep a portable power bank ready",
+          "Put cash aside to tip the professional movers"
+        ]
+      },
+      {
+        "heading": "Protecting Common Areas and Building Rules",
+        "body": "Canadian apartment buildings and condos have strict rules regarding moves. Violating elevator booking windows can result in restricted access or building management penalties.",
+        "checklist": [
+          "Pick up the elevator key from the building superintendent",
+          "Pad the interior walls of the elevator with moving blankets if required",
+          "Prop open exterior loading bay doors securely using a doorstop",
+          "Confirm parking clearance height for the moving truck in the garage or alley",
+          "Introduce yourself to the building concierge or property manager",
+          "Take date-stamped photos of any pre-existing hallway or lobby damage",
+          "Return the elevator key promptly upon completion of the move"
+        ]
+      },
+      {
+        "heading": "Loading the Truck Efficiently",
+        "body": "A systematic loading process prevents item damage during transport and maximizes truck space. Heavy items go first, followed by lighter boxes stacked securely.",
+        "checklist": [
+          "Load heavy furniture items like mattresses, sofas, and dressers first",
+          "Secure large items to truck wall anchor points using ratchet straps",
+          "Stack sturdy plastic bins or heavy boxes on the bottom of stacks",
+          "Place fragile boxes marked with glass labels on top of stable stacks",
+          "Slide flat items like mirrors and table leaves vertically between mattresses",
+          "Fill empty gaps with soft items like duvets and couch cushions",
+          "Lock the truck roll-up door securely before driving away"
+        ]
+      },
+      {
+        "heading": "Final Walkthrough of the Old Apartment",
+        "body": "A thorough inspection of your vacated unit ensures you leave the property clean, empty, and undamaged, while capturing photographic evidence to protect against wrongful landlord claims.",
+        "checklist": [
+          "Take date-stamped photo and video evidence of the entire old apartment interior",
+          "Check all kitchen cabinets, drawers, and the oven for forgotten items",
+          "Inspect bathroom medicine cabinets and shower shelves thoroughly",
+          "Look inside all bedroom closets and behind doors one last time",
+          "Verify that all windows are closed and securely locked",
+          "Turn off all interior light switches and unplug power strips",
+          "Sweep floors and wipe down any major spills on countertops",
+          "Leave keys, parking passes, and fobs on the kitchen counter or with management"
+        ]
+      },
+      {
+        "heading": "Unloading and Arrival at the New Apartment",
+        "body": "Upon arrival at your new one-bedroom home, direct the flow of items so that heavy furniture goes into place before boxes crowd the rooms.",
+        "checklist": [
+          "Contact utility providers ahead of time to transfer electricity and water accounts",
+          "Take date-stamped photo and video evidence of the new apartment interior",
+          "Direct movers to place large furniture items in their designated rooms",
+          "Assemble the bed frame and set up the mattress first",
+          "Confirm that all utilities including electricity and water are functioning",
+          "Unload kitchen boxes and set up the refrigerator immediately",
+          "Test all smoke detectors and carbon monoxide alarms",
+          "Break down flat cardboard boxes for easy recycling disposal"
+        ]
+      },
+      {
+        "heading": "Evening Settling and Official Updates",
+        "body": "Conclude your moving day by completing mandatory address updates with official Canadian entities and setting up the bare essentials for your first night.",
+        "checklist": [
+          "Update your address with provincial licensing bodies and health card registries",
+          "Submit your address change to the Canada Revenue Agency and insurance providers",
+          "Make the bed using clean sheets unpacked from your essential bag",
+          "Set up basic bathroom supplies including toilet paper and hand soap",
+          "Locate the electrical panel and water shut-off valve for emergencies",
+          "Verify that your internet router connects properly",
+          "Lock all entry doors and windows before going to sleep"
+        ]
+      }
+    ],
+    "closing": "With moving day successfully behind you, take time to rest. Tomorrow you can begin unpacking at a steady pace and exploring your new Canadian neighborhood."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.8,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 3,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [
+    "legal or regulatory claim 'penalties': Canadian apartment buildings and condos have strict rules regarding moves. Violating elevator bookin",
+    "near-duplicate items: 'Take date-stamped photo and video evidence of the entire old apartment interior' / 'Take date-stamped photo and video evidence of the new apartment interior'"
+  ],
+  "judge_problems": [
+    "The checklist misses critical Canadian-specific legal moving tasks such as updating auto insurance policies (mandated by provincial law when moving) and notifying Service Canada for federal benefits.",
+    "In the unloading section, the task 'Contact utility providers ahead of time to transfer electricity and water accounts' is listed under moving day actions, which is incorrect because utility setups must be done days or weeks in advance, not on the actual moving day.",
+    "The instruction 'Put cash aside to tip the professional movers' lacks specificity regarding standard tipping amounts or percentages customary in Canada.",
+    "The task 'Verify that your internet router connects properly' lacks actionable troubleshooting advice for common Canadian ISP connection delays during activation days."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.2,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [
+      "legal or regulatory claim 'fines': Canadian apartment buildings and condos have strict rules regarding moves. Violating elevator bookin"
+    ],
+    "judge_problems": [
+      "In the section 'Protecting Common Areas and Building Rules', the checklist mentions 'Take date-stamped photos of any pre-existing hallway or lobby damage', but it misses the critical legal task of taking photo/video evidence of the actual apartment interior (both old and new) to protect against wrongful deposit deductions or landlord claims.",
+      "In the section 'Final Walkthrough of the Old Apartment', the checklist mentions 'safeguarding your full security or damage deposit return', but in many Canadian provinces (e.g., Ontario), security deposits for rent are strictly illegal (only last month's rent deposit is allowed), making the reference to 'security deposit return' legally inaccurate for a significant portion of Canada.",
+      "The checklist misses a critical logistical step for Canadian moves: updating your address with official entities (ServiceOntario/ServiceQu\u00e9bec/etc., driver's license, health card, CRA, and insurance) which must be done within strict legal timeframes (e.g., 6 days in Ontario for driver's licenses).",
+      "The section on 'Morning Logistics' includes 'Eat a substantial breakfast and keep bottled water accessible', which is general lifestyle advice rather than an actionable moving task.",
+      "The section on 'Unloading and Arrival at the New Apartment' includes 'Check that all utilities including electricity and water are functioning', but misses the critical task of calling utility providers ahead of time or transferring accounts to avoid service cutoffs."
+    ]
+  },
+  "sensitive": false
+}

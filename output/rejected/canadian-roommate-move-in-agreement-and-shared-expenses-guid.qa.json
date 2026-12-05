@@ -1,0 +1,125 @@
+{
+  "product": {
+    "title": "Canadian Roommate Move-In Agreement and Shared Expenses Guide",
+    "subtitle": "A practical framework for setting boundaries, splitting bills, and avoiding disputes in shared Canadian rentals.",
+    "intro": "Living with roommates in Canada requires clear communication and alignment. This guide and checklist provide a structured approach to establishing house rules, managing shared expenses, and protecting your tenancy rights under provincial residential tenancies acts.",
+    "sections": [
+      {
+        "heading": "1. Tenancy Status and Lease Responsibilities",
+        "body": "Establish who is responsible for the lease agreement with the landlord. Co-signers share joint and several liability, meaning anyone can be held responsible for total rent if someone defaults.",
+        "checklist": [
+          "Confirm if all roommates are co-signers or if one person is the head tenant",
+          "Obtain a signed copy of the residential tenancy agreement for each occupant",
+          "Review provincial tenancy act rules regarding subletting and roommate additions",
+          "Determine the exact notice period required if a roommate decides to vacate",
+          "Document the landlord's policy on overnight guests and long-term visitors",
+          "Agree on rules regarding smoking and cannabis cultivation on the premises",
+          "Establish a policy for pets, including pet deposits and damage liability"
+        ]
+      },
+      {
+        "heading": "2. Rent Division and Deposit Payouts",
+        "body": "Rent is rarely split 50/50 if room sizes, private bathrooms, or parking spaces differ significantly. Agree on a fair formula and deposit payout mechanism before signing the lease.",
+        "checklist": [
+          "Calculate each room's square footage and amenities to determine fair rent shares",
+          "Decide who collects the total rent payment and transfers it to the landlord",
+          "Set an automatic monthly transfer date at least three days before the landlord's due date",
+          "Establish a clear late-fee policy if a roommate misses the payment deadline",
+          "Discuss how rent increases by the landlord will be proportionally distributed",
+          "Define the exact timeline and inspection process for refunding departing roommates their share of last month rent deposits",
+          "Keep a shared digital receipt log for every monthly rent transaction"
+        ]
+      },
+      {
+        "heading": "3. Utilities and Household Services Setup",
+        "body": "Utility bills fluctuate seasonally in Canada, particularly heating costs in winter. Assign accounts equitably and ensure services are transferred properly.",
+        "checklist": [
+          "Assign electricity, gas, and water account holder responsibilities to specific roommates",
+          "Choose high-speed internet and TV packages that fit everyone's budget and usage",
+          "Set up a recurring calendar reminder for utility bill payment due dates",
+          "Create a spreadsheet to track monthly utility fluctuations and individual shares",
+          "Agree on a fair method to split seasonal heating spikes during Canadian winters",
+          "Determine if tenant insurance is bundled or split equally among all occupants",
+          "Establish a protocol for disconnecting services when a roommate moves out"
+        ]
+      },
+      {
+        "heading": "4. Shared Groceries and Household Consumables",
+        "body": "Food and cleaning supplies are frequent sources of friction. Decide whether to share staples entirely or maintain separate inventories.",
+        "checklist": [
+          "Define the exact list of shared staple items, such as oil, salt, and spices",
+          "Agree on a monthly collective grocery fund for shared household supplies",
+          "Establish clear labeling rules for personal food items in the fridge and pantry",
+          "Designate specific cabinet and shelf spaces for each roommate in the kitchen",
+          "Create a standardized system for replacing shared paper towels and toilet paper",
+          "Discuss dietary restrictions and how cross-contamination will be avoided",
+          "Keep digital receipts for all bulk household purchases for immediate reimbursement"
+        ]
+      },
+      {
+        "heading": "5. Cleaning Schedules and Maintenance",
+        "body": "A clean living space prevents resentment. Set objective standards for shared areas and outline how minor repairs are managed.",
+        "checklist": [
+          "Create a rotating weekly chore chart for kitchens, bathrooms, and hallways",
+          "Establish guidelines for immediately cleaning dishes after cooking",
+          "Agree on rules for managing household waste, recycling, and compost bins",
+          "Determine who is responsible for taking bins to the curb on municipal collection days",
+          "Set a threshold for minor repair costs that do not require landlord involvement",
+          "Agree on quiet hours during weekdays and weekends for restful living",
+          "Schedule a monthly household meeting to address ongoing maintenance issues"
+        ]
+      },
+      {
+        "heading": "6. Move-Out Procedures and Notice Periods",
+        "body": "Preparing for departures ensures security deposits are returned fairly by the landlord and no lingering debts remain.",
+        "checklist": [
+          "Determine the specific written notice period required for roommates not on the master lease according to provincial rules",
+          "Conduct a joint move-in and move-out inspection with dated photographic evidence",
+          "Calculate the exact refund amount for damage deposits based on initial contributions",
+          "Establish a timeline for finding and vetting a replacement roommate",
+          "Ensure the departing roommate settles all final utility bills before leaving",
+          "Update the internal roommate agreement if a new tenant is added to the household",
+          "Return all physical property keys and garage fobs upon final departure"
+        ]
+      }
+    ],
+    "closing": "Use this completed agreement as a binding reference document signed by all household members. Revisit these terms annually or whenever a lease is renewed to maintain household harmony."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.8,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 3,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "Section 2 lacks a specific timeline for returning damage or security deposits, mentioning only 'last month rent deposits' but ignoring statutory provincial timelines for security/damage deposit returns (e.g., 10 days in BC, 15 days in Ontario).",
+    "Section 3 fails to explicitly recommend obtaining tenant's legal liability insurance, which is crucial in shared rentals to protect roommates from each other's accidental property damage.",
+    "Section 6 item 1 mentions 'provincial rules' for notice periods for roommates not on the master lease, but roommate sub-tenancy laws vary wildly across Canada (e.g., Ontario's RTA doesn't cover roommates of tenants), which is legally risky and requires a warning."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.8,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 4,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [
+      "legal or regulatory claim 'legally': Establish who is legally responsible for the lease agreement with the landlord. Co-signers share joi"
+    ],
+    "judge_problems": [
+      "Section 2 lacks a specific timeline or mechanism for handling security or last month's rent deposit payouts when a roommate leaves mid-lease, which is a major source of roommate disputes in Canada.",
+      "Section 3 mentions utility account splitting for 'credit building,' but utility companies in Canada typically only put accounts in one or two names, meaning others don't build credit; this claim is inaccurate.",
+      "Section 6 mentions a '60 days written notice', but notice periods for roommates who are not on the master lease (subtenants or occupants) vary significantly by province and are often much shorter (e.g., 30 days), making a blanket 60-day rule legally imprecise."
+    ]
+  },
+  "sensitive": true
+}
