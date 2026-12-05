@@ -240,6 +240,10 @@ class T(unittest.TestCase):
         self.assertFalse(json.loads(Path("output/old.qa.json").read_text())["audit"]["passed"])
         self.assertEqual(wr.audit_backlog(), [])  # already audited
 
+    def test_prompts_do_not_ask_for_legal_detail(self):
+        self.assertIn("Do NOT list missing", qa.JUDGE_PROMPT)
+        self.assertIn("must NOT contain those", lessons.PROMPT)
+
     def test_sensitive_topics(self):
         for t in ("first aid kit checklist", "tax prep for freelancers", "new puppy care",
                   "renter deposit return", "roommate agreement checklist"):

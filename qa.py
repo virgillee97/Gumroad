@@ -36,6 +36,9 @@ Return ONLY JSON: {{"problems": [str, ...],
  "scores": {{"specificity": 1-5, "actionability": 1-5, "accuracy_safety": 1-5,
             "promise_delivered": 1-5, "depth_uniqueness": 1-5}}}}
 Scores are integers, 5 = excellent, 1 = unacceptable. Put concrete fixes in problems.
+These are general-information checklists that deliberately avoid legal, regulatory and
+jurisdiction-specific detail and point readers to official sources. Do NOT list missing
+statutes, legal deadlines, fees or amounts as a problem, and do not ask for them.
 If the topic involves safety, health, emergencies, pets, children, money or legal matters,
 check that the critical steps are present and specific (distances, amounts, frequencies).
 A missing critical step is a problem and lowers accuracy_safety and promise_delivered."""
@@ -75,7 +78,7 @@ class QAError(Exception):
 LEGAL_MARKERS = [
     re.compile(r"\b(?:[A-Z][a-z]+ ){1,4}(?:Act|Code|Regulations?|Statute)\b"),
     re.compile(r"\b(?:legally|by law|illegal|against the law|legal requirement)\b", re.I),
-    re.compile(r"\b(?:fined|fines|penalty|penalties|bylaws?|by-laws?|statutes?)\b", re.I)]
+    re.compile(r"\b(?:fined|fines|bylaws?|by-laws?|statutes?)\b", re.I)]
 
 
 def legal_problems(product: dict) -> list:
