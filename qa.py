@@ -53,6 +53,19 @@ no emojis, plain text only, no country-specific terms unless the topic names a c
 Return ONLY the full corrected JSON."""
 
 
+# Topics where a wrong checklist could hurt someone or look like professional advice.
+# Such products are never auto-published (see GUMROAD_TASK.md) and never auto-researched.
+SENSITIVE = re.compile(
+    r"\b(health|medical|medication|doctor|illness|pregnan\w*|baby|babies|infant|toddler|"
+    r"vet|puppy|kitten|emergency|safety|storm|fire|first aid|tax|taxes|legal|law|laws|"
+    r"deposit|eviction|insurance|invest\w*|loan|mortgage|debt|immigration|visa|permit|"
+    r"agreement|contract)\b", re.I)
+
+
+def is_sensitive(topic: str) -> bool:
+    return bool(SENSITIVE.search(topic))
+
+
 class QAError(Exception):
     """Judge or revision call failed (API/JSON). Not a quality verdict."""
 
@@ -125,6 +138,12 @@ def revise(product: dict, topic: str, problems: list) -> dict:
 
 def gate(product: dict, topic: str):
     """Returns (final_product, report). Raises QAError -> caller publishes nothing."""
+    final, report = _gate(product, topic)
+    report["sensitive"] = is_sensitive(topic)
+    return final, report
+
+
+def _gate(product: dict, topic: str):
     first = evaluate(product, topic)
     if first["passed"] and not first["rule_problems"]:
         return product, {"status": "passed", "revised": False, **first}

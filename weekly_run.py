@@ -20,19 +20,22 @@ from pathlib import Path
 import generate_product as gp
 import listing
 import qa
+import research
 
 TOPICS = Path("topics.txt")
 STATE = Path("state.json")
 DIGEST = Path("digest.md")
 PER_RUN = int(os.environ.get("PRODUCTS_PER_RUN") or 3)
 MAX_ATTEMPTS = 3
+QUEUE_TARGET = 10  # refill the topic queue up to this many unused topics
 
 
 def load_topics() -> list:
     if not TOPICS.exists():
         sys.exit("topics.txt not found")
     lines = [l.strip() for l in TOPICS.read_text(encoding="utf-8").splitlines()]
-    return [l for l in lines if l and not l.startswith("#")]
+    human = [l for l in lines if l and not l.startswith("#")]
+    return human + [t for t in research.auto_topics() if t not in human]
 
 
 def load_state() -> dict:
@@ -111,6 +114,11 @@ def main() -> None:
     state = load_state()
     skip = set(state["done"]) | set(state["rejected"])
     pending = [t for t in load_topics() if t not in skip]
+    if len(pending) < PER_RUN:  # queue is low: research new topics (best effort)
+        added = research.refill(sorted(skip | set(pending)), QUEUE_TARGET - len(pending))
+        if added:
+            print(f"Researched {len(added)} new topic(s)")
+            pending = [t for t in load_topics() if t not in skip]
     if not pending:
         print("No unused topics left. Add more lines to topics.txt.")
         return

@@ -57,15 +57,16 @@ LISTING = {"title": "Road Trip Packing Checklist", "short_description": "Printab
 
 class Fake:
     """Scripted replies by call kind; an Exception instance is raised."""
-    def __init__(self, gen, judges, revisions=(), listings=(LISTING,)):
+    def __init__(self, gen, judges, revisions=(), listings=(LISTING,), research=()):
         self.q = {"gen": list(gen), "judge": list(judges), "rev": list(revisions),
-                  "listing": list(listings)}
+                  "listing": list(listings), "research": list(research)}
         self.calls = []
 
     def __call__(self, prompt):
         kind = ("judge" if "strict editor" in prompt else
                 "rev" if "Rewrite this" in prompt else
-                "listing" if "store listing" in prompt else "gen")
+                "listing" if "store listing" in prompt else
+                "research" if "researching what to make" in prompt else "gen")
         self.calls.append(kind)
         r = self.q[kind].pop(0) if len(self.q[kind]) > 1 else self.q[kind][0]
         if isinstance(r, Exception):
@@ -74,12 +75,14 @@ class Fake:
 
 
 class T(unittest.TestCase):
-    def run_weekly(self, fake, state=None, topics=(TOPIC,)):
+    def run_weekly(self, fake, state=None, topics=(TOPIC,), niche=None):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.addCleanup(os.chdir, os.getcwd())
         os.chdir(tmp.name)
         Path("topics.txt").write_text("\n".join(topics))
+        if niche:
+            Path("niche.txt").write_text(niche)
         if state is not None:
             Path("state.json").write_text(json.dumps(state))
         gp.call_llm = fake
@@ -137,6 +140,38 @@ class T(unittest.TestCase):
         self.assertIn("Avoid", Path("output/road-trip-pack.json").read_text())
         self.assertEqual(st["done"], [TOPIC])
         self.assertIn("PASSED 4.2", dg)
+
+    def test_sensitive_topics(self):
+        for t in ("first aid kit checklist", "tax prep for freelancers", "new puppy care",
+                  "renter deposit return", "roommate agreement checklist"):
+            self.assertTrue(qa.is_sensitive(t), t)
+        self.assertFalse(qa.is_sensitive("moving day checklist for a one-bedroom in Canada"))
+
+    def test_sensitive_flag_in_qa_json(self):
+        f = Fake([product()], [GOOD])
+        self.run_weekly(f, topics=("tax filing checklist for renters in Canada",))
+        self.assertTrue(json.loads(next(Path("output").glob("*.qa.json")).read_text())["sensitive"])
+
+    def test_research_refills_queue_and_filters(self):
+        ideas = {"topics": [
+            "apartment hunting day-trip checklist for renters in Canada",
+            "apartment hunting day trip checklist for renters in Canada",  # near-duplicate
+            "tax checklist for renters in Canada",                          # sensitive
+            "x",                                                            # too short
+            "utilities setup checklist for a first apartment in Canada"]}
+        f = Fake([product()], [GOOD], research=[ideas])
+        code, st, dg, files = self.run_weekly(f, niche="renters in Canada")
+        self.assertEqual(f.calls[0], "research")
+        added = Path("topics_auto.txt").read_text().splitlines()
+        self.assertEqual(added, ["apartment hunting day-trip checklist for renters in Canada",
+                                 "utilities setup checklist for a first apartment in Canada"])
+
+    def test_research_failure_is_not_fatal(self):
+        f = Fake([product()], [GOOD], research=[RuntimeError("503")])
+        code, st, dg, files = self.run_weekly(f, niche="renters in Canada")
+        self.assertEqual(code, 0)
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertFalse(Path("topics_auto.txt").exists())
 
     def test_cover_is_best_effort(self):
         orig = wr.shutil.which
