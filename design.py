@@ -9,15 +9,13 @@ import random
 import re
 
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import letter
+from reportlab.lib.pagesizes import A4, letter
 from reportlab.lib.units import inch
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import BaseDocTemplate, Flowable, Frame, PageTemplate
 
-W, H = letter
-MARGIN = 0.9 * inch
-CONTENT_W = W - 2 * MARGIN
+CONTENT_W = letter[0] - 2 * 0.9 * inch   # the same text width on every paper size
 HERO_H = 3.9 * inch
 MUTED = colors.HexColor("#5B6B66")
 INK = colors.HexColor("#26312E")
@@ -72,13 +70,43 @@ def fit_text(text: str, font: str, size: float, width: float) -> str:
     return text.rstrip() + "..."
 
 
+LETTER_PLACES = re.compile(r"\b(canad\w*|united states|usa|u\.s\.a?|american?|mexic\w*|toronto|vancouver|"
+                          r"montreal|calgary|ottawa|new york|los angeles|chicago|seattle|texas|california)\b",
+                          re.I)
+A4_PLACES = re.compile(
+    r"\b(uk|u\.k\.|united kingdom|britain|british|england|scotland|wales|ireland|irish|australia\w*|"
+    r"new zealand|europe\w*|eu|germany|german|france|french|spain|spanish|italy|italian|"
+    r"netherlands|dutch|sweden|swedish|norway|denmark|finland|poland|portugal|india|indian|singapore|"
+    r"japan\w*|south africa\w*|uae|dubai|hong kong|malaysia\w*|"
+    r"london|dublin|edinburgh|manchester|glasgow|sydney|melbourne|brisbane|perth|auckland|wellington|"
+    r"berlin|amsterdam|paris|madrid|barcelona|lisbon|rome|milan|stockholm|oslo|copenhagen|helsinki|"
+    r"warsaw|mumbai|delhi|bangalore|tokyo|cape town|johannesburg)\b", re.I)
+
+
+def paper_for(*texts) -> tuple:
+    """(page size, name): A4 when the text names a place that prints on A4, else US Letter."""
+    text = " ".join(str(t) for t in texts)
+    if not LETTER_PLACES.search(text) and A4_PLACES.search(text):
+        return A4, "A4"
+    return letter, "US Letter"
+
+
+def product_paper(product: dict) -> str:
+    """Paper name for a product dict; the PDF and the listing both use this."""
+    return paper_for(product.get("title", ""), product.get("subtitle", ""),
+                     product.get("intro", ""))[1]
+
+
 class Theme:
-    def __init__(self, title: str, subtitle: str = ""):
+    def __init__(self, title: str, subtitle: str = "", intro: str = ""):
         text = f"{title} {subtitle}".lower()
         row = next((t for t in THEMES if any(k in text for k in t[1])), THEMES[-1])
         self.name = row[0]
         self.primary, self.accent, self.tint = (colors.HexColor(x) for x in row[2:5])
         self.hero_icon = row[5]
+        self.page, self.paper = paper_for(title, subtitle, intro)
+        self.W, self.H = self.page
+        self.margin = (self.W - CONTENT_W) / 2
 
 
 def pick_icons(headings: list) -> list:
@@ -327,7 +355,8 @@ def draw_icon(c, name, cx, cy, r, fg, badge=None, alpha=1.0):
 
 
 # ---------- page furniture ----------
-def draw_hero(c, title, subtitle, theme, count_label=""):
+def draw_hero(c, title, subtitle, theme):
+    W, H, MARGIN = theme.W, theme.H, theme.margin
     top = H - HERO_H
     c.saveState()
     c.setFillColor(theme.primary)
@@ -405,6 +434,7 @@ def draw_hero(c, title, subtitle, theme, count_label=""):
 
 
 def draw_page_furniture(c, doc, title, theme):
+    W, H, MARGIN = theme.W, theme.H, theme.margin
     c.saveState()
     c.setFillColor(theme.primary)
     c.rect(0, H - 0.34 * inch, W, 0.34 * inch, stroke=0, fill=1)
@@ -418,6 +448,7 @@ def draw_page_furniture(c, doc, title, theme):
 
 
 def footer(c, doc, title, theme):
+    W, MARGIN = theme.W, theme.margin
     c.saveState()
     c.setStrokeColor(theme.tint)
     c.setLineWidth(1.2)
@@ -582,7 +613,8 @@ class Callout(Flowable):
 
 def make_doc(path, title, theme, subtitle=""):
     """A document with a hero first page and a banner and footer on the other pages."""
-    doc = BaseDocTemplate(str(path), pagesize=letter, title=title, author="",
+    W, H, MARGIN = theme.W, theme.H, theme.margin
+    doc = BaseDocTemplate(str(path), pagesize=theme.page, title=title, author="",
                           leftMargin=MARGIN, rightMargin=MARGIN)
     first_top = HERO_H + 0.25 * inch
     first = Frame(MARGIN, 0.85 * inch, CONTENT_W, H - first_top - 0.85 * inch, id="first",
@@ -600,3 +632,122 @@ def make_doc(path, title, theme, subtitle=""):
                      onPage=lambda c, d: draw_page_furniture(c, d, title, theme)),
     ])
     return doc
+
+
+# ---------- Gumroad cover image (1280 x 720, landscape) ----------
+COVER_W, COVER_H = 1280, 720
+
+
+def make_cover(pdf, out) -> None:
+    """Landscape store cover: title and facts on the left, two real pages of the PDF on the
+    right. Needs poppler's pdftoppm (as the old page-1 cover did). Raises on any failure so
+    the caller can fall back."""
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    from reportlab.pdfgen import canvas
+
+    pdf, out = Path(pdf), Path(out)
+    exe = shutil.which("pdftoppm")
+    if not exe:
+        raise RuntimeError("pdftoppm not found")
+    product = json.loads(pdf.with_suffix(".json").read_text(encoding="utf-8"))
+    th = Theme(product["title"], product.get("subtitle", ""), product.get("intro", ""))
+    items = sum(len(s["checklist"]) for s in product["sections"])
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([exe, "-png", "-r", "160", "-f", "1", "-l", "2", str(pdf),
+                        str(Path(tmp) / "pg")], check=True, capture_output=True, timeout=120)
+        pages = sorted(Path(tmp).glob("pg-*.png"))
+        if len(pages) < 2:
+            raise RuntimeError("need two pages for the cover")
+        sheet = Path(tmp) / "cover.pdf"
+        c = canvas.Canvas(str(sheet), pagesize=(COVER_W, COVER_H))
+        _cover_background(c, th, product["title"])
+        _cover_text(c, th, product, items)
+        ph = 540
+        pw = ph * th.W / th.H
+        for img, cx, cy, angle in ((pages[1], 1085, 345, 7), (pages[0], 905, 360, -5)):
+            c.saveState()
+            c.translate(cx, cy)
+            c.rotate(angle)
+            for k, a in ((14, 0.06), (9, 0.08), (5, 0.12)):   # soft shadow
+                c.setFillColor(colors.black)
+                c.setFillAlpha(a)
+                c.roundRect(-pw / 2 + k, -ph / 2 - k, pw, ph, 10, stroke=0, fill=1)
+            c.setFillAlpha(1)
+            path = c.beginPath()
+            path.roundRect(-pw / 2, -ph / 2, pw, ph, 10)
+            c.clipPath(path, stroke=0, fill=0)
+            c.drawImage(str(img), -pw / 2, -ph / 2, pw, ph)
+            c.restoreState()
+        c.showPage()
+        c.save()
+        subprocess.run([exe, "-png", "-r", "72", "-f", "1", "-l", "1", "-singlefile",
+                        str(sheet), str(out.with_suffix("")) if out.suffix == ".png" else str(out)],
+                       check=True, capture_output=True, timeout=120)
+
+
+def _cover_background(c, th, title):
+    c.setFillColor(th.primary)
+    c.rect(0, 0, COVER_W, COVER_H, stroke=0, fill=1)
+    rng = random.Random(title)
+    c.saveState()
+    c.setFillColor(colors.white)
+    c.setFillAlpha(0.07)
+    for cx, cy, r in ((1180, 640, 330), (60, 40, 230), (620, 760, 150), (700, 40, 110)):
+        c.circle(cx, cy, r, stroke=0, fill=1)
+    c.restoreState()
+    for _ in range(12):
+        x, y = rng.uniform(40, 700), rng.uniform(30, 690)
+        if x < 700 and y > 120:      # keep the text area clean
+            continue
+        draw_icon(c, th.hero_icon, x, y, rng.uniform(14, 30), colors.white, alpha=0.16)
+    c.saveState()
+    c.setFillColor(th.accent)
+    c.rect(0, 0, COVER_W, 14, stroke=0, fill=1)
+    c.restoreState()
+
+
+def _cover_text(c, th, product, items):
+    x, w = 72, 590
+    c.saveState()                       # character spacing must not leak to the other text
+    t = c.beginText(x, 640)
+    t.setFont("Helvetica-Bold", 17)
+    t.setCharSpace(3.5)
+    t.setFillColor(colors.white)
+    t.textLine("PRINTABLE CHECKLIST")
+    c.drawText(t)
+    c.restoreState()
+    sub = plain(product.get("subtitle", ""))
+    sub_lines = simpleSplit(sub, "Helvetica", 25, w)[:3]
+    room = 640 - 40 - 250 - len(sub_lines) * 33
+    for size in range(64, 27, -4):
+        lines = simpleSplit(plain(product["title"]), "Helvetica-Bold", size, w)
+        if len(lines) <= (3 if size > 40 else 5) and len(lines) * size * 1.12 <= room:
+            break
+    y = 640 - 38 - size * 0.8
+    c.setFillColor(colors.white)
+    c.setFont("Helvetica-Bold", size)
+    for line in lines:
+        c.drawString(x, y, line)
+        y -= size * 1.12
+    y -= 14
+    c.setFillColor(colors.HexColor("#F2F6F5"))
+    c.setFont("Helvetica", 25)
+    whole = simpleSplit(sub, "Helvetica", 25, w)
+    for i, line in enumerate(sub_lines):
+        if i == len(sub_lines) - 1 and len(whole) > len(sub_lines):
+            line = fit_text(line + " ...", "Helvetica", 25, w)
+        c.drawString(x, y, line)
+        y -= 33
+    facts = [f"{items} checklist items", f"{len(product['sections'])} sections",
+             f"Print it, tick it off ({th.paper} PDF)"]
+    y = 150
+    for text in facts[::-1]:
+        draw_icon(c, "check", x + 17, y + 9, 17, th.primary, badge=colors.white)
+        c.setFillColor(colors.white)
+        c.setFont("Helvetica-Bold", 22)
+        c.drawString(x + 46, y + 1, plain(text))
+        y += 44

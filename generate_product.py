@@ -41,6 +41,9 @@ Return ONLY JSON with this exact shape:
  "closing": str}}
 Rules: 5-7 sections, 5-8 checklist items each, specific and actionable, no filler,
 no emojis, plain text only.
+If the topic names a country, city or region, write for that place: name it in the title, use
+its spelling, everyday words and units (for example flat or apartment, postcode or ZIP code,
+metric or imperial) and never mix in another country's terms.
 Content rules, strictly: never cite or describe laws, regulations, deadlines, fees or amounts;
 where the topic touches them, write a task to check the official sources instead. No legal,
 medical, financial, tax or insurance advice. Nothing that could hurt anyone or violate human
@@ -152,7 +155,7 @@ def clean(text: str) -> str:
 
 
 def render(p: dict, path: Path) -> None:
-    th = design.Theme(p["title"], p.get("subtitle", ""))
+    th = design.Theme(p["title"], p.get("subtitle", ""), p.get("intro", ""))
     icons = design.pick_icons([str(sec["heading"]) for sec in p["sections"]])
     base = getSampleStyleSheet()
     intro = ParagraphStyle("In", parent=base["Normal"], fontSize=11.5, leading=17,
@@ -185,11 +188,11 @@ def render(p: dict, path: Path) -> None:
              Paragraph(clean(p["intro"]), intro), Spacer(1, 4),
              design.Pills([(str(n_items), "checklist items"),
                            (str(len(p["sections"])), "sections"),
-                           ("PDF", "US Letter, print and tick")], th),
+                           ("PDF", f"{th.paper}, print and tick")], th),
              Paragraph("What is inside", h2), inside_table,
              KeepTogether([
                  Paragraph("How to use it", h2),
-                 design.Steps([("clipboard", "Print it", "Use US Letter paper, at home or at a print shop."),
+                 design.Steps([("clipboard", "Print it", f"Use {th.paper} paper, at home or at a print shop."),
                                ("check", "Tick as you go", "Tick each box when the task is done."),
                                ("star", "Make it yours", "Skip what does not apply and add your own notes.")], th)])]
 

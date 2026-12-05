@@ -17,6 +17,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import design
 import generate_product as gp
 import listing
 import lessons
@@ -89,7 +90,13 @@ def save_listing(product: dict, topic: str, path: Path) -> bool:
 
 
 def save_cover(path: Path) -> bool:
-    """Best effort: page 1 of the PDF as <name>.cover.png (needs poppler's pdftoppm)."""
+    """Best effort: <name>.cover.png, a landscape store cover with two real pages of the PDF
+    (design.make_cover). If that fails, page 1 of the PDF instead. Needs poppler's pdftoppm."""
+    try:
+        design.make_cover(path, path.with_name(path.stem + ".cover.png"))
+        return True
+    except Exception as exc:
+        print(f"  store cover failed ({exc}); using page 1")
     exe = shutil.which("pdftoppm")
     if not exe:
         print("  no pdftoppm; cover skipped")

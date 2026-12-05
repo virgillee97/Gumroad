@@ -5,6 +5,7 @@ LLM, so the copy cannot invent numbers. Failure here never blocks publishing the
 """
 import json
 
+import design
 import generate_product as gp
 
 PROMPT = """Write a store listing (Gumroad / Lemon Squeezy style) for a printable checklist PDF.
@@ -12,7 +13,7 @@ Topic: {topic}
 Product title: {title}
 Subtitle: {subtitle}
 Section headings: {headings}
-Facts you may state: {sections} sections, {items} checklist items, printable PDF, US Letter.
+Facts you may state: {sections} sections, {items} checklist items, printable PDF, {paper} paper size.
 Rules: describe only what is in the product. Do not invent numbers, guarantees, reviews,
 earnings or outcomes. No emojis, no hype words like ultimate or life-changing.
 Return ONLY JSON: {{"title": str (max 70 chars), "short_description": str (max 160 chars),
@@ -25,7 +26,7 @@ def make_listing(product: dict, topic: str) -> dict:
     prompt = PROMPT.format(
         topic=topic, title=product["title"], subtitle=product["subtitle"],
         headings="; ".join(s["heading"] for s in secs), sections=len(secs),
-        items=sum(len(s["checklist"]) for s in secs))
+        items=sum(len(s["checklist"]) for s in secs), paper=design.product_paper(product))
     data = gp.parse_json(gp.ask(prompt))
     for k in ("title", "short_description", "description"):
         if not isinstance(data.get(k), str) or not data[k].strip():

@@ -1,4 +1,4 @@
-Audience: renters and people moving in Canada.
-Style: general, practical checklists a first-time renter can finish in one sitting. Name Canada in every topic.
-Prefer: packing, cleaning, organising, planning, moving-day logistics, setting up a home, seasonal home prep, getting to know a new city, keeping records and photos.
-Avoid: anything about leases, deposits, notice periods, rent rules, evictions, insurance, taxes, immigration, health, safety-critical situations, children or pets' health, or any law, deadline or fee. Skip topics where the right answer depends on a province's rules.
+Audience: renters and people moving or setting up a home, in English-speaking countries and other places with many English readers (for example Canada, the United States, the UK, Ireland, Australia, New Zealand, Singapore, the Netherlands, Germany, the UAE), or in a specific city or region.
+Style: general, practical checklists a first-time renter or newcomer can finish in one sitting. Name the country, city or region in every topic, and spread topics across different places (no more than 2 in 5 for one country).
+Prefer: packing, cleaning, organising, planning, moving-day logistics, setting up a home, seasonal home prep for that climate, getting to know a new city, keeping records and photos.
+Avoid: anything about leases, deposits, notice periods, rent rules, evictions, insurance, taxes, immigration, visas, health, safety-critical situations, children or pets' health, or any law, deadline or fee. Skip topics where the right answer depends on a country's, state's or province's rules.

@@ -486,6 +486,41 @@ class DesignTests(unittest.TestCase):
         for name in design.GLYPHS:
             design.draw_icon(c, name, 50, 50, 20, design.colors.black, badge=design.colors.white)
 
+    def test_paper_follows_the_place(self):
+        import design
+        self.assertEqual(design.paper_for("Moving to Sydney, Australia")[1], "A4")
+        self.assertEqual(design.paper_for("Flat Move-In Checklist for the UK")[1], "A4")
+        self.assertEqual(design.paper_for("Canadian Renter Winter Guide")[1], "US Letter")
+        self.assertEqual(design.paper_for("Moving checklist, Canada and the UK")[1], "US Letter")
+        self.assertEqual(design.paper_for("A checklist with no place")[1], "US Letter")
+        self.assertEqual(design.product_paper({"title": "Dublin Move-In Checklist"}), "A4")
+        self.assertEqual(design.paper_for("Indiana winter home prep")[1], "US Letter")
+        self.assertEqual(design.paper_for("Toronto and London moving tips")[1], "US Letter")
+
+    def test_render_uses_the_papers_page_size(self):
+        import tempfile
+        product = json.loads(json.dumps(self.PRODUCT))
+        product["title"] = "UK Flat Winter Guide"
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "x.pdf"
+            gp.render(product, out)
+            self.assertIn(b"595.27", out.read_bytes())  # A4 width in points
+
+    def test_store_cover_is_made_from_the_pdf(self):
+        import shutil
+        import tempfile
+        import design
+        if not shutil.which("pdftoppm"):
+            self.skipTest("pdftoppm not installed")
+        with tempfile.TemporaryDirectory() as d:
+            pdf = Path(d) / "x.pdf"
+            gp.render(self.PRODUCT, pdf)
+            (Path(d) / "x.json").write_text(json.dumps(self.PRODUCT), encoding="utf-8")
+            design.make_cover(pdf, Path(d) / "x.cover.png")
+            png = (Path(d) / "x.cover.png").read_bytes()
+        self.assertTrue(png.startswith(b"\x89PNG"))
+        self.assertGreater(len(png), 10000)
+
     def test_render_makes_a_pdf_even_with_odd_text(self):
         import tempfile
         product = json.loads(json.dumps(self.PRODUCT))
