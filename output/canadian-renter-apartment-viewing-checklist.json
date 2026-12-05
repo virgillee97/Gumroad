@@ -1,0 +1,86 @@
+{
+  "title": "Canadian Renter Apartment Viewing Checklist",
+  "subtitle": "Essential Red Flags to Check Before Signing a Lease",
+  "intro": "Protect yourself from costly mistakes and bad living conditions. Use this room-by-room and lease-specific checklist during your apartment viewing to spot red flags unique to the Canadian rental market before putting money down.",
+  "sections": [
+    {
+      "heading": "Building Exterior and Common Areas",
+      "body": "First impressions matter, but structural and security maintenance in shared spaces indicate how responsive the landlord or property management will be.",
+      "checklist": [
+        "Check if exterior security cameras are present and functioning at main entry points.",
+        "Inspect the main entrance intercom and buzzer system to ensure visitors can reach tenants.",
+        "Look for visible signs of pest control notices or traps in the lobby or hallways.",
+        "Assess the cleanliness and lighting of stairwells, hallways, and elevators.",
+        "Verify secure mailboxes are in place with functional locks for every unit.",
+        "Check the condition of shared laundry facilities, including machine cleanliness and payment methods.",
+        "Observe waste and recycling disposal areas for overflow, pest risks, or poor management."
+      ]
+    },
+    {
+      "heading": "Kitchen and Appliances",
+      "body": "Appliances are expensive to replace and repair. Verify their condition and operation before you assume responsibility or expect the landlord to fix them.",
+      "checklist": [
+        "Test all stove burners and the oven to ensure they heat up properly.",
+        "Open the refrigerator and freezer to check for proper cooling, door seals, and odors.",
+        "Turn on the kitchen faucet to check water pressure, drainage, and look for leaks under the sink.",
+        "Check if a range hood exhaust fan vents outside or just recirculates air.",
+        "Inspect cabinetry for water damage, warped wood, or signs of past leaks.",
+        "Count the number of electrical outlets and ensure they are grounded three-prong plugs.",
+        "Look closely at the baseboards and corners around the kitchen for signs of pests."
+      ]
+    },
+    {
+      "heading": "Bathroom Functionality",
+      "body": "Bathroom issues are the most common source of tenant disputes, particularly regarding mold, ventilation, and plumbing.",
+      "checklist": [
+        "Flush the toilet to check flushing power and tank refill speed.",
+        "Turn on the shower and bath taps to verify hot water supply and pressure.",
+        "Inspect grout, caulking, and ceilings for mold, mildew, or fresh paint covering water damage.",
+        "Check that the bathroom has an operational exhaust fan or a functional window.",
+        "Open and close the vanity cabinet to inspect plumbing and check for dampness.",
+        "Test the GFCI electrical outlet near the vanity for safety compliance.",
+        "Check the operation of the bathroom door lock and hardware."
+      ]
+    },
+    {
+      "heading": "Windows, Walls, and Insulation",
+      "body": "Canada's extreme weather makes proper insulation, heating, and windows critical for comfort and manageable utility bills.",
+      "checklist": [
+        "Open and close all windows to ensure they lock securely and have intact screens.",
+        "Check window seals for condensation, drafts, or rotting frames indicating poor double glazing.",
+        "Inspect walls and ceilings for cracks, water stains, or bubbling paint.",
+        "Locate the heating source (radiators, baseboard heaters, or forced air) and test function if seasonal.",
+        "Ask if heating is individually controlled in the unit or centrally managed by the building.",
+        "Check flooring for soft spots, major scratches, loose tiles, or lifted laminate.",
+        "Look for drafty exterior doors by checking the weather stripping around the frame."
+      ]
+    },
+    {
+      "heading": "Safety, Security, and Utilities",
+      "body": "Legal requirements for safety devices vary by province, but working life-safety equipment is non-negotiable.",
+      "checklist": [
+        "Press the explicit test button on the smoke and carbon monoxide detectors, ask when batteries were last replaced, and confirm if they are hardwired.",
+        "Check that all exterior windows and patio doors have working secondary locks.",
+        "Verify the fuse box or circuit breaker panel is accessible inside or directly assigned to the unit.",
+        "Test mobile phone reception and cellular data speed inside all rooms to ensure a minimum of two bars and stable connection.",
+        "Ask which utilities are included in rent versus extra, and request historical average utility costs and written utility disclosure statements.",
+        "Check for a dedicated fire escape route if living above the ground floor.",
+        "Inspect the balcony structure for rust, loose railings, or sagging concrete."
+      ]
+    },
+    {
+      "heading": "Lease Terms and Legal Red Flags",
+      "body": "A physical inspection is only half the battle. Ensure the paperwork complies with provincial residential tenancy acts.",
+      "checklist": [
+        "Confirm whether the unit falls under provincial rent control guidelines or note exemptions for newer builds, such as the November 15, 2018 exemption date in Ontario.",
+        "Verify security deposit amounts against provincial legal limits, noting that Ontario prohibits security deposits entirely while British Columbia allows a maximum of half a month's rent.",
+        "Verify if parking and storage locker fees are included or charged separately.",
+        "Read the building bylaws regarding pet restrictions, smoking policies, and subletting rules.",
+        "Confirm whether you are expected to hold mandatory tenant liability insurance.",
+        "Check if post-dated cheques are being demanded, which is often discouraged or restricted.",
+        "Ensure all verbal promises made by the landlord or agent are written into the final lease."
+      ]
+    }
+  ],
+  "closing": "Never feel pressured to sign on the spot. Take your time completing this checklist, document any pre-existing damage with timestamped photographs, and ensure every agreement is documented in writing before transferring any funds."
+}

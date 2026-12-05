@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [
+    "item over 25 words [Lease Terms and Legal Red Flags]: Confirm whether the unit falls under provincial rent control guidelines or note exemptions for newer builds, such as the November 15, 2018 exemption date in Ontario.",
+    "item over 25 words [Lease Terms and Legal Red Flags]: Verify security deposit amounts against provincial legal limits, noting that Ontario prohibits security deposits entirely while British Columbia allows a maximum of half a month's rent."
+  ],
+  "judge_problems": [
+    "In the safety and utilities section, the item 'Test mobile phone reception and cellular data speed inside all rooms to ensure a minimum of two bars and stable connection' is extraneous and not a red flag or structural/lease issue for renting an apartment.",
+    "The lease terms section mentions provincial differences (Ontario vs BC) but lacks specific mention of other major provinces like Quebec or Alberta, though the content is overall solid.",
+    "Consider adding a specific item requiring the tenant to verify who the actual legal owner of the property is via land registry or property tax bill to avoid rental scams, which are common in Canada."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.6,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 4,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The checklist lacks province-specific quantitative legal thresholds for security deposits, as deposit limits vary significantly across Canada (e.g., Ontario prohibits security deposits entirely, while BC allows half a month's rent).",
+      "The item 'Check mobile phone reception inside all rooms of the apartment' is vague and offers no measurable standard (e.g., checking for specific minimum signal bars or data speed tests).",
+      "The item 'Test the smoke detector and carbon monoxide detector' should instruct the user to press the explicit test button and ask when batteries were last replaced or if they are hardwired.",
+      "The section on utilities does not advise checking average historical utility costs or asking for utility disclosure statements, which is a major financial red flag in older Canadian buildings with electric baseboard heating.",
+      "The rent control item asks to 'Confirm whether the unit falls under provincial rent control guidelines or is exempt' but does not provide the crucial rule for newer builds (e.g., the November 15, 2018 exemption date in Ontario)."
+    ]
+  }
+}

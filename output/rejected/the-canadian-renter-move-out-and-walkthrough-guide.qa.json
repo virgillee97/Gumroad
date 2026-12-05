@@ -1,0 +1,125 @@
+{
+  "product": {
+    "title": "The Canadian Renter Move-Out and Walkthrough Guide",
+    "subtitle": "Practical checklist to secure your security deposit within provincial return windows and protect your rental history",
+    "intro": "Moving out of a rental property in Canada requires careful cleaning and thorough documentation to ensure the return of your damage deposit within legal provincial timelines, which typically range from 10 to 15 days depending on your province. Provincial tenancy laws strictly govern deposit returns and formal dispute processes through provincial tenancy boards, making this checklist an essential tool for protecting your financial interests.",
+    "sections": [
+      {
+        "heading": "Kitchen Deep Cleaning",
+        "body": "The kitchen is typically the most scrutinized area during a final walkthrough. Every surface, appliance, and fixture must be thoroughly degreased, sanitized, and left in the same condition as move-in, minus normal wear and tear.",
+        "checklist": [
+          "Empty, defrost, and thoroughly wipe down the inside and outside of the refrigerator",
+          "Clean the oven interior, oven racks, and broiler drawer using heavy-duty cleaner",
+          "Degrease the range hood, filters, and stove burners or glass cooktop surface",
+          "Scrub the kitchen sink, polish the faucet, and clear out the garbage disposal or drain",
+          "Wipe down all interior and exterior cabinet surfaces, drawers, and pantry shelves",
+          "Wash countertops, backsplashes, and the surrounding walls to remove food splatter",
+          "Sweep and mop the kitchen floors, ensuring corners and baseboards are free of debris"
+        ]
+      },
+      {
+        "heading": "Bathroom Sanitation",
+        "body": "Bathrooms must be thoroughly disinfected to remove soap scum, mildew, and hard water stains. Pay special attention to grout lines, fixtures, and ventilation systems.",
+        "checklist": [
+          "Scrub the bathtub, shower walls, and glass doors to eliminate soap scum and mildew",
+          "Clean and disinfect the toilet bowl, tank, seat, and surrounding floor area",
+          "Polish the bathroom sink basin, vanity top, and chrome faucets",
+          "Wipe down all mirrors and glass surfaces without leaving streaks",
+          "Clean inside medicine cabinets, vanity drawers, and under-sink storage areas",
+          "Wash the bathroom floor, ensuring tiles and baseboards are sanitized",
+          "Clean the exhaust fan cover and ensure the ventilation unit is dust-free"
+        ]
+      },
+      {
+        "heading": "Living Areas and Bedrooms",
+        "body": "General living spaces require attention to walls, fixtures, and flooring. All personal belongings must be completely removed before final cleaning takes place.",
+        "checklist": [
+          "Fill any nail holes or wall anchors with spackle and sand flush to the surface",
+          "Dust and wipe down all baseboards, window sills, door frames, and doors",
+          "Clean the interior windows, window tracks, and patio door glass",
+          "Wash or dust all light fixtures, ceiling fans, and replace burned-out light bulbs",
+          "Test all smoke detectors and carbon monoxide detectors, replacing batteries if needed",
+          "Vacuum all carpets thoroughly, including closets and corners",
+          "Sweep, mop, or vacuum all hard surface flooring throughout the living areas"
+        ]
+      },
+      {
+        "heading": "Exterior, Balcony, and Municipal Compliance",
+        "body": "Do not overlook outdoor spaces, private balconies, and local municipal bylaws regarding bulk trash disposal to avoid unexpected move-out fines in Canadian cities.",
+        "checklist": [
+          "Remove all personal items from storage lockers, bike cages, and parking stalls",
+          "Sweep the balcony, patio, or porch area free of leaves, dirt, and debris",
+          "Clean the exterior light fixture and door threshold at your private entrance",
+          "Dispose of all garbage, recycling, and organic waste in designated bins",
+          "Check local municipal bylaws regarding bulk trash disposal and schedule pickup if required",
+          "Ensure no unauthorized bulk trash or furniture is left in common waste areas",
+          "Clear any snow or ice from steps and walkways if moving during winter months"
+        ]
+      },
+      {
+        "heading": "Documentation and Photographic Evidence",
+        "body": "Comprehensive photographic and written documentation protects you against unfair damage claims. Gather all evidence immediately after cleaning and before handing over the keys.",
+        "checklist": [
+          "Take clear, timestamped wide-angle and close-up photos of every room",
+          "Photograph the inside of all clean appliances, cupboards, and closets",
+          "Photograph utility meters for electricity, gas, and water to prevent post-move charges",
+          "Document any pre-existing damage noted on your original move-in inspection report",
+          "Keep digital copies of all receipts for professional cleaning or carpet shampooing",
+          "Sign the official provincial condition inspection report and keep a copy immediately on the spot",
+          "Document landlord refusal to sign in writing and note date and time of walkthrough"
+        ]
+      },
+      {
+        "heading": "Key Handover and Administrative Closeout",
+        "body": "Completing the legal and administrative requirements of your tenancy ensures a smooth departure and provides a clear paper trail for your deposit return through provincial boards.",
+        "checklist": [
+          "Return all physical keys, electronic fobs, garage door openers, and parking passes",
+          "Provide your forwarding address in writing to the landlord for deposit return",
+          "Submit cancellation or transfer requests for internet, electricity, and gas utilities",
+          "Notify Canada Post of your address change and set up mail forwarding",
+          "Track the strict 10 to 15 day provincial legal deposit return deadline depending on your province",
+          "Keep a signed copy of the final walkthrough inspection report for your records",
+          "File a formal dispute with the provincial tenancy board if the landlord fails to return the deposit"
+        ]
+      }
+    ],
+    "closing": "Completing this checklist systematically ensures you leave your rental in pristine condition and possess the necessary documentation to resolve any disputes regarding your damage deposit under Canadian tenancy laws and provincial return timelines."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.8,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 3,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The subtitle and introduction mention protecting security deposits and rental history, but Canadian terminology varies significantly; security deposits are legally called 'damage deposits' or 'security deposits' depending on the province (e.g., Ontario uses 'rent deposit', BC uses 'security deposit'). The text should explicitly mention that rules vary by province.",
+    "The timeline for deposit return is stated as 10 to 15 days, but this is inaccurate for several major provinces. For example, Ontario has no specific legal deadline for return beyond 'reasonable time' (often interpreted as reasonable or within the context of interest rules, though typically immediate after tenancy ends), while BC is 15 days, and Alberta is 10 days for interest but up to 10 days or 30 days for itemized statements. Generalizing '10 to 15 days' is legally misleading.",
+    "Item 'Fill any nail holes or wall anchors with spackle and sand flush to the surface' under Living Areas may violate local tenancy rules or lease agreements if the landlord prefers tenants not to DIY wall repairs, as improper patching often requires professional re-work that tenants get charged for.",
+    "Item 'Document landlord refusal to sign in writing and note date and time of walkthrough' under Documentation is a good critical step, but lacks instruction on what the tenant should do next if the landlord refuses (e.g., bring a witness or submit the tenant's copy independently within 7 days under certain provincial acts).",
+    "The checklist misses a critical administrative task: formally requesting a joint move-out inspection in writing as required by several provincial acts (like BC and Alberta) to avoid losing the right to claim the deposit."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.6,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 4,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The subtitle and introduction mention security/damage deposits, but the document lacks critical details on specific provincial return timelines (e.g., 10 to 15 days depending on the province) and formal dispute processes (like provincial tenancy boards), which lowers the promise_delivered score.",
+      "Under documentation, the checklist mentions signing the official provincial condition inspection report, but it does not warn renters to keep a copy immediately on the spot, nor does it detail how to handle landlord refusal to sign.",
+      "Item about utility meter readings lacks instructions on photographing the meters as proof against post-move charges.",
+      "Missing specific instruction to check local municipal bylaws regarding bulk trash disposal, which is a common source of unexpected move-out fines in Canadian cities."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The subtitle promises a 'definitive' photographic and written guide, but the checklist lacks specific guidance on how to legally serve or submit this documentation under specific provincial acts (e.g., exact mail methods or email delivery requirements specified by the Ontario LTB or BC RTB).",
+    "The guide misses a critical legal safety step regarding provincial deadlines: it mentions 'statutory deadline' and 'within the first 48 hours', but different provinces have strict, legally binding windows (e.g., BC requires the inspection to happen on or before the day the tenant moves in or a specific date agreed upon; Ontario allows 7 days after moving in for certain tenant reports). It should explicitly state the exact timeline rules for major provinces like Ontario, BC, and Alberta.",
+    "Item 'Bring a small lamp and a testing plug to verify power in every electrical outlet' lacks safety instructions regarding GFCI resets in kitchens and bathrooms.",
+    "The preparation section suggests downloading a timestamp camera app, but does not specify ensuring geo-tagging or cloud-syncing is enabled to preserve metadata in case of a dispute.",
+    "Lacks a specific task for checking the hot water tank capacity, water heater settings, or confirming who pays for utility meter readings upon move-in, which directly impacts money and tenant rights in Canada."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.8,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 4,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "In Section 1, the checklist item 'Bring a phone charger, a small lamp, and a phone charger block to test every electrical outlet' repeats 'phone charger' twice awkwardly.",
+      "In Section 1, the product mentions 'landlord's move-in inspection form if provided' and 'security deposit', but Canadian tenancy laws vary by province (e.g., Ontario uses the Landlord and Tenant Board and does not use 'security deposits' but rather 'rent deposits', whereas BC and Alberta use 'security deposits'). The document lacks specific provincial legal distinctions or reminders to check local Residential Tenancies Act timelines.",
+      "The subtitle promises 'The Definitive Photographic and Written Documentation Checklist', but the checklist items rely entirely on photos and a landlord form, lacking an explicit prompt to write specific descriptions of damage (e.g., exact measurements or detailed written logs of scratches) inside the inspection form itself.",
+      "In Section 7, the instruction 'Email the complete photographic report and signed checklist to your landlord within 7 days of moving in' is arbitrary because statutory timelines to submit condition inspection reports vary widely by province in Canada (e.g., BC requires the walkthrough within specific windows, whereas Ontario tenants use different forms)."
+    ]
+  }
+}
