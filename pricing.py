@@ -3,14 +3,14 @@
 
 The routine collects comparable prices with Gumroad's search_products, then runs:
   python pricing.py recommend --items 36 --pages 4 --prices 499 799 999 1200
-  python pricing.py review --price 299 --views 140 --sales 0 --days 20
+  python pricing.py review --price 99 --views 140 --sales 0 --days 20
 Prices are cents in the store currency. Stdlib only.
 """
 import argparse
 import json
 import statistics
 
-POINTS = [199, 299]  # owner's rule: every product is CA$1.99 or CA$2.99
+POINTS = [99]  # owner's rule (2026-12-06): every product is CA$0.99
 MIN_COMPARABLES = 3
 UNDERCUT = 0.9          # a new seller with no reviews prices a little under the market
 COMPARABLE_RANGE = (100, 5000)  # ignore free listings and big premium bundles
