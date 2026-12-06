@@ -10,7 +10,7 @@ import argparse
 import json
 import statistics
 
-POINTS = [99]  # owner's rule (2026-12-06): every product is CA$0.99, nothing else
+POINTS = [99]  # owner's rule (2026-12-06): every product is CA$0.99
 MIN_COMPARABLES = 3
 UNDERCUT = 0.9          # a new seller with no reviews prices a little under the market
 COMPARABLE_RANGE = (100, 5000)  # ignore free listings and big premium bundles

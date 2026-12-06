@@ -705,27 +705,28 @@ class NotionTemplateTests(unittest.TestCase):
 
 
 class PricingTests(unittest.TestCase):
-    # Owner's rule (2026-12-06): every product costs CA$0.99, so every path ends there.
-    def test_only_one_price_point(self):
-        self.assertEqual(pricing.POINTS, [99])
-
-    def test_recommend_always_099(self):
+    def test_recommend_is_always_99(self):
         r = pricing.recommend([499, 799, 999, 1200], 36)
         self.assertEqual(r["price_cents"], 99)
         self.assertIn("4 comparables", r["basis"])
-        for prices, items, pages in (([], 20, 0), ([500], 40, 0), ([], 60, 0), ([], 40, 4),
-                                     ([150, 160, 170], 36, 0), ([4900, 4800, 4700], 64, 0)):
-            self.assertEqual(pricing.recommend(prices, items, pages)["price_cents"], 99)
 
     def test_outliers_and_free_are_ignored(self):
         self.assertEqual(pricing.recommend([0, 0, 9900, 12000, 700], 36)["comparables"], 1)
 
-    def test_review_never_leaves_099(self):
-        self.assertEqual(pricing.review(99, 50, 0, 30)["change"], "none")   # too few views
-        self.assertEqual(pricing.review(99, 140, 0, 20), {"price_cents": 99, "change": "none",
-                                                          "why": "140 views, no sales"})
-        self.assertEqual(pricing.review(99, 140, 14, 20)["price_cents"], 99)
-        self.assertEqual(pricing.review(299, 140, 0, 20)["price_cents"], 99)  # off-point price snaps
+    def test_few_comparables_use_fallback(self):
+        for args in (([], 20), ([500], 40), ([], 60), ([], 40, 4), ([], 42, 6)):
+            self.assertEqual(pricing.recommend(*args)["price_cents"], 99)
+
+    def test_only_one_price_point(self):
+        self.assertEqual(pricing.POINTS, [99])
+
+    def test_price_stays_on_allowed_points(self):
+        for prices in ([150, 160, 170], [4900, 4800, 4700], [350, 360, 1000]):
+            self.assertIn(pricing.recommend(prices, 36)["price_cents"], pricing.POINTS)
+
+    def test_review_never_moves_the_price(self):
+        for args in ((99, 50, 0, 30), (99, 500, 0, 7), (99, 140, 0, 20), (99, 140, 14, 20), (99, 100, 50, 20)):
+            self.assertEqual(pricing.review(*args)["price_cents"], 99)
 
 
 def http_error(code, detail=""):

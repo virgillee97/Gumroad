@@ -3,7 +3,7 @@
   "cooldown_until": null,
   "failed_runs": 0,
   "llm_calls": {
-    "count": 51,
+    "count": 53,
     "date": "2026-12-06"
   },
   "parked": {},
