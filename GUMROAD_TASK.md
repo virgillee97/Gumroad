@@ -4,7 +4,7 @@ Run from the owner's chat when they ask ("run the weekly task"), normally on Mon
 
 ## Hard rules (change only with the owner's say-so, never by automation)
 - Never publish or unpublish a product. Never create or change discount codes. Never delete anything.
-- Never push to `main`, never merge a PR. Changes go in a PR on a new branch.
+- Never push to `main`. Changes go in a PR on a branch. The owner allowed merging PRs without asking (2026-12-06): merge only after `python test_qa.py` passes and the PR changes nothing in the compliance audit or legal-wording rules.
 - Never edit `topics.txt`, this "Hard rules" section, or the routine prompt.
 - Never loosen the compliance audit (`qa.audit`, `qa.legal_problems`, the sensitive-topic list) or propose doing so. The owner's rule: no product may contain content that breaks the law, could hurt people, or could violate human rights. A low pass rate is accepted; fix it by improving what is written, never by relaxing the checks.
 - Never put secrets in anything.
