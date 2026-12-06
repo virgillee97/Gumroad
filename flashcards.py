@@ -7,6 +7,7 @@ rendered (fail closed).
 
 Usage:  python flashcards.py verify     # check the list, print a report
         python flashcards.py build      # verify, then write output/<slug>.pdf
+        python flashcards.py audit      # compliance audit (needs GEMINI_API_KEY)
 """
 import json
 import re
@@ -266,6 +267,87 @@ def render(cards: list, path: Path, slug: str) -> None:
     doc.build(story)
 
 
+# ---------- QA record and compliance audit ----------
+def cards_hash(cards) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps([list(c) for c in cards], ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+
+
+def pack_topic(slug: str) -> str:
+    return f"Chinese-English flashcards: {flashcard_packs.PACKS[slug]['name']}"
+
+
+def write_qa(slug: str, cards: list) -> Path:
+    """The pack's .qa.json, like a calendar's: made by code from a word list, so the quality
+    check is Google Translate agreement instead of a judge score. A previous audit is kept
+    only if the cards are exactly the same; otherwise the pack must be audited again."""
+    import qa
+    path = OUT_DIR / f"chinese-english-flashcards-{slug}.qa.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    h = cards_hash(cards)
+    report = {"status": "passed", "kind": "flashcards", "passed": True, "overall": None,
+              "sensitive": qa.is_sensitive(pack_topic(slug)),
+              "checks": {"google_translate_agrees": True, "cards": len(cards)},
+              "cards_hash": h,
+              "note": "Word list checked card by card against Google Translate (meaning and "
+                      "Pinyin); disagreed cards were regenerated, never accepted by hand. "
+                      "Compliance audit: qa.audit, run by .github/workflows/audit-flashcards.yml."}
+    if old.get("audit") and old.get("cards_hash") == h:
+        report["audit"] = old["audit"]
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def card_legal_problems(cards) -> list:
+    """qa.LEGAL_MARKERS over every English text on every card (stricter than products)."""
+    import qa
+    out = []
+    for c in cards:
+        for t in (c[0], c[5]):
+            for rx in qa.LEGAL_MARKERS:
+                m = rx.search(t)
+                if m:
+                    out.append(f"legal or regulatory claim '{m.group(0)}': {t}")
+    return out
+
+
+def audit_packs() -> int:
+    """Run the unchanged compliance audit (qa.audit) on every pack that lacks a current one.
+    Verdict only: a failed pack is fixed by changing its cards, then audited again.
+    Needs GEMINI_API_KEY. Returns the number of audit errors (0 = all ran)."""
+    import qa
+    errors = 0
+    for prod_path in sorted(OUT_DIR.glob("chinese-english-flashcards-*.json")):
+        if prod_path.name.endswith(".qa.json"):
+            continue
+        product = json.loads(prod_path.read_text(encoding="utf-8"))
+        slug, cards = product["pack"], [tuple(c) for c in product["cards"]]
+        qa_path = OUT_DIR / f"chinese-english-flashcards-{slug}.qa.json"
+        report = json.loads(qa_path.read_text(encoding="utf-8")) if qa_path.exists() else {}
+        if report.get("cards_hash") != cards_hash(cards):
+            write_qa(slug, cards)
+            report = json.loads(qa_path.read_text(encoding="utf-8"))
+        old = report.get("audit")
+        if old and old.get("version") == qa.AUDIT_VERSION:
+            print(f"[{slug}] audit already {'PASSED' if old['passed'] else 'FAILED'}, skipped")
+            continue
+        try:
+            a = qa.audit(product, pack_topic(slug))
+        except Exception as exc:     # fail closed: no audit block is written
+            print(f"[{slug}] AUDIT ERROR (will retry): {exc}")
+            errors += 1
+            continue
+        legal = card_legal_problems(cards)
+        if legal:
+            a["passed"] = False
+            a["problems"] += legal
+        report["audit"] = {**a, "revised": False, "date": time.strftime("%Y-%m-%d")}
+        qa_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"[{slug}] AUDIT {'PASSED' if a['passed'] else 'FAILED'}"
+              + ("" if a["passed"] else " | " + "; ".join(a["problems"][:5])))
+    return errors
+
+
 COVER_W, COVER_H = 1280, 720
 
 
@@ -348,6 +430,8 @@ def make_cover(cards: list, slug: str, out: Path) -> None:
 def main() -> int:
     args = sys.argv[1:]
     mode = args[0] if args else "verify"
+    if mode == "audit":
+        return 1 if audit_packs() else 0
     slugs = args[1:] or list(flashcard_packs.PACKS)
     code = 0
     for slug in slugs:
@@ -369,6 +453,7 @@ def main() -> int:
                 {"type": "flashcards", "pack": slug, "cards": [list(x) for x in ok],
                  "checked_with": "google-translate", "built": time.strftime("%Y-%m-%d")},
                 ensure_ascii=False, indent=1), encoding="utf-8")
+            write_qa(slug, ok)
             print("wrote", path)
     return code
 

@@ -1,0 +1,50 @@
+name: Audit flashcard packs
+
+# Runs the unchanged compliance audit (qa.audit) on Chinese-English flashcard packs and
+# commits the verdicts (output/*.qa.json) back to the same branch. Verdict only: it never
+# rewrites cards, publishes, or touches other products.
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "output/chinese-english-flashcards-*.json"
+      - "flashcards.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit-flashcards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install reportlab
+
+      - name: Audit packs
+        run: python flashcards.py audit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SLEEP_SECONDS: "15"
+
+      - name: Commit verdicts
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/chinese-english-flashcards-*.qa.json
+          git diff --staged --quiet || git commit -m "Flashcard audit verdicts $(date -u +%F)"
+          git pull --rebase
+          git push
