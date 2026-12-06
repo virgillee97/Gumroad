@@ -25,6 +25,10 @@
 - Scheduled routine "Gumroad" (Mondays) is turned off: scheduled routines get no repo or GitHub access (no `add_repo`, invalid token, no repo option in the app), and its read-only fallback cannot fetch `pricing.py` verbatim. The owner chose to run the weekly task from this chat instead: on "run the weekly task", follow `GUMROAD_TASK.md`, post the report issue, update this Status and the memory notes.
 - The QA judge, audit and listing prompts now run against the real Gemini API in the product workflow (for example the manual run of 2026-12-06); `test_qa.py` covers them offline with a fake LLM.
 
+## Skills used automatically (owner's request 2026-12-06)
+- `i-have-adhd` (`.claude/skills/i-have-adhd/`): invoke at the start of every session and keep it on for all replies to the owner (lead with the next action, numbered steps, one next step at the end). Off only if the owner says "stop adhd mode" or "normal mode". Safety, compliance and PR/issue accuracy still win over brevity.
+- `humanizer` (`.claude/skills/humanizer/`): run it on owner-facing prose before posting: the weekly report issue, PR descriptions, and drafted Gumroad listing text, descriptions and emails. It must not change facts, prices, numbers, the compliance audit, the legal wording or the PDF disclaimer; if a rewrite touches any of those, keep the original. It does not apply to the pipeline's own LLM prompts or to code.
+
 ## Agent tiers (to save Claude usage; owner's request 2026-12-05)
 The main session plans, decides, talks to the owner, and does every safety judgement. It hands self-contained, bulky work to cheaper agents in `.claude/agents/`:
 - `checker` (Haiku, read-only): tests, QA and audit status of `output/`, page counts, digest.
