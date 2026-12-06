@@ -1,0 +1,89 @@
+{
+  "title": "Sydney Move Box Inventory and Unpacking Tracker",
+  "subtitle": "Printable checklists and fill-in logs for your apartment relocation",
+  "intro": "Use this printable kit to label your moving boxes, log box contents, and track the unpacking process for your Sydney property, factoring in local logistics like strata building lift bookings and tight inner-city parking.",
+  "sections": [
+    {
+      "heading": "Sydney Logistics and Box Preparation",
+      "body": "Prepare your inventory system while accounting for local moving constraints such as council parking permits and narrow streets.",
+      "checklist": [
+        "Assign a unique sequential number to each moving box",
+        "Write the destination room name clearly on top and side panels",
+        "Mark fragile boxes with bold lettering on multiple sides",
+        "List high-value items separately and store them in your personal bag",
+        "Seal all box seams securely with heavy-duty packing tape",
+        "Verify building lift dimensions and strata booking windows before labeling heavy furniture boxes"
+      ]
+    },
+    {
+      "heading": "Inventory Log Setup",
+      "body": "Record the contents of each numbered box in detail to locate items quickly.",
+      "checklist": [
+        "Record the box number in your master inventory tracker",
+        "List the primary contents contained inside each individual box",
+        "Note the specific room where the box belongs in the new flat",
+        "Check off inventory items as you pack them into the box",
+        "Store a digital photograph of the open box contents in a dedicated album",
+        "Write the number of fragile boxes on the removalist's inventory sheet"
+      ]
+    },
+    {
+      "heading": "Unpacking Priority System",
+      "body": "Unpack essential daily items first and leave non-essential boxes for later.",
+      "checklist": [
+        "Unpack the box containing immediate personal essentials first",
+        "Set up the bedding and basic toiletries in the main bedroom",
+        "Unpack kitchen essentials required for your first meals",
+        "Clear walking paths by collapsing empty cardboard boxes immediately",
+        "Update your master inventory sheet as each box is fully emptied",
+        "Stack collapsed boxes flat against the designated recycling area wall"
+      ]
+    },
+    {
+      "heading": "Strata and Building Rules",
+      "body": "Manage box movement efficiently around strict apartment building rules.",
+      "checklist": [
+        "Ask building management for the loading dock height clearance and pass it to your removalist",
+        "Confirm the approved service elevator time slot with building management",
+        "Affix protective padding to heavy boxes destined for tight stairwells",
+        "Keep moving dollies within approved common property pathways",
+        "Agree the box offloading order with the truck driver so boxes go straight to their rooms"
+      ]
+    },
+    {
+      "heading": "Post-Move Reconciliation",
+      "body": "Finalize your inventory audit and handle leftover packing materials.",
+      "checklist": [
+        "Audit all master inventory row entries against unpacked room totals",
+        "Inspect high-value items against your pre-move photo album records",
+        "Book a cardboard recycling drop-off or give leftover boxes to someone else who is moving",
+        "Photograph any damaged box contents and tell your removalist as soon as you find them",
+        "Archive the completed digital photo album and inventory log for future reference"
+      ]
+    }
+  ],
+  "trackers": [
+    {
+      "heading": "Box Inventory Tracker",
+      "columns": [
+        "Box No.",
+        "Room",
+        "Contents Summary",
+        "Fragile",
+        "Status"
+      ],
+      "rows": 15
+    },
+    {
+      "heading": "Unpacking Progress Log",
+      "columns": [
+        "Box No.",
+        "Destination Room",
+        "Unpacked Date",
+        "Notes"
+      ],
+      "rows": 12
+    }
+  ],
+  "closing": "Keep this tracker attached to your refrigerator or clipboard during the unpacking process to stay organized."
+}

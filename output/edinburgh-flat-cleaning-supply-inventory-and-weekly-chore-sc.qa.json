@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The subtitle says 'supply inventory and weekly chore tracker for your flat', but lacks specific tracking mechanisms or formulas inside the checklist text itself.",
+    "Item 'Purchase multi-surface antibacterial spray' is somewhat generic; specify formulation suitable for specific Scottish countertop materials if applicable.",
+    "Checklist item 'Acquire heavy-duty scouring pads and thick rubber gloves' is a shopping item, not an action task.",
+    "The deep cleaning section mentions descaling the kettle, but lacks frequency parameters (e.g., 'every two weeks') given Edinburgh's extremely hard water.",
+    "The trackers have a fixed row count of 15, which might constrain users depending on flat size."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.4,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 4,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The subtitle 'A printable management system for your rented home' is slightly overpromising for a simple supply and chore tracker.",
+      "Checklist items like 'verify spray nozzle functionality before use' and 'test a small hidden area prior to full room application' are generic filler advice rather than actionable cleaning steps.",
+      "Checklist items include vague phrases like 'store containers securely away from direct heat' without providing a specific safe distance or temperature guideline.",
+      "The inventory and chore trackers have a rigid row count of 15, which is arbitrary for a printable product and may not match actual flat inventory needs.",
+      "Lacks specific Edinburgh-relevant context in the tasks, such as handling Edinburgh's famously hard water in the descaling instructions beyond a brief mention in the intro."
+    ]
+  },
+  "sensitive": false,
+  "made": "2026-12-06",
+  "previous_audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "removed three claims that Edinburgh has hard water (Scottish Water data class the Edinburgh-area supply zones as soft)"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  }
+}

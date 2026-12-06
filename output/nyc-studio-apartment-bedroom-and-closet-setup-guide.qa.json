@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The item 'Test every zipper, button, and seam before returning items to the storage rotation' is excessively tedious and impractical for a clothing audit.",
+    "The checklist lacks explicit instructions on renting external self-storage units, which is a very common and practical necessity for NYC studio apartments lacking adequate square footage.",
+    "The instruction 'Check bed riser stability if increasing frame height for extra clearance space' is vague; it should specify weight limits and locking mechanisms to prevent structural collapse in tight spaces.",
+    "The advice on anchoring bookcases to wall studs needs a safety warning regarding hidden electrical wiring or lath-and-plaster walls common in older NYC buildings.",
+    "The instruction 'Clear all pathways between the bed and closet to maintain safe emergency exits' is somewhat generic filler for a standard bedroom checklist."
+  ],
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "made": "2026-12-06",
+  "reviewed": "2026-12-06"
+}

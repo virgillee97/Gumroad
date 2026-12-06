@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The item 'List high-value items separately and store them in your personal bag' is too vague regarding what counts as a high-value item or how to secure it safely.",
+    "The item 'Write the number of fragile boxes on the removalist's inventory sheet' instructs the user to write on a sheet that removalists typically manage, rather than giving a clear user action step.",
+    "The instruction 'Ask building management for the loading dock height clearance and pass it to your removalist' is a logistical task that should be done well in advance of moving day, but lacks timeline specificity.",
+    "The tracker section defines row counts (15 and 12 rows) which is insufficient for an entire apartment move, potentially failing the promise of a complete inventory tracker unless noted as a template style.",
+    "The task 'Give leftover boxes to someone else who is moving' lacks actionable clarity on how to find someone (e.g., via local community groups or online marketplaces)."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 2.6,
+    "scores": {
+      "specificity": 2,
+      "actionability": 3,
+      "accuracy_safety": 4,
+      "promise_delivered": 2,
+      "depth_uniqueness": 2
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The title and subtitle mention Sydney, Australia, but the content contains zero localized details, specific tips for Sydney moving logistics (such as parking permits, strata building lift bookings, or narrow streets), making it generic.",
+      "Checklist item 'List high-value items separately and store them in your personal bag' is a general packing tip but lacks specific guidance on what constitutes a high-value item for a move.",
+      "Checklist item 'Store a digital photograph of the open box contents on your phone' is a helpful tip, but does not specify how to organize these photos to correlate with box numbers.",
+      "Scores are adjusted downward for depth and uniqueness because the steps are standard moving advice applicable to any city globally, failing to deliver deeply on the Sydney-specific promise."
+    ]
+  },
+  "sensitive": false,
+  "made": "2026-12-06",
+  "previous_audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Check your lease or official sources regarding loading dock height clearance limits",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Coordinate box offloading schedules with the truck driver to check your lease or official sources",
+        "type": "other",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": true,
+    "first_problems": [
+      "law claim: council fines"
+    ]
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "fixed duplicated word in a heading",
+      "replaced two garbled 'check your lease or official sources' lines with concrete tasks",
+      "replaced vague transit documentation and claim-form lines with plain tasks"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "factor in local logistics like strata building lift bookings",
+        "type": "government_process",
+        "needs_official_source": false
+      },
+      {
+        "text": "accounting for local moving constraints such as council parking permits",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Verify building lift dimensions and strata booking windows before labeling heavy furniture boxes",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Ask building management for the loading dock height clearance and pass it to your removalist",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Confirm the approved service elevator time slot with building management",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Book a cardboard recycling drop-off or give leftover boxes to someone else who is moving",
+        "type": "government_process",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "reviewed": "2026-12-06"
+}

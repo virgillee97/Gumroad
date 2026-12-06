@@ -42,3 +42,32 @@
 - AUDIT FAILED | winter-storm-emergency-preparedness-guide | advice risk: Schedule an annual professional inspection of your furnace or wood stove; advice risk: Ensure a minimum 30-day supply of critical prescription medications is on hand; advice risk: Test carbon monoxide detectors on every level of the home and replace batteries
 - first-draft score this run 4.07, previous runs 3.73; 8 lessons refreshed
 - 1 products ready, 2 rejected, 0 errors, 3 topics were pending
+
+## 2026-12-06
+- REJECTED 3.2 | The subtitle and introduction mention London specifically, but the checklist itself contains zero London-specific details, local supermarket sourcing tips (like finding budget stores near London flats such as Tesco, Sainsbury's, or local markets), or UK-specific considerations like UK plug types for appliances.; Checklist item 'Buy standard cooking oil for frying and roasting' is vague; it should specify a versatile oil type commonly used in the UK like vegetable oil or rapeseed oil.; Checklist item 'Pick up floor cleaning fluid and a flat mop' lacks specificity regarding flooring types common in rental flats, such as laminate or vinyl care. | first apartment kitchen setup and pantry restocking checklist for renters in London, UK
+- ERROR (will retry) | tracker: moving box inventory and unpacking tracker for a move in Sydney, Australia | revision failed: tracker 1 needs 2-6 short column labels; tracker 1 needs 5-30 rows; tracker 2 needs 5-30 rows
+- PASSED 4.4 | Dublin New Flat Deep Cleaning and Dust Removal Guide (dublin-new-flat-deep-cleaning-and-dust-removal-guide.pdf) | deep cleaning and dust removal checklist before unpacking in a new apartment in Dublin, Ireland
+- AUDIT PASSED | 2027-monthly-planner-a4
+- AUDIT PASSED | 2027-monthly-wall-calendar
+- AUDIT PASSED | canadian-apartment-move-in-condition-guide
+- AUDIT PASSED | canadian-renter-winter-guide
+- AUDIT FAILED | the-irregular-income-monthly-budget-reset | advice risk: The product provides specific instructions on how to handle tax money ('Move the amount you plan to keep for income tax into a separate savings account'), which could be construed as specific tax or financial planning guidance.; advice risk: The entire checklist functions as a step-by-step personal finance management and budgeting methodology, which borders on professional financial advisory content.
+- first-draft score this run 3.3, previous runs 3.9; 0 lessons refreshed
+- 1 products ready, 1 rejected, 1 errors, 10 topics were pending
+
+## 2026-12-06
+- PASSED 4.0 | Sydney Move Box Inventory and Unpacking Tracker (sydney-move-box-inventory-and-unpacking-tracker.pdf) | tracker: moving box inventory and unpacking tracker for a move in Sydney, Australia | pipeline-ready
+- PASSED 4.2 | Auckland Renter Furniture Sizing and Room Layout Measurement Sheet (auckland-renter-furniture-sizing-and-room-layout-measurement.pdf) | tracker: furniture sizing and room layout measurements sheet for renters in Auckland, New Zealand | pipeline-ready
+- REJECTED 3.8 | The checklist treats Enbridge Gas and water management as universal steps for all Toronto renters, but most Toronto apartment condos do not have individual gas meters or separate water bills; this can confuse newcomers.; The section on water assumes renters might manage water accounts directly, which is incorrect for almost all Toronto tenants since water is managed by Toronto Hydro for specific buildings or included in maintenance fees/rent.; Item 'Test circuit breakers in the breaker panel to ensure proper power flow' is slightly vague regarding safety precautions for renters who may not know how to handle electrical panels. | utility setup and internet connection day checklist for newcomers in Toronto, Canada
+- first-draft score this run 3.33, previous runs 3.7; 8 lessons refreshed
+- 2 products ready, 1 rejected, 0 errors, 8 topics were pending, 2/50 made today, 2 waiting for review
+
+## 2026-12-06
+- PASSED 4.6 | Spring Apartment Balcony Cleaning and Setup Guide for Amsterdam (spring-apartment-balcony-cleaning-and-setup-guide-for-amster.pdf) | apartment balcony cleaning and seasonal setup checklist for spring in Amsterdam, Netherlands | pipeline-ready
+- PASSED 4.2 | Edinburgh Flat Cleaning Supply Inventory and Weekly Chore Schedule (edinburgh-flat-cleaning-supply-inventory-and-weekly-chore-sc.pdf) | tracker: household cleaning supply inventory and weekly chore schedule for renters in Edinburgh, UK | pipeline-ready
+- PASSED 4.0 | NYC Studio Apartment Bedroom and Closet Setup Guide (nyc-studio-apartment-bedroom-and-closet-setup-guide.pdf) | bedroom organization and closet setup checklist for a studio apartment in New York City, United States | pipeline-ready
+- RESCORE FAILED 3.8 | canadian-apartment-move-in-condition-guide | The checklist suggests bringing a 'testing plug' to verify power in every electrical outlet, but does not specify what kind of device (such as a standard circuit tester) or how to use it safely to prevent shock.; Step 1 under Living Room advises photographing walls for 'peeling paint,' which in older Canadian apartments may indicate lead paint; the guide lacks a safety warning regarding lead paint or asbestos handling.; The section on balconies, lockers, and parking fails to mention checking for pest droppings or evidence of mice/insects in the storage locker, which is a common and critical move-in issue.
+- AUDIT PASSED | dublin-new-flat-deep-cleaning-and-dust-removal-guide
+- AUDIT PASSED | sydney-move-box-inventory-and-unpacking-tracker
+- first-draft score this run 3.6, previous runs 3.57; 7 lessons refreshed
+- 3 products ready, 0 rejected, 0 errors, 5 topics were pending, 5/50 made today, 4 waiting for review

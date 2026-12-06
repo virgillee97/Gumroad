@@ -1,7 +1,7 @@
 {
   "title": "The Irregular Income Monthly Budget Reset",
   "subtitle": "A Practical Guide and Actionable Checklist for Variable Earners",
-  "intro": "Managing variable income requires a shift from fixed-date budgeting to percentage-based allocation and priority funding. This guide provides a step-by-step framework to reset your finances every month, ensuring your essential needs are met regardless of cash flow fluctuations.",
+  "intro": "Managing variable income works better with priorities than with fixed dates. This checklist walks you through a monthly reset: count what came in, cover your essentials first, build a buffer for lean months, and only then plan the rest.",
   "sections": [
     {
       "heading": "Phase 1: Calculate Total Inflows",
@@ -12,7 +12,7 @@
         "Calculate the gross and net amounts for each income entry by subtracting direct project expenses.",
         "Verify that all pending invoices or payments expected last month have cleared or document expected clearance dates.",
         "Sum all earnings received during the reset period to establish total available cash for the upcoming cycle.",
-        "Calculate and set aside a precise 25 to 30 percent of gross freelance earnings into an earmarked tax account for upcoming estimated quarterly payments."
+        "Move the amount you plan to keep for income tax into a separate savings account so it is not spent by mistake."
       ]
     },
     {
@@ -23,7 +23,7 @@
         "Compile utility bills such as electricity, water, gas, and basic internet.",
         "Calculate grocery costs for basic, home-cooked meals, excluding dining out.",
         "Include mandatory transportation costs like public transit passes or fuel for commuting.",
-        "Add minimum debt service payments for all active loans and credit cards.",
+        "Add the regular payments you already make on any loans or cards, using the amounts shown on your statements.",
         "List essential insurance premiums for health, auto, and home.",
         "Sum these core expenses to find your absolute baseline survival number."
       ]
@@ -34,8 +34,8 @@
       "checklist": [
         "Transfer all surplus cash above your baseline into a dedicated holding account.",
         "Calculate the exact gap between your actual earnings and your target baseline.",
-        "Top up your personal income smoothing account until it equals exactly one month of baseline expenses to bridge single lean months.",
-        "Establish a formal transfer rule to move a flat 20 percent of every new payout directly to the smoothing buffer.",
+        "Top up your smoothing account until it covers one month of baseline expenses, or another target you choose.",
+        "Pick a fixed share of every new payment to move into the smoothing account, and write it down.",
         "Review the buffer balance against the lowest-earning month of the past year to ensure adequacy.",
         "Lock the holding account to prevent accidental spending on discretionary items."
       ]
@@ -55,12 +55,12 @@
     },
     {
       "heading": "Phase 5: Assign Discretionary Spending",
-      "body": "Income allocation functionally depends on surplus calculation derived by subtracting baseline expenses and required savings from total inflows, rather than a linear execution of every previous step.",
+      "body": "Whatever is left after your baseline, savings and tax money is your surplus. Decide where every part of it goes before you spend it.",
       "checklist": [
         "Calculate net surplus by subtracting baseline expenses, tax reserves, and buffer allocations from total monthly inflows.",
-        "Set a strict cap equal to 10 percent of net surplus on dining out, entertainment, and leisure activities.",
+        "Set a monthly limit for dining out, entertainment and leisure that fits inside your surplus.",
         "Review active digital subscriptions and cancel any that will not be used in the current cycle.",
-        "Allocate a flat 5 percent allowance of net surplus for personal spending that requires no justification.",
+        "Give yourself a small personal allowance from the surplus that needs no justification.",
         "Fund short-term personal goals or hobby projects using strictly leftover capital.",
         "Establish a zero-base allocation so every remaining dollar of the net surplus has a deliberate job."
       ]
@@ -71,7 +71,7 @@
       "checklist": [
         "Set up automatic minimum payments for fixed baseline bills.",
         "Schedule automated transfers for savings and buffer contributions matching pay cycles.",
-        "Review past tracking errors by calculating categories that exceeded budget by more than 10 percent and adjusting limits accordingly.",
+        "Compare last month's spending with your plan and note any category that went over, then adjust its limit.",
         "Adjust baseline assumptions if cost-of-living metrics have increased.",
         "Document current financial bottlenecks in a personal finance journal.",
         "Clear your physical and digital receipts into organized monthly folders.",

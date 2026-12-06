@@ -7,5 +7,13 @@
   "checks": {
     "dates_match_python_calendar": true
   },
-  "note": "Made by code with no written advice or holidays; the compliance audit is added by the weekly run's audit backlog."
+  "note": "Made by code with no written advice or holidays; the compliance audit is added by the weekly run's audit backlog.",
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "reviewed": "2026-12-06"
 }

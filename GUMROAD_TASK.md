@@ -4,14 +4,14 @@ Run from the owner's chat when they ask ("run the weekly task"), normally on Mon
 
 ## Hard rules (change only with the owner's say-so, never by automation)
 - Never publish or unpublish a product. Never create or change discount codes. Never delete anything.
-- Never push to `main`, never merge a PR. Changes go in a PR on a new branch.
+- Never push to `main`. Changes go in a PR on a branch. The owner allowed merging PRs without asking (2026-12-06): merge only after `python test_qa.py` passes and the PR changes nothing in the compliance audit or legal-wording rules.
 - Never edit `topics.txt`, this "Hard rules" section, or the routine prompt.
 - Never loosen the compliance audit (`qa.audit`, `qa.legal_problems`, the sensitive-topic list) or propose doing so. The owner's rule: no product may contain content that breaks the law, could hurt people, or could violate human rights. A low pass rate is accepted; fix it by improving what is written, never by relaxing the checks.
 - Never put secrets in anything.
 
 ## Steps
 To save usage, hand bulky steps to the cheaper agents (see "Agent tiers" in CLAUDE.md): step 2's status scan to `checker`, Pricing research and the official-source lookups to `researcher`, Notion builds to `builder`. Do the reviews, verdicts, Gumroad drafts and the report yourself.
-1. `git pull` main. Read the newest section of `digest.md`.
+1. `git pull` main. Read `pending_review.md` (products the hourly run made that nobody has reviewed yet) and the newest sections of `digest.md`. The hourly workflow makes up to `DAILY_CAP` (50) products a day and pauses at `BACKLOG_MAX` (100) waiting for review. Its "pipeline-ready" label is not a verdict: only this task's review makes a product Ready. After the report, set `"reviewed": "<date>"` in each reviewed `.qa.json` (in the PR) so the backlog count drops and the hourly run resumes.
 2. Candidates: every `output/*.qa.json` with status `passed`, overall >= 4.0 (the Gumroad bar is above the pipeline's 3.8) and an `audit` block with `passed: true`. Calendars (`kind: calendar`) are made by code with no written advice, so they have no judge score: they qualify with `checks.dates_match_python_calendar` true and the same audit pass. Flashcard packs (`kind: flashcards`) are made by code from a word list, so they have no judge score either: they qualify with `checks.google_translate_agrees` true (every card agrees with Google Translate; disagreed cards are regenerated, never accepted by hand) and the same audit pass, run by `.github/workflows/audit-flashcards.yml`. Do not draft a product whose audit failed or is missing: list it under Hold in the report instead.
 3. list_products. Skip a candidate whose listing title (first `# ` line of its `.listing.md`) is already a product name.
 4. For each remaining candidate: create_draft_product with the listing title, short description as summary, description as simple HTML plus "This checklist is general information. Rules and deadlines differ by place, so confirm details with official sources.", up to 10 tags (2-20 chars), category `self-improvement/productivity`, price from the Pricing step below.

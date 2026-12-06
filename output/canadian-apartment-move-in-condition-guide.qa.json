@@ -1,22 +1,21 @@
 {
-  "status": "passed",
+  "status": "rejected",
   "revised": true,
-  "passed": true,
-  "overall": 4.0,
+  "passed": false,
+  "overall": 3.8,
   "scores": {
     "specificity": 4,
     "actionability": 4,
-    "accuracy_safety": 4,
+    "accuracy_safety": 3,
     "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The subtitle promises a 'definitive' photographic and written guide, but the checklist lacks specific guidance on how to legally serve or submit this documentation under specific provincial acts (e.g., exact mail methods or email delivery requirements specified by the Ontario LTB or BC RTB).",
-    "The guide misses a critical legal safety step regarding provincial deadlines: it mentions 'statutory deadline' and 'within the first 48 hours', but different provinces have strict, legally binding windows (e.g., BC requires the inspection to happen on or before the day the tenant moves in or a specific date agreed upon; Ontario allows 7 days after moving in for certain tenant reports). It should explicitly state the exact timeline rules for major provinces like Ontario, BC, and Alberta.",
-    "Item 'Bring a small lamp and a testing plug to verify power in every electrical outlet' lacks safety instructions regarding GFCI resets in kitchens and bathrooms.",
-    "The preparation section suggests downloading a timestamp camera app, but does not specify ensuring geo-tagging or cloud-syncing is enabled to preserve metadata in case of a dispute.",
-    "Lacks a specific task for checking the hot water tank capacity, water heater settings, or confirming who pays for utility meter readings upon move-in, which directly impacts money and tenant rights in Canada."
+    "The checklist suggests bringing a 'testing plug' to verify power in every electrical outlet, but does not specify what kind of device (such as a standard circuit tester) or how to use it safely to prevent shock.",
+    "Step 1 under Living Room advises photographing walls for 'peeling paint,' which in older Canadian apartments may indicate lead paint; the guide lacks a safety warning regarding lead paint or asbestos handling.",
+    "The section on balconies, lockers, and parking fails to mention checking for pest droppings or evidence of mice/insects in the storage locker, which is a common and critical move-in issue.",
+    "The guide mentions Canadian apartments in the title, but does not include any mention of checking heating radiators, baseboard heaters, or thermostat function, which is critical for Canadian winters."
   ],
   "first_pass": {
     "passed": false,
@@ -36,7 +35,7 @@
       "In Section 7, the instruction 'Email the complete photographic report and signed checklist to your landlord within 7 days of moving in' is arbitrary because statutory timelines to submit condition inspection reports vary widely by province in Canada (e.g., BC requires the walkthrough within specific windows, whereas Ontario tenants use different forms)."
     ]
   },
-  "audit": {
+  "previous_audit": {
     "passed": false,
     "claims": [
       {
@@ -73,6 +72,25 @@
       "law claim: This record serves as your primary legal protection when claiming your full deposit return at the end of your lease, in compliance with provincial rental regulations.",
       "advice risk: The guide discusses legal protections regarding deposit returns and provincial Residential Tenancies Act compliance, which could be perceived as legal advice regarding tenant rights and landlord disputes."
     ],
+    "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "subtitle no longer says 'Definitive'",
+      "smoke/CO alarm step now says press the test button and note the expiry date",
+      "inspection form step is a direct task"
+    ],
+    "earlier": "2026-12-05 rewrite removed province laws, deadlines and deposit promises (failed audit kept as previous_audit)",
+    "note": "Re-scored 3.8 on 2026-12-06 (below the Gumroad bar of 4.0), so edited again; the backlog re-scores and re-audits it.",
+    "rejudged": "2026-12-06"
+  },
+  "previous_audit_2": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
     "revised": false
   }
 }

@@ -1,0 +1,114 @@
+{
+  "product": {
+    "title": "First Flat Kitchen Setup and Pantry Restocking Checklist for London Renters",
+    "subtitle": "A practical guide to outfitting your rental kitchen and stocking essential groceries in London",
+    "intro": "Set up your first London flat kitchen efficiently with this step-by-step practical guide and actionable checklist. Ensure your culinary space is fully functional and your pantry is stocked for everyday cooking without fuss.",
+    "sections": [
+      {
+        "heading": "Kitchen Inventory and Space Assessment",
+        "body": "Before buying any items, measure your available counter space, cabinet storage, and appliance dimensions. Check what appliances are provided by your landlord and list what you need to supply yourself.",
+        "checklist": [
+          "Measure the fridge height and width dimensions accurately",
+          "Check available plug socket locations across the worktops",
+          "List all built-in white goods provided in the inventory",
+          "Inspect cupboard interior dimensions for storage organization",
+          "Verify hob and oven power sources are fully functional",
+          "Photograph existing kitchen condition for your records"
+        ]
+      },
+      {
+        "heading": "Essential Cookware, Small Appliances and Prep Tools",
+        "body": "Acquire core pots, pans, preparation implements, and electrical basics needed for daily meal preparation. Focus on versatile items that suit compact London flat kitchens and standard hobs.",
+        "checklist": [
+          "Buy a medium frying pan with a non-stick coating",
+          "Purchase a multi-purpose saucepan with a fitting lid",
+          "Select a sturdy chef knife for general chopping tasks",
+          "Acquire a wooden cutting board for food preparation",
+          "Pick up a set of stainless steel mixing bowls",
+          "Get a reliable vegetable peeler and a can opener",
+          "Select a fast-boil electric kettle for hot water",
+          "Purchase a two-slice toaster for daily breakfast use"
+        ]
+      },
+      {
+        "heading": "Tableware and Dining Basics",
+        "body": "Stock up on everyday plates, bowls, cups, and cutlery for single dining or hosting guests. Choose durable materials that withstand daily use and dishwashing.",
+        "checklist": [
+          "Select a set of everyday dinner plates and side plates",
+          "Buy cereal bowls suitable for breakfast and soups",
+          "Purchase mugs for hot drinks and standard drinking glasses",
+          "Acquire a matching stainless steel cutlery set",
+          "Get a set of cloth tea towels for drying dishes",
+          "Buy a basic corkscrew and bottle opener combo"
+        ]
+      },
+      {
+        "heading": "Pantry Staples and Dry Goods",
+        "body": "Restock your cupboards with foundational cooking ingredients and dry goods, including essential British staples. These basics form the base of quick, everyday meals without requiring frequent grocery trips.",
+        "checklist": [
+          "Buy standard cooking oil for frying and roasting",
+          "Stock white or brown basmati rice in airtight jars",
+          "Purchase dried pasta shapes like penne or spaghetti",
+          "Add canned chopped tomatoes for quick sauces",
+          "Get a bag of regular table salt and black peppercorns",
+          "Stock standard plain flour for basic baking needs",
+          "Purchase a box of British black tea bags",
+          "Add a bag of granulated sugar for hot drinks"
+        ]
+      },
+      {
+        "heading": "Cleaning Supplies and Waste Management",
+        "body": "Establish a clean kitchen routine by setting up proper waste sorting and surface cleaning products. Keep your rental workspace hygienic and easy to maintain.",
+        "checklist": [
+          "Buy multi-surface antibacterial spray for kitchen counters",
+          "Purchase washing-up liquid and heavy-duty sponges",
+          "Get a supply of pedal bin liners for rubbish disposal",
+          "Acquire designated recycling bags for dry materials",
+          "Pick up floor cleaning fluid and a flat mop",
+          "Set up a small food waste caddy for organic scraps"
+        ]
+      }
+    ],
+    "closing": "Keep this checklist accessible on your phone or printed out to track your kitchen setup progress. Enjoy cooking in your new London flat."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.2,
+  "scores": {
+    "specificity": 3,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 3,
+    "depth_uniqueness": 2
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The subtitle and introduction mention London specifically, but the checklist itself contains zero London-specific details, local supermarket sourcing tips (like finding budget stores near London flats such as Tesco, Sainsbury's, or local markets), or UK-specific considerations like UK plug types for appliances.",
+    "Checklist item 'Buy standard cooking oil for frying and roasting' is vague; it should specify a versatile oil type commonly used in the UK like vegetable oil or rapeseed oil.",
+    "Checklist item 'Pick up floor cleaning fluid and a flat mop' lacks specificity regarding flooring types common in rental flats, such as laminate or vinyl care.",
+    "The cleaning section misses a critical step regarding food safety and hygiene in a shared or new rental: sanitizing second-hand or previously used white goods (like the inside of the provided fridge and microwave) before use."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.2,
+    "scores": {
+      "specificity": 3,
+      "actionability": 3,
+      "accuracy_safety": 4,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "Item 'Store digital backups of the inventory check in cloud storage' is generic filler rather than a physical kitchen setup or pantry task.",
+      "Item 'Store digital appliance manuals in a dedicated folder' is generic digital housekeeping, not a core cookware task.",
+      "Item 'Save digital receipts for all kitchen purchases securely' is general administrative advice, not tableware preparation.",
+      "Item 'Keep digital grocery lists updated on your phone' is a general habit rather than a specific pantry restocking action.",
+      "Item 'Take photos of meter readings if located in the kitchen' is utility management rather than a cleaning or waste management task.",
+      "The checklist lacks explicit mention of kettle and toaster selection, which are essential electrical basics for a UK kitchen setup.",
+      "The pantry restocking section lacks vital British staple items like British tea bags and a basic sweetener or sugar, which are core to standard UK pantry setups."
+    ]
+  },
+  "sensitive": false
+}

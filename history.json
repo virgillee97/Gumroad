@@ -85,5 +85,118 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "items": [
+   {
+    "topic": "first apartment kitchen setup and pantry restocking checklist for renters in London, UK",
+    "status": "rejected",
+    "first": 3.2,
+    "final": 3.2,
+    "problems": [
+     "Item 'Store digital backups of the inventory check in cloud storage' is generic filler rather than a physical kitchen setup or pantry task.",
+     "Item 'Store digital appliance manuals in a dedicated folder' is generic digital housekeeping, not a core cookware task.",
+     "Item 'Save digital receipts for all kitchen purchases securely' is general administrative advice, not tableware preparation.",
+     "Item 'Keep digital grocery lists updated on your phone' is a general habit rather than a specific pantry restocking action.",
+     "Item 'Take photos of meter readings if located in the kitchen' is utility management rather than a cleaning or waste management task.",
+     "The checklist lacks explicit mention of kettle and toaster selection, which are essential electrical basics for a UK kitchen setup."
+    ]
+   },
+   {
+    "topic": "deep cleaning and dust removal checklist before unpacking in a new apartment in Dublin, Ireland",
+    "status": "passed",
+    "first": 3.4,
+    "final": 4.4,
+    "problems": [
+     "The title and intro mention 'Dublin' and a 'Dublin flat', but the checklist items are entirely generic and contain no location-specific guidance (such as dealing with Dublin's specific tap water hardness for limescale, local waste disposal guidelines, or BER/ventilation standards).",
+     "Some checklist items are slightly repetitive across rooms (e.g., wiping skirting boards, door frames, and sockets), missing opportunities for more specialized cleaning tasks relevant to new apartments like window track detailing or paint-splatter removal from construction."
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "items": [
+   {
+    "topic": "tracker: moving box inventory and unpacking tracker for a move in Sydney, Australia",
+    "status": "passed",
+    "first": 2.6,
+    "final": 4.0,
+    "problems": [
+     "The title and subtitle mention Sydney, Australia, but the content contains zero localized details, specific tips for Sydney moving logistics (such as parking permits, strata building lift bookings, or narrow streets), making it generic.",
+     "Checklist item 'List high-value items separately and store them in your personal bag' is a general packing tip but lacks specific guidance on what constitutes a high-value item for a move.",
+     "Checklist item 'Store a digital photograph of the open box contents on your phone' is a helpful tip, but does not specify how to organize these photos to correlate with box numbers.",
+     "Scores are adjusted downward for depth and uniqueness because the steps are standard moving advice applicable to any city globally, failing to deliver deeply on the Sydney-specific promise."
+    ]
+   },
+   {
+    "topic": "tracker: furniture sizing and room layout measurements sheet for renters in Auckland, New Zealand",
+    "status": "passed",
+    "first": 4.2,
+    "final": 4.2,
+    "problems": [
+     "Add explicit tasks for accounting for quirky Auckland villa/bungalow architectural quirks like skirting boards and sloped ceilings.",
+     "Specify minimum clearance tolerances needed between furniture and doorways (e.g., leaving a 50mm buffer).",
+     "Include tasks for checking body corporate rules or lift-booking requirements common in Auckland apartment buildings."
+    ]
+   },
+   {
+    "topic": "utility setup and internet connection day checklist for newcomers in Toronto, Canada",
+    "status": "rejected",
+    "first": 3.2,
+    "final": 3.8,
+    "problems": [
+     "In Section 3 (Water and Waste Management), renters in Toronto typically do not set up water accounts directly because water is billed to the landlord or included in condo maintenance fees; only property owners register with the City of Toronto for water, making this step inaccurate for most newcomers.",
+     "In Section 4 (Heating and Gas Connection), Enbridge Gas is the primary provider for Toronto, but the checklist avoids mentioning specific providers or safety protocols regarding gas leaks, which is a critical safety gap for newcomers.",
+     "Several items are overly granular and resemble preparation rather than execution (e.g., 'Test your smartphone camera to ensure you can clearly capture meter readings').",
+     "The subtitle promises a 'practical execution guide' for Toronto, but the content lacks Toronto-specific operational nuances such as dealing with condo management sign-offs or key fob deposits required for utility and internet technician access."
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "items": [
+   {
+    "topic": "apartment balcony cleaning and seasonal setup checklist for spring in Amsterdam, Netherlands",
+    "status": "passed",
+    "first": 3.4,
+    "final": 4.6,
+    "problems": [
+     "The instruction to 'Pour warm water down the drain pipe' lacks a warning or mention of Amsterdam's freezing spring nights, where residual water in pipes can refreeze and cause damage.",
+     "The checklist misses a critical safety step regarding Amsterdam apartment balcony weight limits (belasting), especially when adding heavy wet soil, large planters, and wooden furniture after winter.",
+     "Item 'Check the balcony slope to ensure pooling water drains outward' is vague because a tenant cannot easily fix an incorrect architectural slope without structural renovation.",
+     "Item 'Apply protective wood oil to wooden furniture surfaces with a rag' should specify proper disposal of oily rags, which are a spontaneous combustion fire hazard.",
+     "The title promises an 'Amsterdam' specific guide, but the content lacks any local context such as dealing with typical Amsterdam canal winds, urban bird management, or Dutch balcony dimensions."
+    ]
+   },
+   {
+    "topic": "tracker: household cleaning supply inventory and weekly chore schedule for renters in Edinburgh, UK",
+    "status": "passed",
+    "first": 3.4,
+    "final": 4.2,
+    "problems": [
+     "The subtitle 'A printable management system for your rented home' is slightly overpromising for a simple supply and chore tracker.",
+     "Checklist items like 'verify spray nozzle functionality before use' and 'test a small hidden area prior to full room application' are generic filler advice rather than actionable cleaning steps.",
+     "Checklist items include vague phrases like 'store containers securely away from direct heat' without providing a specific safe distance or temperature guideline.",
+     "The inventory and chore trackers have a rigid row count of 15, which is arbitrary for a printable product and may not match actual flat inventory needs.",
+     "Lacks specific Edinburgh-relevant context in the tasks, such as handling Edinburgh's famously hard water in the descaling instructions beyond a brief mention in the intro."
+    ]
+   },
+   {
+    "topic": "bedroom organization and closet setup checklist for a studio apartment in New York City, United States",
+    "status": "passed",
+    "first": 4.0,
+    "final": 4.0,
+    "problems": [
+     "The item 'Test every zipper, button, and seam before returning items to the storage rotation' is excessively tedious and impractical for a clothing audit.",
+     "The checklist lacks explicit instructions on renting external self-storage units, which is a very common and practical necessity for NYC studio apartments lacking adequate square footage.",
+     "The instruction 'Check bed riser stability if increasing frame height for extra clearance space' is vague; it should specify weight limits and locking mechanisms to prevent structural collapse in tight spaces.",
+     "The advice on anchoring bookcases to wall studs needs a safety warning regarding hidden electrical wiring or lath-and-plaster walls common in older NYC buildings.",
+     "The instruction 'Clear all pathways between the bed and closet to maintain safe emergency exits' is somewhat generic filler for a standard bedroom checklist."
+    ]
+   }
+  ]
  }
 ]

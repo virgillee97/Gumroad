@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 5,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The instruction 'following its label' in the kitchen section is a bit generic; it should specify wearing protective gloves when handling strong stainless steel descalers.",
+    "The instruction to use a window scraper flat is good, but could explicitly mention using soapy water as a lubricant to avoid scratching brand-new glass.",
+    "The subtitle and intro mention removing limescale, but the bedroom and living room sections do not address hard water or window frame scale, relying only on general dusting."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.4,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 4,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The title and intro mention 'Dublin' and a 'Dublin flat', but the checklist items are entirely generic and contain no location-specific guidance (such as dealing with Dublin's specific tap water hardness for limescale, local waste disposal guidelines, or BER/ventilation standards).",
+      "Some checklist items are slightly repetitive across rooms (e.g., wiping skirting boards, door frames, and sockets), missing opportunities for more specialized cleaning tasks relevant to new apartments like window track detailing or paint-splatter removal from construction."
+    ]
+  },
+  "sensitive": false,
+  "previous_audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Meet Irish ventilation standards from day one.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Ensure compliance with Irish building ventilation standards.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Maintain unobstructed trickle ventilation in the living space.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Disposal in Dublin City Council designated green and black bins.",
+        "type": "government_process",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "removed claims about Irish ventilation standards and compliance",
+      "bin line no longer says Dublin City Council (household bins are collected by private operators, per dublincity.ie)",
+      "removed the claim that Dublin water is hard; limescale lines kept",
+      "razor blade line now says window scraper held flat; ventilation unit filter line limited to grilles reachable without tools"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Sort leftover packaging into your building's recycling and general waste bins, following your waste collector's sorting guide",
+        "type": "government_process",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "reviewed": "2026-12-06"
+}

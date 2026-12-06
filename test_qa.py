@@ -1,5 +1,6 @@
 """Offline tests for the QA gate using a fake LLM. Run: python test_qa.py"""
 import copy
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -114,6 +115,34 @@ class T(unittest.TestCase):
         dg = Path("digest.md").read_text() if Path("digest.md").exists() else ""
         return code, st, dg, sorted(str(p) for p in Path("output").rglob("*")) \
             if Path("output").exists() else []
+
+    def test_daily_cap_skips_run(self):
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        f = Fake([product()], [GOOD])
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("topics.txt").write_text(TOPIC)
+        Path("daily.json").write_text(json.dumps({"date": today, "count": wr.DAILY_CAP}))
+        gp.call_llm = f
+        wr.main()
+        self.assertEqual(f.calls, [])
+        self.assertFalse(Path("digest.md").exists())
+
+    def test_backlog_skips_run_and_verdict(self):
+        f = Fake([product()], [GOOD])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("pipeline-ready", dg)
+        self.assertIn("1/50 made today, 1 waiting for review", dg)
+        self.assertIn("road-trip-pack", Path("pending_review.md").read_text())
+        old = wr.BACKLOG_MAX
+        wr.BACKLOG_MAX = 1
+        self.addCleanup(setattr, wr, "BACKLOG_MAX", old)
+        f2 = Fake([product()], [GOOD])
+        gp.call_llm = f2
+        wr.main()  # same folder: one product already waits, so nothing is made
+        self.assertEqual(f2.calls, [])
 
     def test_pass(self):
         f = Fake([product()], [GOOD])
@@ -246,6 +275,42 @@ class T(unittest.TestCase):
         lines = wr.audit_backlog()
         self.assertEqual(len(lines), 1)
         self.assertTrue(lines[0].startswith("- AUDIT FAILED | a"))
+
+    def _backlog_dir(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("output").mkdir()
+
+    def test_backlog_rescores_hand_edited_products_before_the_audit(self):
+        self._backlog_dir()
+        Path("output/e.json").write_text(json.dumps(product()))
+        Path("output/e.qa.json").write_text(json.dumps(
+            {"status": "passed", "overall": 4.4, "manual_edit": {"date": "2026-12-05"},
+             "previous_audit": {"passed": False}}))
+        f = Fake([product()], [BAD], audits=[CLEAN_AUDIT])
+        gp.call_llm = f
+        lines = wr.audit_backlog()
+        rep = json.loads(Path("output/e.qa.json").read_text())
+        self.assertTrue(lines[0].startswith("- RESCORE FAILED"))
+        self.assertEqual(rep["status"], "rejected")
+        self.assertNotIn("audit", rep)
+        self.assertNotIn("audit", f.calls)  # a failed rescore is never audited
+        self.assertEqual(wr.audit_backlog(), [])  # rejected products are left alone
+
+    def test_backlog_rescore_pass_then_audit(self):
+        self._backlog_dir()
+        Path("output/e.json").write_text(json.dumps(product()))
+        Path("output/e.qa.json").write_text(json.dumps(
+            {"status": "passed", "overall": 3.9, "manual_edit": {"date": "2026-12-05"}}))
+        gp.call_llm = Fake([product()], [GOOD], audits=[CLEAN_AUDIT])
+        lines = wr.audit_backlog()
+        rep = json.loads(Path("output/e.qa.json").read_text())
+        self.assertTrue(lines[0].startswith("- AUDIT PASSED | e"))
+        self.assertEqual(rep["overall"], 4.2)
+        self.assertTrue(rep["manual_edit"]["rejudged"])
+        self.assertTrue(rep["audit"]["passed"])
 
     def test_audit_outage_publishes_nothing(self):
         f = Fake([product()], [GOOD], audits=[RuntimeError("503")])
@@ -554,6 +619,13 @@ class NewTypeTests(unittest.TestCase):
         problems = gp.validate(bad)
         self.assertTrue(any("column" in p for p in problems))
         self.assertTrue(any("rows" in p for p in problems))
+
+    def test_revision_keeps_valid_trackers_when_the_rewrite_breaks_them(self):
+        broken = {**product(), "trackers": [{"heading": "Box inventory",
+                                              "columns": ["Box"], "rows": [["1"], ["2"]]}]}
+        gp.call_llm = Fake([product()], [GOOD], revisions=[broken])
+        new = qa.revise(self.TRACKER, "tracker: box inventory", ["items are vague"])
+        self.assertEqual(new["trackers"], self.TRACKER["trackers"])
 
     def test_tracker_text_is_checked_for_legal_wording(self):
         bad = {**self.TRACKER, "trackers": [{"heading": "Statutory deadline log",

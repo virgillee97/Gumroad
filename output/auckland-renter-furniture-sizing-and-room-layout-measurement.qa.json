@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "Add explicit tasks for accounting for quirky Auckland villa/bungalow architectural quirks like skirting boards and sloped ceilings.",
+    "Specify minimum clearance tolerances needed between furniture and doorways (e.g., leaving a 50mm buffer).",
+    "Include tasks for checking body corporate rules or lift-booking requirements common in Auckland apartment buildings."
+  ],
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "made": "2026-12-06",
+  "reviewed": "2026-12-06"
+}
