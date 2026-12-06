@@ -18,8 +18,14 @@ import flashcards
 import promo
 
 ROOT = Path(__file__).parent
-DOCS = ROOT / "docs"
-BASE = "https://virgillee97.github.io/Gumroad"
+import os
+# The site is the organization site https://easyplanner9527.github.io (repo
+# easyplanner9527/easyplanner9527.github.io, matching the Gumroad store name). Build into a
+# checkout of that repo: SITE_DIR=/path/to/checkout python site.py
+DOCS = Path(os.environ.get("SITE_DIR") or ROOT / "docs")
+BASE = os.environ.get("SITE_BASE", "https://easyplanner9527.github.io")
+# Pinterest website claim: the code from the "Add HTML tag" step (public, not a secret).
+VERIFY_FILE = ROOT / "pinterest_verify.txt"
 STORE = f"https://{promo.STORE}"
 SITE_NAME = "Easy Planner Printables"
 
@@ -46,12 +52,17 @@ main{max-width:860px;margin:0 auto;padding:20px}h1{margin:0;font-size:26px}
 small{color:#5B6B66}footer{color:#5B6B66;font-size:13px;text-align:center;padding:30px}"""
 
 
+def verify_tag() -> str:
+    code = VERIFY_FILE.read_text().strip() if VERIFY_FILE.exists() else ""
+    return f'\n<meta name="p:domain_verify" content="{html.escape(code)}">' if code else ""
+
+
 def page(title, body, desc=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
+<meta name="description" content="{html.escape(desc)}">{verify_tag()}
 <style>{CSS}</style></head>
 <body><header><a href="{BASE}/"><h1>{SITE_NAME}</h1></a><small style="color:#E8F4EE">Printable flashcards, planners and checklists</small></header>
 <main>{body}</main>
@@ -119,7 +130,7 @@ def build():
     return items
 
 
-RAW = "https://raw.githubusercontent.com/virgillee97/Gumroad/main/docs/img"
+RAW = f"{BASE}/img"
 BOARD = "Learn Chinese Printables"
 CSV_FIELDS = ["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link",
               "Publish date", "Keywords"]
@@ -128,8 +139,8 @@ KEYWORDS = "learn chinese, mandarin, chinese flashcards, printable flashcards, p
 
 def write_csv(items, start=None, every_days=1):
     """Pinterest bulk-upload CSV (no claimed website needed): one row per pin, each with its
-    own publish date, so one upload schedules them all. Images come from main's docs/img, so
-    merge first. Links go straight to the Gumroad pages."""
+    own publish date, so one upload schedules them all. Images come from the live site, so
+    publish the site first. Links go straight to the Gumroad pages."""
     import csv
     from datetime import timedelta
     start = start or (datetime.now(timezone.utc) + timedelta(days=1)).replace(
