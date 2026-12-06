@@ -1,21 +1,23 @@
 {
-  "status": "passed",
+  "status": "rejected",
   "revised": true,
-  "passed": true,
-  "overall": 4.2,
+  "passed": false,
+  "overall": 3.4,
   "scores": {
-    "specificity": 4,
-    "actionability": 4,
-    "accuracy_safety": 5,
-    "promise_delivered": 4,
+    "specificity": 3,
+    "actionability": 3,
+    "accuracy_safety": 4,
+    "promise_delivered": 3,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "Item 'Inspect unsealed milk cartons using sensory checks for freshness before deciding to use them in cooking.' in Fridge and Freezer Management is somewhat vague on safety thresholds for dairy.",
-    "Item 'Weigh loose produce on store scales, noting approximate quantities for budgeting purposes.' in Shopping Trip Execution is a generic task rather than a distinct apartment-focused step.",
-    "Item 'Check local supermarket opening hours for bank holidays before finalising monthly shopping trips.' in Meal Preparation Overview lacks local specific context beyond a generic mention.",
-    "The subtitle and intro mention local recycling protocols and compact apartment kitchen storage, but the checklist items are fairly standard and lack unique Manchester-specific waste details (though general council brown bin mentions are present)."
+    "The checklist item 'Note remaining packets of pasta, rice, and lentils on shelves to estimate needed restocks' is too vague and describes an observation rather than a clear task.",
+    "The checklist item 'Check expiry dates on all canned tomatoes and beans, separating items needing prompt use' lacks a concrete action for how to manage or label the separated items.",
+    "The checklist item 'Inspect unsealed milk cartons using sensory checks for freshness before deciding to use them in cooking' involves potential food safety risks; sensory checks on unsealed perishable dairy should recommend discarding if past safe holding times rather than vague testing.",
+    "The checklist item 'Draft dinner ideas for the month using at least 3 ingredients already stored in kitchen cupboards' is a creative brainstorming exercise rather than a precise checklist action.",
+    "The tracker section has a 'Weekly Meal Planner' with 14 rows, but the product is a monthly planner which typically requires at least 28-31 rows or week-by-week separation.",
+    "The subtitle promises a complete 'waste disposal guide for city-centre flats', but the content only includes 5 generic waste checklist items and points broadly to a council page without addressing specific city-centre apartment challenges like communal chute management or bulky waste."
   ],
   "first_pass": {
     "passed": false,
@@ -64,7 +66,8 @@
       "food waste goes in the green bin, not the brown bin; glass and tins go in the brown bin (manchester.gov.uk, checked 2026-12-06)",
       "section intro points to the council's which-bin page instead of 'municipal guidelines'"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
   },
   "reviewed": "2026-12-06"
 }

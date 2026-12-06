@@ -1,20 +1,21 @@
 {
-  "status": "passed",
+  "status": "rejected",
   "revised": false,
-  "passed": true,
-  "overall": 4.0,
+  "passed": false,
+  "overall": 3.8,
   "scores": {
     "specificity": 4,
     "actionability": 4,
-    "accuracy_safety": 4,
+    "accuracy_safety": 3,
     "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The instruction to check official city utility guidelines in the third section is passive and vague; specify the exact utility portal or standard metric to look for.",
-    "The checklist lacks a step regarding checking window tint film compatibility with dual-pane glass to prevent thermal stress fractures (solar glass cracking), which is a critical safety and property damage risk in extreme heat.",
-    "The instruction regarding verifying dual-pane compatibility in the first section mentions purchasing dark films, but high solar absorption films on dual-pane glass can cause seal failure or glass breakage without proper manufacturer rating specs."
+    "The product mentions checking dual-pane window compatibility with dark films, but fails to explicitly warn about the high risk of thermal stress fracture (glass breakage) caused by absorbing excessive solar heat on dual-pane windows without proper low-E ratings.",
+    "Step 3 in the window installation section advises leaving a 'precise 1/16-inch gap', but does not explain how to safely cut or maintain that gap consistently without damaging window gaskets or rubber seals.",
+    "Item about reporting AC failure to the landlord in writing is good, but lacks an explicit timeframe or safety escalation protocol for extreme Phoenix heat where indoor temperatures can rapidly become life-threatening.",
+    "Water storage recommendation of 4 gallons per person is slightly low for extreme desert survival conditions during a prolonged AC failure where dehydration occurs rapidly; industry recommendations for extreme heat often suggest 1 gallon per person per day."
   ],
   "sensitive": false,
   "made": "2026-12-06",
@@ -47,7 +48,8 @@
       "cooling center line names the Heat Relief Network map on phoenix.gov (checked 2026-12-06)",
       "added: report an AC failure in writing the same day"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
   },
   "reviewed": "2026-12-06"
 }

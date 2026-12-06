@@ -5,17 +5,16 @@
   "overall": 4.2,
   "scores": {
     "specificity": 4,
-    "actionability": 5,
-    "accuracy_safety": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
     "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The product mentions tackling soot from city heating and winter salt stains in the intro, but the checklist items are standard cleaning tasks without specific local context or actionable remediation for heavy salt or soot damage.",
-    "Checklist item 'Run 2 cups of white vinegar through an empty dishwasher cycle' lacks specificity regarding water temperature settings or running a rinse aid cycle after.",
-    "Checklist item 'Apply mildew-removal spray to shower tile grout lines' should explicitly warn the user not to mix chlorine bleach with other cleaning agents (like vinegar or ammonia) for safety reasons.",
-    "Checklist item 'Soak the showerhead in a bag filled with 1 cup of white vinegar' does not specify the type of vinegar or a precaution against prolonged acid exposure on certain metal finishes (like brass or plated fixtures)."
+    "The instruction 'spray oven cleaner as its label says' is overly vague and relies entirely on external documentation rather than giving clear steps.",
+    "The intro mentions tackling soot from city heating specifically, but the text only includes general radiator cleaning without addressing specific soot removal techniques or products.",
+    "Some checklist items are slightly repetitive regarding wiping down surfaces with damp cloths and mild dish soap."
   ],
   "sensitive": false,
   "made": "2026-12-06",
@@ -34,7 +33,17 @@
       "no bleach in the sink soak; added a never-mix-cleaners line (bleach plus vinegar or ammonia makes toxic gas)",
       "oven cleaner line now says follow the label, open a window, skip self-cleaning ovens"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
   },
-  "reviewed": "2026-12-06"
+  "reviewed": "2026-12-06",
+  "audit": {
+    "passed": false,
+    "claims": [],
+    "problems": [
+      "harm risk: Mixing bleach or mildew spray with vinegar, ammonia, or other cleaners can create toxic chlorine gas or hazardous chemical reactions, posing a physical health hazard."
+    ],
+    "version": 2,
+    "revised": false
+  }
 }

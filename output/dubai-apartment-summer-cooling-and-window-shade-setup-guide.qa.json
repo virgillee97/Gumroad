@@ -2,20 +2,19 @@
   "status": "passed",
   "revised": true,
   "passed": true,
-  "overall": 4.4,
+  "overall": 4.0,
   "scores": {
     "specificity": 4,
-    "actionability": 5,
-    "accuracy_safety": 5,
+    "actionability": 4,
+    "accuracy_safety": 4,
     "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The checklist item 'Set thermostat to 23 degrees Celsius on continuous cool with fan on auto' lacks context on why this specific setting is recommended for Dubai summers or energy efficiency.",
-    "The item 'Inspect the applied film after 48 hours of curing time' is a monitoring task rather than an immediate physical setup action, which could be better streamlined.",
-    "Some checklist items mix instructions with conditional landlord approvals rather than separating the pre-requisite workflow.",
-    "The instruction to 'Test the perimeter seal integrity by running an incense stick along closed window frames' is somewhat qualitative and could specify checking for smoke deflection more precisely."
+    "The instruction 'Set thermostat to 23 degrees Celsius on continuous cool with fan on auto' in the AC maintenance section lacks specific local context for Dubai summers, where setting the thermostat too low combined with extreme humidity can cause condensation and mold growth inside walls.",
+    "The checklist lacks a critical safety check for checking refrigerant levels or professional servicing of the AC compressor, which is vital during peak Dubai summer when units are prone to failing under extreme heat load.",
+    "The task 'Report any gaps between window frames and walls to your landlord or building management in writing' is a bit passive; it should specify tracking mechanisms or follow-up timelines given how slow maintenance responses can be in peak summer."
   ],
   "first_pass": {
     "passed": true,
@@ -52,7 +51,36 @@
     "changes": [
       "draft test uses a tissue strip instead of a lit incense stick (no flame near curtains)"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
   },
-  "reviewed": "2026-12-06"
+  "reviewed": "2026-12-06",
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Ask your landlord before applying film, then apply a removable heat-control film made for your glass type to the windows that get the most sun.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Obtain written building management approval for exterior shading materials and color schemes before mounting any balcony sunscreens.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Ask your landlord before drilling; if you cannot drill, use tension rods or no-drill curtain brackets above the sunniest windows.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Report any gaps between window frames and walls to your landlord or building management in writing.",
+        "type": "other",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  }
 }

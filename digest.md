@@ -91,3 +91,11 @@
 - first-draft score this run 3.93, previous runs 3.6; 8 lessons refreshed
 - 3 products ready, 0 rejected, 0 errors, 7 topics were pending, 10/10 made today, 4 waiting for review
 - health: 45 LLM calls today, 1 rejected topics queued for a second chance
+
+## 2026-12-06
+- AUDIT FAILED | chicago-first-time-apartment-cleaning-and-scrubbing-guide | harm risk: Mixing bleach or mildew spray with vinegar, ammonia, or other cleaners can create toxic chlorine gas or hazardous chemical reactions, posing a physical health hazard.
+- AUDIT PASSED | dubai-apartment-summer-cooling-and-window-shade-setup-guide
+- RESCORE FAILED 3.4 | manchester-apartment-monthly-grocery-stock-and-meal-planner | The checklist item 'Note remaining packets of pasta, rice, and lentils on shelves to estimate needed restocks' is too vague and describes an observation rather than a clear task.; The checklist item 'Check expiry dates on all canned tomatoes and beans, separating items needing prompt use' lacks a concrete action for how to manage or label the separated items.; The checklist item 'Inspect unsealed milk cartons using sensory checks for freshness before deciding to use them in cooking' involves potential food safety risks; sensory checks on unsealed perishable dairy should recommend discarding if past safe holding times rather than vague testing.
+- RESCORE FAILED 3.8 | phoenix-apartment-summer-heat-preparation-and-window-tinting | The product mentions checking dual-pane window compatibility with dark films, but fails to explicitly warn about the high risk of thermal stress fracture (glass breakage) caused by absorbing excessive solar heat on dual-pane windows without proper low-E ratings.; Step 3 in the window installation section advises leaving a 'precise 1/16-inch gap', but does not explain how to safely cut or maintain that gap consistently without damaging window gaskets or rubber seals.; Item about reporting AC failure to the landlord in writing is good, but lacks an explicit timeframe or safety escalation protocol for extreme Phoenix heat where indoor temperatures can rapidly become life-threatening.
+- daily cap or review backlog reached: no new products
+- health: 51 LLM calls today, 1 rejected topics queued for a second chance
