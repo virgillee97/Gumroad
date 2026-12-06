@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.4,
+  "scores": {
+    "specificity": 4,
+    "actionability": 5,
+    "accuracy_safety": 4,
+    "promise_delivered": 5,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The checklist references Irish building ventilation standards and Dublin hard water, which adds good local context, but the items themselves are fairly standard cleaning tasks rather than deeply unique structural cleaning procedures.",
+    "Some checklist tasks like 'Wipe down all electrical sockets, switches, and wall plates' could explicitly warn about turning off power if using wet cloths, though standard safety is generally implied.",
+    "Item 'Apply an acidic descaling solution' in the kitchen could be more specific regarding the type of acid safe for stainless steel to avoid surface damage."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.4,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 4,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The title and intro mention 'Dublin' and a 'Dublin flat', but the checklist items are entirely generic and contain no location-specific guidance (such as dealing with Dublin's specific tap water hardness for limescale, local waste disposal guidelines, or BER/ventilation standards).",
+      "Some checklist items are slightly repetitive across rooms (e.g., wiping skirting boards, door frames, and sockets), missing opportunities for more specialized cleaning tasks relevant to new apartments like window track detailing or paint-splatter removal from construction."
+    ]
+  },
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Meet Irish ventilation standards from day one.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Ensure compliance with Irish building ventilation standards.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Maintain unobstructed trickle ventilation in the living space.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Disposal in Dublin City Council designated green and black bins.",
+        "type": "government_process",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  }
+}

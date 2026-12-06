@@ -2,21 +2,19 @@
   "status": "passed",
   "revised": true,
   "passed": true,
-  "overall": 4.0,
+  "overall": 3.8,
   "scores": {
     "specificity": 4,
     "actionability": 4,
     "accuracy_safety": 4,
-    "promise_delivered": 4,
+    "promise_delivered": 3,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The subtitle promises a 'definitive' photographic and written guide, but the checklist lacks specific guidance on how to legally serve or submit this documentation under specific provincial acts (e.g., exact mail methods or email delivery requirements specified by the Ontario LTB or BC RTB).",
-    "The guide misses a critical legal safety step regarding provincial deadlines: it mentions 'statutory deadline' and 'within the first 48 hours', but different provinces have strict, legally binding windows (e.g., BC requires the inspection to happen on or before the day the tenant moves in or a specific date agreed upon; Ontario allows 7 days after moving in for certain tenant reports). It should explicitly state the exact timeline rules for major provinces like Ontario, BC, and Alberta.",
-    "Item 'Bring a small lamp and a testing plug to verify power in every electrical outlet' lacks safety instructions regarding GFCI resets in kitchens and bathrooms.",
-    "The preparation section suggests downloading a timestamp camera app, but does not specify ensuring geo-tagging or cloud-syncing is enabled to preserve metadata in case of a dispute.",
-    "Lacks a specific task for checking the hot water tank capacity, water heater settings, or confirming who pays for utility meter readings upon move-in, which directly impacts money and tenant rights in Canada."
+    "The title claims this is the 'Definitive' guide, but it misses specific mentions of key Canadian tenancy nuances (like the mandatory condition inspection reports required by provinces such as Ontario, BC, and Alberta), which lowers the promise delivery.",
+    "Checklist items include general advice rather than strict actionable steps, such as 'Ask your landlord for their move-in inspection form and print two copies, or bring a blank notebook.'",
+    "The safety check in the bedroom section mentions counting and testing smoke detectors, but fails to specify testing the actual alarm sound or checking expiry dates, lacking precision for critical safety equipment."
   ],
   "first_pass": {
     "passed": false,
@@ -79,6 +77,14 @@
     "date": "2026-12-05",
     "by": "owner request",
     "changes": "Removed the claims the audit failed (see previous_audit.problems) and kept the practical tasks.",
-    "note": "Edited after QA and the audit: the weekly backlog re-scores it with the judge, then re-audits it. Not Ready until both pass."
+    "note": "Edited after QA and the audit: the weekly backlog re-scores it with the judge, then re-audits it. Not Ready until both pass.",
+    "rejudged": "2026-12-06"
+  },
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
   }
 }

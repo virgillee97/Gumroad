@@ -85,5 +85,34 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "items": [
+   {
+    "topic": "first apartment kitchen setup and pantry restocking checklist for renters in London, UK",
+    "status": "rejected",
+    "first": 3.2,
+    "final": 3.2,
+    "problems": [
+     "Item 'Store digital backups of the inventory check in cloud storage' is generic filler rather than a physical kitchen setup or pantry task.",
+     "Item 'Store digital appliance manuals in a dedicated folder' is generic digital housekeeping, not a core cookware task.",
+     "Item 'Save digital receipts for all kitchen purchases securely' is general administrative advice, not tableware preparation.",
+     "Item 'Keep digital grocery lists updated on your phone' is a general habit rather than a specific pantry restocking action.",
+     "Item 'Take photos of meter readings if located in the kitchen' is utility management rather than a cleaning or waste management task.",
+     "The checklist lacks explicit mention of kettle and toaster selection, which are essential electrical basics for a UK kitchen setup."
+    ]
+   },
+   {
+    "topic": "deep cleaning and dust removal checklist before unpacking in a new apartment in Dublin, Ireland",
+    "status": "passed",
+    "first": 3.4,
+    "final": 4.4,
+    "problems": [
+     "The title and intro mention 'Dublin' and a 'Dublin flat', but the checklist items are entirely generic and contain no location-specific guidance (such as dealing with Dublin's specific tap water hardness for limescale, local waste disposal guidelines, or BER/ventilation standards).",
+     "Some checklist items are slightly repetitive across rooms (e.g., wiping skirting boards, door frames, and sockets), missing opportunities for more specialized cleaning tasks relevant to new apartments like window track detailing or paint-splatter removal from construction."
+    ]
+   }
+  ]
  }
 ]

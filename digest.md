@@ -42,3 +42,15 @@
 - AUDIT FAILED | winter-storm-emergency-preparedness-guide | advice risk: Schedule an annual professional inspection of your furnace or wood stove; advice risk: Ensure a minimum 30-day supply of critical prescription medications is on hand; advice risk: Test carbon monoxide detectors on every level of the home and replace batteries
 - first-draft score this run 4.07, previous runs 3.73; 8 lessons refreshed
 - 1 products ready, 2 rejected, 0 errors, 3 topics were pending
+
+## 2026-12-06
+- REJECTED 3.2 | The subtitle and introduction mention London specifically, but the checklist itself contains zero London-specific details, local supermarket sourcing tips (like finding budget stores near London flats such as Tesco, Sainsbury's, or local markets), or UK-specific considerations like UK plug types for appliances.; Checklist item 'Buy standard cooking oil for frying and roasting' is vague; it should specify a versatile oil type commonly used in the UK like vegetable oil or rapeseed oil.; Checklist item 'Pick up floor cleaning fluid and a flat mop' lacks specificity regarding flooring types common in rental flats, such as laminate or vinyl care. | first apartment kitchen setup and pantry restocking checklist for renters in London, UK
+- ERROR (will retry) | tracker: moving box inventory and unpacking tracker for a move in Sydney, Australia | revision failed: tracker 1 needs 2-6 short column labels; tracker 1 needs 5-30 rows; tracker 2 needs 5-30 rows
+- PASSED 4.4 | Dublin New Flat Deep Cleaning and Dust Removal Guide (dublin-new-flat-deep-cleaning-and-dust-removal-guide.pdf) | deep cleaning and dust removal checklist before unpacking in a new apartment in Dublin, Ireland
+- AUDIT PASSED | 2027-monthly-planner-a4
+- AUDIT PASSED | 2027-monthly-wall-calendar
+- AUDIT PASSED | canadian-apartment-move-in-condition-guide
+- AUDIT PASSED | canadian-renter-winter-guide
+- AUDIT FAILED | the-irregular-income-monthly-budget-reset | advice risk: The product provides specific instructions on how to handle tax money ('Move the amount you plan to keep for income tax into a separate savings account'), which could be construed as specific tax or financial planning guidance.; advice risk: The entire checklist functions as a step-by-step personal finance management and budgeting methodology, which borders on professional financial advisory content.
+- first-draft score this run 3.3, previous runs 3.9; 0 lessons refreshed
+- 1 products ready, 1 rejected, 1 errors, 10 topics were pending
