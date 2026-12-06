@@ -110,16 +110,6 @@ def pinyin_same(card_py: str, google_py: str) -> bool:
 SYNONYMS = {"heater": {"heating", "radiator"}, "internet": {"network", "web"},
             "garbage": {"rubbish", "trash"}, "leak": {"leakage"}}
 
-# Cards where Google Translate disagrees but standard Mandarin (mainland dictionary
-# readings) supports the card. Reviewed by hand; the owner spot-checks these first.
-REVIEWED = {
-    "apartment": "间 is read jiān as the measure word for rooms; Google read it as 件",
-    "key": "钥匙 is yàoshi in standard Mandarin; Google gives a wrong reading",
-    "microwave": "微 is wēi (first tone); Google gives a wrong tone",
-    "garbage": "垃圾 is lājī on the mainland; Google gives a Taiwan variant",
-}
-
-
 def translate(text: str) -> tuple:
     """(english, pinyin) from Google Translate for a Chinese text."""
     url = ("https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=en"
@@ -178,15 +168,47 @@ def check_card(card: tuple) -> list:
     return problems
 
 
+# RULE (owner, 2026-12-06): keep only cards Google Translate agrees with. A card Google
+# disagrees with is never accepted by hand; it is regenerated instead: the first variant
+# below that Google agrees with replaces it, then spare cards fill any gap.
+ALTERNATES = {
+    "apartment": [("apartment", "公寓", "gōngyù", "这个公寓很大。", "Zhège gōngyù hěn dà.", "This apartment is big.", "house")],
+    "key": [("lock", "门锁", "ménsuǒ", "门锁坏了。", "Ménsuǒ huài le.", "The door lock is broken.", "key")],
+    "microwave": [("oven", "烤箱", "kǎoxiāng", "烤箱在厨房里。", "Kǎoxiāng zài chúfáng lǐ.", "The oven is in the kitchen.", "sparkle")],
+    "garbage": [("balcony", "阳台", "yángtái", "阳台很小。", "Yángtái hěn xiǎo.", "The balcony is small.", "leaf")],
+}
+RESERVE = [
+    ("floor", "地板", "dìbǎn", "地板很干净。", "Dìbǎn hěn gānjìng.", "The floor is very clean.", "sparkle"),
+    ("wall", "墙", "qiáng", "墙是白色的。", "Qiáng shì báisè de.", "The wall is white.", "house"),
+    ("sofa", "沙发", "shāfā", "沙发很舒服。", "Shāfā hěn shūfu.", "The sofa is comfortable.", "house"),
+]
+
+
 def verify(cards=CARDS) -> tuple:
     """(passed cards, {english: problems}). Raises CheckError if the check cannot run."""
     ok, bad = [], {}
-    for card in cards:
+    spare = list(RESERVE)
+
+    def try_card(card):
         problems = check_card(card)
-        if problems and card[0] in REVIEWED:
-            print(f"- {card[0]}: Google disagrees, accepted after review ({REVIEWED[card[0]]})")
-            problems = []
-        (bad.__setitem__(card[0], problems) if problems else ok.append(card))
+        if problems:
+            bad[card[0]] = problems
+        return not problems
+
+    for card in cards:
+        if try_card(card):
+            ok.append(card)
+            continue
+        for alt in ALTERNATES.get(card[0], []):
+            if try_card(alt):
+                ok.append(alt)
+                print(f"- {card[0]}: Google disagreed, regenerated as '{alt[0]}'")
+                break
+    while len(ok) < len(cards) and spare:   # fill gaps with spare cards that pass
+        card = spare.pop(0)
+        if try_card(card):
+            ok.append(card)
+            print(f"- spare card '{card[0]}' added")
     return ok, bad
 
 
