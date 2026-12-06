@@ -99,3 +99,8 @@
 - RESCORE FAILED 3.8 | phoenix-apartment-summer-heat-preparation-and-window-tinting | The product mentions checking dual-pane window compatibility with dark films, but fails to explicitly warn about the high risk of thermal stress fracture (glass breakage) caused by absorbing excessive solar heat on dual-pane windows without proper low-E ratings.; Step 3 in the window installation section advises leaving a 'precise 1/16-inch gap', but does not explain how to safely cut or maintain that gap consistently without damaging window gaskets or rubber seals.; Item about reporting AC failure to the landlord in writing is good, but lacks an explicit timeframe or safety escalation protocol for extreme Phoenix heat where indoor temperatures can rapidly become life-threatening.
 - daily cap or review backlog reached: no new products
 - health: 51 LLM calls today, 1 rejected topics queued for a second chance
+
+## 2026-12-06
+- AUDIT PASSED | chicago-first-time-apartment-cleaning-and-scrubbing-guide
+- daily cap or review backlog reached: no new products
+- health: 53 LLM calls today, 1 rejected topics queued for a second chance

@@ -2,19 +2,18 @@
   "status": "passed",
   "revised": false,
   "passed": true,
-  "overall": 4.2,
+  "overall": 4.0,
   "scores": {
     "specificity": 4,
     "actionability": 4,
-    "accuracy_safety": 5,
+    "accuracy_safety": 4,
     "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The instruction 'spray oven cleaner as its label says' is overly vague and relies entirely on external documentation rather than giving clear steps.",
-    "The intro mentions tackling soot from city heating specifically, but the text only includes general radiator cleaning without addressing specific soot removal techniques or products.",
-    "Some checklist items are slightly repetitive regarding wiping down surfaces with damp cloths and mild dish soap."
+    "The checklist item 'unless the oven is self-cleaning, spray oven cleaner as its label says with a window open, wait 30 minutes, then scrub' is overly casual and lacks specific safety gear instructions required for caustic oven cleaners (such as eye protection).",
+    "The instruction 'use one cleaning product at a time, and rinse the surface with water before switching products' is a good basic chemical safety measure, but mixing specific chemicals like vinegar and bleach (though not explicitly mentioned here) requires a more explicit warning about dangerous gas reactions."
   ],
   "sensitive": false,
   "made": "2026-12-06",
@@ -34,7 +33,15 @@
     "changes": [
       "cleaner-safety line reworded to one product at a time, rinse between (the audit flagged naming the toxic mix as a harm risk)"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
   },
-  "reviewed": "2026-12-06"
+  "reviewed": "2026-12-06",
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  }
 }
