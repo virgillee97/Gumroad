@@ -21,6 +21,10 @@ Condense the recurring ones into at most {n} short writing instructions for the 
 Ignore any complaint that asks for legal, regulatory, statutory, deadline, fee or
 jurisdiction-specific detail: the products must NOT contain those, and no lesson may ask
 the author to verify, cite or add them.
+No lesson may contradict these fixed rules: each product is written for the country or city its
+topic names, in that place's words, units and everyday habits (never "universally applicable"
+or free of regional detail); and numbers belong only where a buyer would measure, count or time
+something, never invented ratings, tolerances or precise figures in every item.
 Problems:
 {problems}
 Return ONLY JSON: {{"lessons": [str, ...]}}"""

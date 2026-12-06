@@ -1,0 +1,73 @@
+{
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.4,
+  "scores": {
+    "specificity": 3,
+    "actionability": 3,
+    "accuracy_safety": 4,
+    "promise_delivered": 3,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The checklist item 'Note remaining packets of pasta, rice, and lentils on shelves to estimate needed restocks' is too vague and describes an observation rather than a clear task.",
+    "The checklist item 'Check expiry dates on all canned tomatoes and beans, separating items needing prompt use' lacks a concrete action for how to manage or label the separated items.",
+    "The checklist item 'Inspect unsealed milk cartons using sensory checks for freshness before deciding to use them in cooking' involves potential food safety risks; sensory checks on unsealed perishable dairy should recommend discarding if past safe holding times rather than vague testing.",
+    "The checklist item 'Draft dinner ideas for the month using at least 3 ingredients already stored in kitchen cupboards' is a creative brainstorming exercise rather than a precise checklist action.",
+    "The tracker section has a 'Weekly Meal Planner' with 14 rows, but the product is a monthly planner which typically requires at least 28-31 rows or week-by-week separation.",
+    "The subtitle promises a complete 'waste disposal guide for city-centre flats', but the content only includes 5 generic waste checklist items and points broadly to a council page without addressing specific city-centre apartment challenges like communal chute management or bulky waste."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.6,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 3,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The item 'Count exact packets of pasta, rice, and lentils remaining on shelves, keeping under 5 total packs per grain' is too rigid and prescriptive for a general household planner.",
+      "The instruction 'Discard unsealed milk cartons with less than 100 millilitres remaining or past printed use-by dates' is wasteful and gives unsafe food safety advice (ignoring sensory checks or using past use-by dates safely in cooking before spoilage).",
+      "The item 'Scrape frost buildup thicker than 5 millimetres from freezer interior walls using a plastic scraper' is overly specific maintenance detail for a simple grocery log checklist.",
+      "The checklist lacks a section or specific task for managing food waste disposal, council food waste caddies, or Manchester-specific recycling guidelines.",
+      "The title promises a 'monthly grocery stock and meal planning log', but the trackers and checklists are heavily focused on weekly actions rather than a structured monthly overview."
+    ]
+  },
+  "sensitive": false,
+  "made": "2026-12-06",
+  "topic": "tracker: monthly grocery stock and meal planning log for apartment renters in Manchester, UK",
+  "previous_audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Manage organic waste correctly according to Manchester municipal guidelines, utilising council food waste caddies and designated recycling bins for packaging.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Empty the kitchen food waste caddy into the designated Manchester council brown bin weekly.",
+        "type": "government_process",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "food waste goes in the green bin, not the brown bin; glass and tins go in the brown bin (manchester.gov.uk, checked 2026-12-06)",
+      "section intro points to the council's which-bin page instead of 'municipal guidelines'"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "reviewed": "2026-12-06"
+}

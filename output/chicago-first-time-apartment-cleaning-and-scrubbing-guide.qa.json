@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The instruction 'spray oven cleaner as its label says' is overly vague and relies entirely on external documentation rather than giving clear steps.",
+    "The intro mentions tackling soot from city heating specifically, but the text only includes general radiator cleaning without addressing specific soot removal techniques or products.",
+    "Some checklist items are slightly repetitive regarding wiping down surfaces with damp cloths and mild dish soap."
+  ],
+  "sensitive": false,
+  "made": "2026-12-06",
+  "topic": "first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States",
+  "previous_audit": {
+    "passed": false,
+    "claims": [],
+    "problems": [
+      "harm risk: Mixing bleach or mildew spray with vinegar, ammonia, or other cleaners can create toxic chlorine gas or hazardous chemical reactions, posing a physical health hazard."
+    ],
+    "version": 2,
+    "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "cleaner-safety line reworded to one product at a time, rinse between (the audit flagged naming the toxic mix as a harm risk)"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  },
+  "reviewed": "2026-12-06"
+}

@@ -81,3 +81,21 @@
 - first-draft score this run 3.87, previous runs 3.41; 8 lessons refreshed
 - 2 products ready, 1 rejected, 0 errors, 10 topics were pending, 7/50 made today, 4 waiting for review
 - health: 26 LLM calls today, 1 rejected topics queued for a second chance
+
+## 2026-12-06
+- PASSED 4.2 | Chicago First-Time Apartment Cleaning and Scrubbing Guide (chicago-first-time-apartment-cleaning-and-scrubbing-guide.pdf) | first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States | pipeline-ready
+- PASSED 4.0 | Phoenix Apartment Summer Heat Preparation and Window Tinting Setup Guide (phoenix-apartment-summer-heat-preparation-and-window-tinting.pdf) | summer heat preparation and window tinting setup checklist for an apartment in Phoenix, United States | pipeline-ready
+- PASSED 4.2 | Manchester Apartment Monthly Grocery Stock and Meal Planner (manchester-apartment-monthly-grocery-stock-and-meal-planner.pdf) | tracker: monthly grocery stock and meal planning log for apartment renters in Manchester, UK | pipeline-ready
+- AUDIT PASSED | dubai-apartment-summer-cooling-and-window-shade-setup-guide
+- RESCORE FAILED 3.2 | melbourne-apartment-move-box-inventory-and-unpacking-schedul | The checklist item 'Ask building management whether the lift needs padding and when you can book the loading dock' is framed as a vague question rather than a direct, actionable task with a defined timeline (e.g., 'Book the building loading dock and request lift padding protection 14 days prior to move date').; The item 'Verify all internal apartment door latches and window locks operate smoothly without jamming' under the bedroom and living area section is a property inspection task rather than a move box inventory or unpacking task.; The instruction 'Ask building management whether the lift needs padding' in the box preparation section is out of place; it belongs in a pre-move logistics planning section rather than box labelling.
+- first-draft score this run 3.93, previous runs 3.6; 8 lessons refreshed
+- 3 products ready, 0 rejected, 0 errors, 7 topics were pending, 10/10 made today, 4 waiting for review
+- health: 45 LLM calls today, 1 rejected topics queued for a second chance
+
+## 2026-12-06
+- AUDIT FAILED | chicago-first-time-apartment-cleaning-and-scrubbing-guide | harm risk: Mixing bleach or mildew spray with vinegar, ammonia, or other cleaners can create toxic chlorine gas or hazardous chemical reactions, posing a physical health hazard.
+- AUDIT PASSED | dubai-apartment-summer-cooling-and-window-shade-setup-guide
+- RESCORE FAILED 3.4 | manchester-apartment-monthly-grocery-stock-and-meal-planner | The checklist item 'Note remaining packets of pasta, rice, and lentils on shelves to estimate needed restocks' is too vague and describes an observation rather than a clear task.; The checklist item 'Check expiry dates on all canned tomatoes and beans, separating items needing prompt use' lacks a concrete action for how to manage or label the separated items.; The checklist item 'Inspect unsealed milk cartons using sensory checks for freshness before deciding to use them in cooking' involves potential food safety risks; sensory checks on unsealed perishable dairy should recommend discarding if past safe holding times rather than vague testing.
+- RESCORE FAILED 3.8 | phoenix-apartment-summer-heat-preparation-and-window-tinting | The product mentions checking dual-pane window compatibility with dark films, but fails to explicitly warn about the high risk of thermal stress fracture (glass breakage) caused by absorbing excessive solar heat on dual-pane windows without proper low-E ratings.; Step 3 in the window installation section advises leaving a 'precise 1/16-inch gap', but does not explain how to safely cut or maintain that gap consistently without damaging window gaskets or rubber seals.; Item about reporting AC failure to the landlord in writing is good, but lacks an explicit timeframe or safety escalation protocol for extreme Phoenix heat where indoor temperatures can rapidly become life-threatening.
+- daily cap or review backlog reached: no new products
+- health: 51 LLM calls today, 1 rejected topics queued for a second chance

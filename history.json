@@ -242,5 +242,46 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "items": [
+   {
+    "topic": "first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States",
+    "status": "passed",
+    "first": 4.2,
+    "final": 4.2,
+    "problems": [
+     "The product mentions tackling soot from city heating and winter salt stains in the intro, but the checklist items are standard cleaning tasks without specific local context or actionable remediation for heavy salt or soot damage.",
+     "Checklist item 'Run 2 cups of white vinegar through an empty dishwasher cycle' lacks specificity regarding water temperature settings or running a rinse aid cycle after.",
+     "Checklist item 'Apply mildew-removal spray to shower tile grout lines' should explicitly warn the user not to mix chlorine bleach with other cleaning agents (like vinegar or ammonia) for safety reasons.",
+     "Checklist item 'Soak the showerhead in a bag filled with 1 cup of white vinegar' does not specify the type of vinegar or a precaution against prolonged acid exposure on certain metal finishes (like brass or plated fixtures)."
+    ]
+   },
+   {
+    "topic": "summer heat preparation and window tinting setup checklist for an apartment in Phoenix, United States",
+    "status": "passed",
+    "first": 4.0,
+    "final": 4.0,
+    "problems": [
+     "The instruction to check official city utility guidelines in the third section is passive and vague; specify the exact utility portal or standard metric to look for.",
+     "The checklist lacks a step regarding checking window tint film compatibility with dual-pane glass to prevent thermal stress fractures (solar glass cracking), which is a critical safety and property damage risk in extreme heat.",
+     "The instruction regarding verifying dual-pane compatibility in the first section mentions purchasing dark films, but high solar absorption films on dual-pane glass can cause seal failure or glass breakage without proper manufacturer rating specs."
+    ]
+   },
+   {
+    "topic": "tracker: monthly grocery stock and meal planning log for apartment renters in Manchester, UK",
+    "status": "passed",
+    "first": 3.6,
+    "final": 4.2,
+    "problems": [
+     "The item 'Count exact packets of pasta, rice, and lentils remaining on shelves, keeping under 5 total packs per grain' is too rigid and prescriptive for a general household planner.",
+     "The instruction 'Discard unsealed milk cartons with less than 100 millilitres remaining or past printed use-by dates' is wasteful and gives unsafe food safety advice (ignoring sensory checks or using past use-by dates safely in cooking before spoilage).",
+     "The item 'Scrape frost buildup thicker than 5 millimetres from freezer interior walls using a plastic scraper' is overly specific maintenance detail for a simple grocery log checklist.",
+     "The checklist lacks a section or specific task for managing food waste disposal, council food waste caddies, or Manchester-specific recycling guidelines.",
+     "The title promises a 'monthly grocery stock and meal planning log', but the trackers and checklists are heavily focused on weekly actions rather than a structured monthly overview."
+    ]
+   }
+  ]
  }
 ]
