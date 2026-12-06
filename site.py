@@ -116,7 +116,37 @@ def build():
     return items
 
 
+RAW = "https://raw.githubusercontent.com/virgillee97/Gumroad/main/docs/img"
+BOARD = "Learn Chinese Printables"
+CSV_FIELDS = ["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link",
+              "Publish date", "Keywords"]
+KEYWORDS = "learn chinese, mandarin, chinese flashcards, printable flashcards, pinyin"
+
+
+def write_csv(items, start=None, every_days=1):
+    """Pinterest bulk-upload CSV (no claimed website needed): one row per pin, each with its
+    own publish date, so one upload schedules them all. Images come from main's docs/img, so
+    merge first. Links go straight to the Gumroad pages."""
+    import csv
+    from datetime import timedelta
+    start = start or (datetime.now(timezone.utc) + timedelta(days=1)).replace(
+        hour=17, minute=0, second=0, microsecond=0)
+    path = DOCS / "pins.csv"
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
+        w.writeheader()
+        for i, p in enumerate(items):
+            w.writerow({"Title": p["pin_title"][:100], "Media URL": f"{RAW}/{p['slug']}.pin.png",
+                        "Pinterest board": BOARD, "Thumbnail": "", "Description": p["pin_desc"][:500],
+                        "Link": p["buy"],
+                        "Publish date": (start + timedelta(days=i * every_days)).strftime("%Y-%m-%dT%H:%M:%S"),
+                        "Keywords": KEYWORDS})
+    return path
+
+
 if __name__ == "__main__":
-    for p in build():
+    items = build()
+    print("wrote", write_csv(items))
+    for p in items:
         print("listed", p["slug"])
     print("wrote", DOCS / "feed.xml")
