@@ -103,6 +103,8 @@ Return ONLY JSON:
  "emoji": str (one prop for the hook),
  "title": str (max 70 characters), "description": str (1-2 plain sentences, max 280 characters),
  "tags": [3-8 short lowercase strings]}}
+Title and hook: build them on the single most surprising fact (for example "Pencils were
+once made with..."), never the pattern "N facts about X" or "surprising facts about X".
 Rules: plain text, no emojis, no links, no hashtags, no clickbait ("you won't believe",
 "shocking", "secret"), no advice, no claims about health, safety, law, money, groups of people,
 politics or religion, nothing rude or suggestive.
@@ -112,6 +114,8 @@ about; if nothing fits, use ✨:
 
 VERIFY_PROMPT = """Check each fact against its quote. A fact is supported only if the quote alone
 proves all of it: same numbers, dates, places and meaning, nothing added or exaggerated.
+The last two items are the video's hook and title, checked against all the quotes: they are
+supported if the quotes prove every claim in them, or if they make no factual claim at all.
 Facts JSON:
 {facts}
 Return ONLY JSON: {{"results": [{{"supported": true|false, "why": str}}, ...]}} in the same order."""
@@ -320,7 +324,7 @@ class SourceError(Exception):
 
 
 def recent_titles(s: dict, n=30) -> list:
-    return [v["title"] for v in s["videos"][-n:] if v.get("title")]
+    return [v["title"] for v in s["videos"] if v.get("title") and v["status"] != "rejected"][-n:]
 
 
 def _recent(s: dict) -> str:
@@ -462,17 +466,26 @@ def check_facts(script: dict) -> list:
             num = num.rstrip(".,")
             if num and num not in quote and num.replace(",", "") not in quote.replace(",", ""):
                 out.append(f"fact {i}: number {num} is not in its quote")
+    quotes = " ".join(_norm(x["quote"]) for x in script["facts"])
+    for key in ("hook", "title", "description"):
+        for num in NUMBER.findall(str(script.get(key, ""))):
+            num = num.rstrip(".,")
+            if num and num.replace(",", "") not in quotes.replace(",", ""):
+                out.append(f"{key}: number {num} is not in any quote")
     if out:
         return out
-    data = _llm_json(VERIFY_PROMPT.format(facts=json.dumps(
-        [{"fact": x["fact"], "quote": x["quote"]} for x in script["facts"]],
-        ensure_ascii=False, indent=1)), "fact verification")
+    items = [{"fact": x["fact"], "quote": x["quote"]} for x in script["facts"]]
+    all_quotes = " ".join(x["quote"] for x in script["facts"])
+    items += [{"fact": script["hook"], "quote": all_quotes}, {"fact": script["title"], "quote": all_quotes}]
+    data = _llm_json(VERIFY_PROMPT.format(facts=json.dumps(items, ensure_ascii=False, indent=1)),
+                     "fact verification")
     res = data.get("results")
-    if not (isinstance(res, list) and len(res) == FACTS):
+    if not (isinstance(res, list) and len(res) == len(items)):
         raise qa.QAError("fact verification returned the wrong number of results")
-    for i, r in enumerate(res, 1):
+    names = [f"fact {i}" for i in range(1, FACTS + 1)] + ["hook", "title"]
+    for name, r in zip(names, res):
         if not (isinstance(r, dict) and r.get("supported") is True):
-            out.append(f"fact {i} not supported by its quote: {str((r or {}).get('why', ''))[:120]}")
+            out.append(f"{name} not supported by the quotes: {str((r or {}).get('why', ''))[:120]}")
     return out
 
 
@@ -587,9 +600,12 @@ def rule_problems(script: dict, s: dict) -> list:
             if v.get("pack") == script["pack"] and set(v.get("words", [])) == set(script["words"]):
                 out.append("same words as an earlier video")
                 break
+    made = [v for v in s["videos"] if v["status"] not in ("rejected", "stale")]
     for key in ("title", "hook"):
         mine = str(script.get(key, "")).lower()
-        for v in s["videos"][-60:]:
+        if re.search(r"\b(\d+|three|five|some|fun|surprising|amazing)\s+(\w+\s+)?facts?\s+about\b", mine):
+            out.append(f"{key} uses the 'facts about X' template: {script.get(key)!r}")
+        for v in made[-60:]:
             if v.get(key) and difflib.SequenceMatcher(None, mine, v[key].lower()).ratio() >= 0.8:
                 out.append(f"{key} too close to an earlier video: {v[key]!r}")
                 break
