@@ -1,0 +1,296 @@
+{
+ "type": "flashcards",
+ "pack": "kitchen-and-food",
+ "cards": [
+  [
+   "water",
+   "水",
+   "shuǐ",
+   "我想喝水。",
+   "Wǒ xiǎng hē shuǐ.",
+   "I want to drink water.",
+   "drop"
+  ],
+  [
+   "rice",
+   "米饭",
+   "mǐfàn",
+   "我想吃米饭。",
+   "Wǒ xiǎng chī mǐfàn.",
+   "I want to eat rice.",
+   "sparkle"
+  ],
+  [
+   "bread",
+   "面包",
+   "miànbāo",
+   "我买了面包。",
+   "Wǒ mǎile miànbāo.",
+   "I bought bread.",
+   "sparkle"
+  ],
+  [
+   "egg",
+   "鸡蛋",
+   "jīdàn",
+   "我吃了一个鸡蛋。",
+   "Wǒ chīle yī gè jīdàn.",
+   "I ate an egg.",
+   "sparkle"
+  ],
+  [
+   "milk",
+   "牛奶",
+   "niúnǎi",
+   "我喝牛奶。",
+   "Wǒ hē niúnǎi.",
+   "I drink milk.",
+   "drop"
+  ],
+  [
+   "apple",
+   "苹果",
+   "píngguǒ",
+   "这个苹果很甜。",
+   "Zhège píngguǒ hěn tián.",
+   "This apple is sweet.",
+   "leaf"
+  ],
+  [
+   "banana",
+   "香蕉",
+   "xiāngjiāo",
+   "我喜欢香蕉。",
+   "Wǒ xǐhuan xiāngjiāo.",
+   "I like bananas.",
+   "leaf"
+  ],
+  [
+   "vegetable",
+   "蔬菜",
+   "shūcài",
+   "我每天吃蔬菜。",
+   "Wǒ měitiān chī shūcài.",
+   "I eat vegetables every day.",
+   "leaf"
+  ],
+  [
+   "fruit",
+   "水果",
+   "shuǐguǒ",
+   "我喜欢水果。",
+   "Wǒ xǐhuan shuǐguǒ.",
+   "I like fruit.",
+   "leaf"
+  ],
+  [
+   "chicken",
+   "鸡肉",
+   "jīròu",
+   "我想吃鸡肉。",
+   "Wǒ xiǎng chī jīròu.",
+   "I want to eat chicken.",
+   "sparkle"
+  ],
+  [
+   "fish",
+   "鱼",
+   "yú",
+   "我喜欢吃鱼。",
+   "Wǒ xǐhuan chī yú.",
+   "I like to eat fish.",
+   "drop"
+  ],
+  [
+   "tea",
+   "茶",
+   "chá",
+   "我想喝茶。",
+   "Wǒ xiǎng hē chá.",
+   "I want to drink tea.",
+   "leaf"
+  ],
+  [
+   "coffee",
+   "咖啡",
+   "kāfēi",
+   "我每天喝咖啡。",
+   "Wǒ měitiān hē kāfēi.",
+   "I drink coffee every day.",
+   "sparkle"
+  ],
+  [
+   "soup",
+   "汤",
+   "tāng",
+   "汤很热。",
+   "Tāng hěn rè.",
+   "The soup is hot.",
+   "flame"
+  ],
+  [
+   "salt",
+   "盐",
+   "yán",
+   "请给我盐。",
+   "Qǐng gěi wǒ yán.",
+   "Please give me the salt.",
+   "sparkle"
+  ],
+  [
+   "sugar",
+   "糖",
+   "táng",
+   "我不要糖。",
+   "Wǒ bù yào táng.",
+   "I do not want sugar.",
+   "sparkle"
+  ],
+  [
+   "knife",
+   "刀",
+   "dāo",
+   "刀在桌子上。",
+   "Dāo zài zhuōzi shàng.",
+   "The knife is on the table.",
+   "clipboard"
+  ],
+  [
+   "fork",
+   "叉子",
+   "chāzi",
+   "叉子在桌子上。",
+   "Chāzi zài zhuōzi shàng.",
+   "The fork is on the table.",
+   "clipboard"
+  ],
+  [
+   "spoon",
+   "勺子",
+   "sháozi",
+   "请给我一个勺子。",
+   "Qǐng gěi wǒ yī gè sháozi.",
+   "Please give me a spoon.",
+   "clipboard"
+  ],
+  [
+   "chopsticks",
+   "筷子",
+   "kuàizi",
+   "我用筷子吃饭。",
+   "Wǒ yòng kuàizi chīfàn.",
+   "I eat with chopsticks.",
+   "clipboard"
+  ],
+  [
+   "plate",
+   "盘子",
+   "pánzi",
+   "盘子很干净。",
+   "Pánzi hěn gānjìng.",
+   "The plate is clean.",
+   "sparkle"
+  ],
+  [
+   "bowl",
+   "碗",
+   "wǎn",
+   "请给我一个碗。",
+   "Qǐng gěi wǒ yī gè wǎn.",
+   "Please give me a bowl.",
+   "sparkle"
+  ],
+  [
+   "cup",
+   "杯子",
+   "bēizi",
+   "杯子在桌子上。",
+   "Bēizi zài zhuōzi shàng.",
+   "The cup is on the table.",
+   "drop"
+  ],
+  [
+   "pot",
+   "锅",
+   "guō",
+   "锅很大。",
+   "Guō hěn dà.",
+   "The pot is big.",
+   "flame"
+  ],
+  [
+   "table",
+   "桌子",
+   "zhuōzi",
+   "桌子很干净。",
+   "Zhuōzi hěn gānjìng.",
+   "The table is clean.",
+   "house"
+  ],
+  [
+   "chair",
+   "椅子",
+   "yǐzi",
+   "请坐在椅子上。",
+   "Qǐng zuò zài yǐzi shàng.",
+   "Please sit on the chair.",
+   "house"
+  ],
+  [
+   "breakfast",
+   "早饭",
+   "zǎofàn",
+   "我七点吃早饭。",
+   "Wǒ qī diǎn chī zǎofàn.",
+   "I eat breakfast at seven.",
+   "calendar"
+  ],
+  [
+   "lunch",
+   "午饭",
+   "wǔfàn",
+   "我们一起吃午饭。",
+   "Wǒmen yīqǐ chī wǔfàn.",
+   "We eat lunch together.",
+   "calendar"
+  ],
+  [
+   "dinner",
+   "晚饭",
+   "wǎnfàn",
+   "晚饭做好了。",
+   "Wǎnfàn zuò hǎo le.",
+   "Dinner is ready.",
+   "calendar"
+  ],
+  [
+   "hungry",
+   "饿",
+   "è",
+   "我很饿。",
+   "Wǒ hěn è.",
+   "I am very hungry.",
+   "heart"
+  ],
+  [
+   "orange",
+   "橙子",
+   "chéngzi",
+   "我想吃橙子。",
+   "Wǒ xiǎng chī chéngzi.",
+   "I want to eat an orange.",
+   "leaf"
+  ],
+  [
+   "potato",
+   "土豆",
+   "tǔdòu",
+   "土豆很便宜。",
+   "Tǔdòu hěn piányi.",
+   "Potatoes are cheap.",
+   "leaf"
+  ]
+ ],
+ "checked_with": "google-translate",
+ "built": "2026-12-06"
+}
