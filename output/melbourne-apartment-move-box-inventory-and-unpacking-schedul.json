@@ -1,0 +1,65 @@
+{
+  "title": "Melbourne Apartment Move: Box Inventory and Unpacking Schedule",
+  "subtitle": "Room-by-Room Tracking and Execution Guide for Victoria",
+  "intro": "Use this operational system to label, log, and systematically unpack every box for your apartment move in Melbourne. Follow the sequential workflows to clear pathways, manage building lift bookings, and set up essential rooms first.",
+  "sections": [
+    {
+      "heading": "Box Preparation and Labelling System",
+      "body": "Establish a uniform labelling protocol before sealing any cartons to ensure rapid identification by room and priority level upon arrival at your new flat.",
+      "checklist": [
+        "Affix two sticky labels to opposite sides of every double-walled cardboard box, writing the destination room in permanent black marker.",
+        "Assign a unique sequential box number from 1 upwards on every label to track total counts against the master inventory sheet.",
+        "Seal all bottom and top box flaps using a minimum of three strips of 48mm heavy-duty packaging tape in an H-pattern.",
+        "Write fragile in bold capitals across the top and side panels of any carton containing glass, ceramics, or electronics.",
+        "Check official body corporate guidelines and building management notices for designated lift padding requirements and loading dock clearance times."
+      ]
+    },
+    {
+      "heading": "Kitchen and Bathroom Core Setup",
+      "body": "Prioritise the immediate unpacking of critical sanitation and food preparation zones to maintain operational hygiene during your first twenty-four hours.",
+      "checklist": [
+        "Unpack box numbers designated for the kitchen kettle, mugs, tea, coffee, and basic cutlery onto the primary benchtop.",
+        "Assemble and test the refrigerator, ensuring it reaches operating temperature before stocking perishable food items.",
+        "Install hand soap, toilet paper holders, and fresh towels in the bathroom before unpacking secondary toiletries.",
+        "Wash all eating utensils and plates in hot soapy water before initial use to remove transit dust.",
+        "Break down empty cardboard boxes flat immediately after unpacking and bundle them with twine for recycling disposal."
+      ]
+    },
+    {
+      "heading": "Bedroom and Living Area Habitation",
+      "body": "Establish sleeping quarters and core living spaces to ensure comfort and physical recovery following the transit phase.",
+      "checklist": [
+        "Locate the hardware carton containing bed frame bolts and assemble the mattress support structure using a hex key.",
+        "Fit clean bed sheets, pillows, and doonas onto the mattress to prepare the primary sleeping area.",
+        "Unpack and mount essential lighting fixtures, plugging floor lamps into functioning wall outlets.",
+        "Connect the television, internet modem, and powerboards to the nearest dual-outlet wall plates.",
+        "Verify all internal apartment door latches and window locks operate smoothly without jamming."
+      ]
+    }
+  ],
+  "trackers": [
+    {
+      "heading": "Master Box Inventory Log",
+      "columns": [
+        "Box ID",
+        "Room",
+        "Contents Description",
+        "Fragile",
+        "Status"
+      ],
+      "rows": 15
+    },
+    {
+      "heading": "Room-by-Room Unpacking Schedule",
+      "columns": [
+        "Room",
+        "Target Date",
+        "Boxes Unpacked",
+        "Issues Found",
+        "Sign-off"
+      ],
+      "rows": 12
+    }
+  ],
+  "closing": "Keep this master inventory sheet accessible until every numbered box is fully unpacked and accounted for in your new Melbourne residence."
+}

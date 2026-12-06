@@ -1,0 +1,25 @@
+{
+  "alert": null,
+  "cooldown_until": null,
+  "failed_runs": 0,
+  "llm_calls": {
+    "count": 26,
+    "date": "2026-12-06"
+  },
+  "parked": {},
+  "quota_stops": 0,
+  "rejections": {
+    "tracker: kitchen pantry stock and grocery price comparison sheet for renters in Singapore": {
+      "reasons": [
+        "advice risk: Financial advice regarding grocery budgeting, unit pricing comparisons, and store selection.",
+        "The subtitle and introduction claim to track grocery prices 'across local estates' and compare hypermarkets (NTUC FairPrice, Sheng Siong, Giant) and minimarts, but the price comparison log tracker table has generic columns like 'Store A Pri",
+        "Checklist item 'Review Singapore Food Agency public portal listings to confirm no stored canned goods match active commercial food safety product recalls' under the audit section is a vague compliance suggestion rather than a concrete, phys",
+        "Checklist item 'Examine CASE-mandated unit pricing labels showing price per 100g on house-brand alternatives versus name-brand equivalents' references consumer association guidelines without providing a clear action on how the renter should",
+        "The product lacks explicit guidance or tracking fields for managing traditional provision shops or wet market dried goods vendors commonly found in HDB estates, despite promising a comprehensive comparison for renters."
+      ],
+      "salvage": "pending"
+    }
+  },
+  "salvage_of": {},
+  "topic_errors": {}
+}

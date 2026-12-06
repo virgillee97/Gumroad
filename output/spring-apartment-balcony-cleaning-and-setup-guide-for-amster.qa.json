@@ -2,19 +2,19 @@
   "status": "passed",
   "revised": true,
   "passed": true,
-  "overall": 4.6,
+  "overall": 4.2,
   "scores": {
     "specificity": 4,
-    "actionability": 5,
+    "actionability": 4,
     "accuracy_safety": 5,
-    "promise_delivered": 5,
+    "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "Item 'Pour warm water down the drain pipe only when nighttime temperatures stay above freezing to prevent ice blockages' in Drainage Maintenance is slightly overly cautious for standard spring conditions, but acceptable; however, 'Pour a bucket of warm water down the drain to flush out residual silt' is more standard.",
-    "The checklist generally lacks specific measurements, frequencies, or product specifications (e.g., exact proportions for soap mixtures or specific weight limits for Amsterdam balconies, which typically range around 200-250 kg/m2).",
-    "Item 'Verify that the total weight of wet soil, large planters, and wooden furniture respects standard Amsterdam apartment balcony load limits' is a bit vague without giving a typical safety guideline or referencing standard Dutch building codes/building age considerations for older Amsterdam canal houses."
+    "In the 'Final Spring Setup' section, the checklist item about checking building rules for windbreak screens is not a physical action task.",
+    "In the 'Planting and Greening' section, 'Set up an automatic drip irrigation system for daily watering' is overly complex and vague for a standard small balcony checklist without specifying water source or timer setup.",
+    "In the 'Drainage Maintenance' section, 'Test secondary runoff channels to confirm water escapes the edge' lacks specific guidance on how to perform this test."
   ],
   "first_pass": {
     "passed": false,
@@ -59,6 +59,35 @@
       "organic waste line points to the City of Amsterdam waste guide (separate organic collection is not citywide, per amsterdam.nl)",
       "removed made-up 'damp canal air' cause; trellis is freestanding (no drilling into the facade); drain lines made plain"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Bag the organic waste and put it in the right bin for your address, using the City of Amsterdam waste guide.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Keep heavy planters few and close to the wall, and ask your landlord or building manager before adding anything very heavy.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Before adding a windbreak screen, check your building's rules, and choose one that cannot blow loose.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Check that hooks, plant boxes and lights are firmly fixed, and report any loose railing to your landlord in writing.",
+        "type": "other",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
   }
 }

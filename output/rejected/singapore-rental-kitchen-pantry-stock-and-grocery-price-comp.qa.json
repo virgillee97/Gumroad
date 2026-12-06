@@ -1,0 +1,158 @@
+{
+  "product": {
+    "title": "Singapore Rental Kitchen Pantry Stock and Grocery Price Comparison Sheet",
+    "subtitle": "A practical checklist and manual logging system for HDB and condo renters to track inventory and compare supermarket unit prices across local estates.",
+    "intro": "Use this printable sheet to audit your current kitchen inventory and record itemized grocery prices across NTUC FairPrice, Sheng Siong, Giant, and neighbourhood minimarts in Singapore. Follow the physical tasks below to establish baseline stock levels, manage local climate storage risks, and calculate accurate per-unit costs before heading out to purchase dry goods.",
+    "sections": [
+      {
+        "heading": "Pantry Inventory Audit and Expiry Check",
+        "body": "Empty all dry goods from kitchen cabinets and storage racks onto the countertop. Inspect packaging integrity, measure remaining quantities by weight or volume, and group items by cooking category to prevent duplicate purchases.",
+        "checklist": [
+          "Pull every can, packet, and bottle out of kitchen cabinets and place them flat on the kitchen counter in daylight.",
+          "Check printed expiry dates on all dried noodles, rice bags, and canned goods, separating items expiring within thirty days into a front-row priority box.",
+          "Weigh opened bags of flour or grains on a digital scale and write the grams on masking tape.",
+          "Inspect all packaging for tears, pest entry points, or moisture damage, discarding compromised items immediately into the designated disposal bin.",
+          "Wipe interior cabinet shelves using a damp microfiber cloth with mild dish soap and allow surfaces to dry fully before restocking.",
+          "Review official sources to confirm no stored canned goods match active commercial food safety product recalls."
+        ]
+      },
+      {
+        "heading": "Staple Stock Baseline Setup",
+        "body": "Establish minimum reserve quantities for essential cooking components required for daily meal preparation in your rental kitchen, factoring in storage space limits.",
+        "checklist": [
+          "Count existing packets of Jasmine and basmati rice, recording the exact total weight in kilograms available in the pantry storage zone.",
+          "Place clear glass condiment bottles on a kitchen scale to record exact fluid levels of cooking oils, soy sauce, and sesame oil in grams.",
+          "Inspect stock levels of dried aromatics including garlic, shallots, and dried chillies, discarding any sprouted or soft bulbs.",
+          "Check sealed backups of salt, white pepper, and common spice powders, ensuring at least one unopened backup container remains for each essential seasoning.",
+          "Measure available vertical clearance inside food storage bins to confirm maximum allowable container heights for future bulk purchases."
+        ]
+      },
+      {
+        "heading": "Supermarket Price Benchmarking Protocol",
+        "body": "Record unit pricing metrics across different retail channels in your neighborhood to identify the most cost-effective sources for regular grocery replenishment, accounting for different packaging formats.",
+        "checklist": [
+          "List three nearby supermarket chains within walking distance or direct bus routes from your rental flat for systematic price comparison.",
+          "Calculate the exact unit price per 100 grams or per millilitre for high-consumption staples like cooking oil and rice to bypass promotional bundle illusions.",
+          "Examine unit pricing labels showing price per 100g on house-brand alternatives versus name-brand equivalents for staple goods like canned tuna and pasta.",
+          "Record explicit package weight conversions when comparing bulk hypermarket bundles against smaller neighbourhood wet market or minimart portions.",
+          "Check your lease or official sources regarding neighbourhood store discount days to factor into purchasing routines.",
+          "Verify current promotional end dates printed on shelf labels before recording comparative pricing figures into the physical tracking table."
+        ]
+      },
+      {
+        "heading": "Tropical Climate Storage and Pest Control",
+        "body": "Implement protective storage measures tailored to Singapore high humidity environments to prevent spoilage and pest infestations in dry goods.",
+        "checklist": [
+          "Transfer all opened flour, sugar, and oat packets from paper bags into airtight plastic containers featuring rubber silicone gaskets.",
+          "Drop food-safe silica gel packets inside every air-locked dry storage container to absorb trapped ambient humidity from tropical air.",
+          "Wipe down all dry storage shelves using a mixture of white vinegar and water to eliminate microscopic mold spores.",
+          "Inspect the base seals of all airtight canisters to ensure complete isolation against moisture penetration and pantry pests.",
+          "Affix sticky pest traps inside dark back corners of kitchen base cabinets to monitor for localized insect activity."
+        ]
+      },
+      {
+        "heading": "Grocery Shopping List Consolidation",
+        "body": "Compile verified inventory deficits and benchmarked store choices into a single finalized purchasing route to minimize spending during weekly trips.",
+        "checklist": [
+          "Subtract recorded pantry stock minimum levels from current physical counts to generate an accurate deficit shopping quantity list.",
+          "Assign specific store names including NTUC FairPrice, Sheng Siong, and Giant next to each required item based on lowest unit cost records.",
+          "Group required grocery items by supermarket section categories such as fresh produce, dry goods, and canned products.",
+          "Record maximum budget limits alongside each item category to maintain strict spending control during physical store visits.",
+          "Transfer the finalized shopping list onto a physical notepad or mobile device designated exclusively for the upcoming marketing trip."
+        ]
+      }
+    ],
+    "trackers": [
+      {
+        "heading": "Pantry Stock Inventory Tracker",
+        "columns": [
+          "Item Name",
+          "Category",
+          "Current Qty",
+          "Min Level",
+          "Location",
+          "Restock Status"
+        ],
+        "rows": 15
+      },
+      {
+        "heading": "Grocery Price Comparison Log",
+        "columns": [
+          "Item Name",
+          "Pack Size",
+          "Store A Price",
+          "Store B Price",
+          "Unit Cost",
+          "Best Value"
+        ],
+        "rows": 15
+      }
+    ],
+    "closing": "Keep this printed sheet clipped to your refrigerator or stored inside the main pantry door for rapid reference during weekly meal planning and grocery runs."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "advice risk: Financial advice regarding grocery budgeting, unit pricing comparisons, and store selection.",
+    "The subtitle and introduction claim to track grocery prices 'across local estates' and compare hypermarkets (NTUC FairPrice, Sheng Siong, Giant) and minimarts, but the price comparison log tracker table has generic columns like 'Store A Price' and 'Store B Price' instead of actual named local store columns or specific Singapore estate retail contexts.",
+    "Checklist item 'Review Singapore Food Agency public portal listings to confirm no stored canned goods match active commercial food safety product recalls' under the audit section is a vague compliance suggestion rather than a concrete, physical task suitable for a printed checklist.",
+    "Checklist item 'Examine CASE-mandated unit pricing labels showing price per 100g on house-brand alternatives versus name-brand equivalents' references consumer association guidelines without providing a clear action on how the renter should calculate or log this value in the sheet.",
+    "The product lacks explicit guidance or tracking fields for managing traditional provision shops or wet market dried goods vendors commonly found in HDB estates, despite promising a comprehensive comparison for renters.",
+    "The grocery price comparison log tracker only provides 15 generic rows without pre-populated staple items relevant to Singaporean rental living (e.g., local rice brands, condensed milk, cooking oil variants like palm or peanut oil)."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.2,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [
+      "item over 25 words [Pantry Inventory Audit and Expiry Check]: Weigh opened bags of flour, sugar, and grains using a digital kitchen scale and note down the estimated remaining grams on masking tape affixed to the container."
+    ],
+    "judge_problems": [
+      "The subtitle and introduction promise a supermarket price comparison across specific local entities like NTUC FairPrice, Sheng Siong, Giant, and neighbourhood minimarts, but the product lacks practical guidance on how to handle price tracking across different packaging sizes unique to Singapore hypermarkets (e.g., FairPrice housebrands vs. pasar wet market items).",
+      "Checklist item 'Verify remaining volumes of cooking oils, soy sauce, and sesame oil by lifting bottles to gauge fluid levels against a light source' is imprecise and lacks a reliable quantitative standard for physical logging.",
+      "Checklist item 'Examine price tags on house-brand alternatives versus name-brand equivalents for staple goods like canned tuna and pasta' does not prompt the user to factor in SG-specific unit pricing labels (price per 100g) mandated by CASE, which is essential for accurate price comparison in Singapore.",
+      "The trackers use generic column headers ('Store A Price', 'Store B Price') instead of prompting the user to write down the actual names of the local chains mentioned in the prompt (e.g., FairPrice, Sheng Siong, Giant).",
+      "The guide fails to mention checking for SFA (Singapore Food Agency) food safety recalls or proper storage guidelines suited for Singapore's tropical humid climate, which is a critical consideration for dry goods storage and pantry audits in HDB flats prone to humidity and pests."
+    ]
+  },
+  "sensitive": false,
+  "audit": {
+    "passed": false,
+    "claims": [
+      {
+        "text": "Review official sources to confirm no stored canned goods match active commercial food safety product recalls.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Check your lease or official sources regarding neighbourhood store discount days to factor into purchasing routines.",
+        "type": "other",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [
+      "advice risk: Financial advice regarding grocery budgeting, unit pricing comparisons, and store selection."
+    ],
+    "version": 2,
+    "revised": true,
+    "first_problems": [
+      "law claim: Examine CASE-mandated unit pricing labels showing price per 100g on house-brand alternatives versus name-brand equivalents for staple goods like canned tuna and pasta."
+    ]
+  }
+}

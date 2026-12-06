@@ -71,3 +71,13 @@
 - AUDIT PASSED | sydney-move-box-inventory-and-unpacking-tracker
 - first-draft score this run 3.6, previous runs 3.57; 7 lessons refreshed
 - 3 products ready, 0 rejected, 0 errors, 5 topics were pending, 5/50 made today, 4 waiting for review
+
+## 2026-12-06
+- REJECTED 4.2 | advice risk: Financial advice regarding grocery budgeting, unit pricing comparisons, and store selection.; The subtitle and introduction claim to track grocery prices 'across local estates' and compare hypermarkets (NTUC FairPrice, Sheng Siong, Giant) and minimarts, but the price comparison log tracker table has generic columns like 'Store A Price' and 'Store B Price' instead of actual named local store columns or specific Singapore estate retail contexts.; Checklist item 'Review Singapore Food Agency public portal listings to confirm no stored canned goods match active commercial food safety product recalls' under the audit section is a vague compliance suggestion rather than a concrete, physical task suitable for a printed checklist. | tracker: kitchen pantry stock and grocery price comparison sheet for renters in Singapore
+- PASSED 4.4 | Dubai Apartment Summer Cooling and Window Shade Setup Guide (dubai-apartment-summer-cooling-and-window-shade-setup-guide.pdf) | summer cooling and window shade setup checklist for an apartment in Dubai, UAE | pipeline-ready
+- PASSED 4.2 | Melbourne Apartment Move: Box Inventory and Unpacking Schedule (melbourne-apartment-move-box-inventory-and-unpacking-schedul.pdf) | tracker: moving box inventory and room-by-room unpacking schedule for an apartment move in Melbourne, Australia | pipeline-ready
+- AUDIT PASSED | edinburgh-flat-cleaning-supply-inventory-and-weekly-chore-sc
+- AUDIT PASSED | spring-apartment-balcony-cleaning-and-setup-guide-for-amster
+- first-draft score this run 3.87, previous runs 3.41; 8 lessons refreshed
+- 2 products ready, 1 rejected, 0 errors, 10 topics were pending, 7/50 made today, 4 waiting for review
+- health: 26 LLM calls today, 1 rejected topics queued for a second chance

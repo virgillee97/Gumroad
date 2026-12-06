@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The checklist item 'Affix two sticky labels to opposite sides of every double-walled cardboard box' assumes double-walled boxes are used; it should be generalized to any packing carton.",
+    "The instruction 'Check official body corporate guidelines and building management notices for designated lift padding requirements' is vague on when to book, failing to specify a timeframe (e.g., 48 hours prior).",
+    "The item 'Wash all eating utensils and plates in hot soapy water' lacks a specific rinsing or drying sub-step typical of rigorous kitchen setups.",
+    "The item 'Verify all internal apartment door latches and window locks operate smoothly' is a property inspection task rather than a box inventory or unpacking task, straying from the core product scope.",
+    "The tracker section defines a 'Master Box Inventory Log' with a static row count (15 rows) rather than advising the user to scale rows to their total box count."
+  ],
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Check official body corporate guidelines and building management notices for designated lift padding requirements and loading dock clearance times.",
+        "type": "government_process",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "made": "2026-12-06",
+  "topic": "tracker: moving box inventory and room-by-room unpacking schedule for an apartment move in Melbourne, Australia"
+}

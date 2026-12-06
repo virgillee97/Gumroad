@@ -198,5 +198,49 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "items": [
+   {
+    "topic": "tracker: kitchen pantry stock and grocery price comparison sheet for renters in Singapore",
+    "status": "rejected",
+    "first": 3.2,
+    "final": 4.2,
+    "problems": [
+     "item over 25 words [Pantry Inventory Audit and Expiry Check]: Weigh opened bags of flour, sugar, and grains using a digital kitchen scale and note down the estimated remaining grams on masking tape affixed to the container.",
+     "The subtitle and introduction promise a supermarket price comparison across specific local entities like NTUC FairPrice, Sheng Siong, Giant, and neighbourhood minimarts, but the product lacks practical guidance on how to handle price tracking across different packaging sizes unique to Singapore hypermarkets (e.g., FairPrice housebrands vs. pasar wet market items).",
+     "Checklist item 'Verify remaining volumes of cooking oils, soy sauce, and sesame oil by lifting bottles to gauge fluid levels against a light source' is imprecise and lacks a reliable quantitative standard for physical logging.",
+     "Checklist item 'Examine price tags on house-brand alternatives versus name-brand equivalents for staple goods like canned tuna and pasta' does not prompt the user to factor in SG-specific unit pricing labels (price per 100g) mandated by CASE, which is essential for accurate price comparison in Singapore.",
+     "The trackers use generic column headers ('Store A Price', 'Store B Price') instead of prompting the user to write down the actual names of the local chains mentioned in the prompt (e.g., FairPrice, Sheng Siong, Giant).",
+     "The guide fails to mention checking for SFA (Singapore Food Agency) food safety recalls or proper storage guidelines suited for Singapore's tropical humid climate, which is a critical consideration for dry goods storage and pantry audits in HDB flats prone to humidity and pests."
+    ]
+   },
+   {
+    "topic": "summer cooling and window shade setup checklist for an apartment in Dubai, UAE",
+    "status": "passed",
+    "first": 4.2,
+    "final": 4.4,
+    "problems": [
+     "item over 25 words [AC Maintenance and Airflow Optimization]: Set the central thermostat to a continuous cooling mode between 22 and 24 degrees Celsius with the fan setting on auto to balance humidity and temperature.",
+     "The instruction to check building management guidelines regarding exterior shading materials is a passive recommendation rather than a direct physical action step.",
+     "Adjusting curtain pleats daily at 10:00 AM is a repetitive household chore rather than a technical setup task appropriate for a product installation guide.",
+     "The instruction to consult property management regarding central chiller maintenance schedules if rooms fail to cool is a reactive customer service complaint rather than a direct user setup task."
+    ]
+   },
+   {
+    "topic": "tracker: moving box inventory and room-by-room unpacking schedule for an apartment move in Melbourne, Australia",
+    "status": "passed",
+    "first": 4.2,
+    "final": 4.2,
+    "problems": [
+     "The checklist item 'Affix two sticky labels to opposite sides of every double-walled cardboard box' assumes double-walled boxes are used; it should be generalized to any packing carton.",
+     "The instruction 'Check official body corporate guidelines and building management notices for designated lift padding requirements' is vague on when to book, failing to specify a timeframe (e.g., 48 hours prior).",
+     "The item 'Wash all eating utensils and plates in hot soapy water' lacks a specific rinsing or drying sub-step typical of rigorous kitchen setups.",
+     "The item 'Verify all internal apartment door latches and window locks operate smoothly' is a property inspection task rather than a box inventory or unpacking task, straying from the core product scope.",
+     "The tracker section defines a 'Master Box Inventory Log' with a static row count (15 rows) rather than advising the user to scale rows to their total box count."
+    ]
+   }
+  ]
  }
 ]

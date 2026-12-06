@@ -1,0 +1,68 @@
+{
+  "title": "Dubai Apartment Summer Cooling and Window Shade Setup Guide",
+  "subtitle": "Practical installation and operational checklist for extreme heat management",
+  "intro": "This guide provides step-by-step physical tasks to optimize window shading, airflow, and cooling efficiency in a Dubai apartment during extreme summer temperatures. Execute these measures to reduce solar heat gain and maintain indoor thermal comfort.",
+  "sections": [
+    {
+      "heading": "External Solar Shading and Film Installation",
+      "body": "Block solar radiation before it penetrates the glass envelope by applying high-performance window films and exterior barriers.",
+      "checklist": [
+        "Clean all exterior-facing window glass thoroughly using a non-abrasive glass cleaner and microfiber cloth to ensure proper film adhesion.",
+        "Measure the inner pane dimensions of each living room and bedroom window, cutting solar control window film with a 2-millimeter clearance from the frame edges.",
+        "Apply a high-performance spectrally selective window film with a Total Solar Transmitted energy rating below 40 percent to south- and west-facing glass.",
+        "Squeegee out all air bubbles and moisture from beneath the film surface starting from the center and working outward to the perimeter edges.",
+        "Inspect the applied film after 48 hours of curing time and press down any lifting corners using a plastic edge tool.",
+        "Obtain written building management approval for exterior shading materials and color schemes before mounting any balcony sunscreens."
+      ]
+    },
+    {
+      "heading": "Interior Thermal Blackout and Reflection Setup",
+      "body": "Install dense interior window treatments to trap radiant heat between the glass and the living space.",
+      "checklist": [
+        "Mount heavy-duty ceiling-track brackets into concrete lintels above all direct-sun windows using 6-millimeter masonry anchors and expansion plugs.",
+        "Hang triple-pass thermal blackout curtains that extend at least 10 centimeters past the window frame on all sides to seal out lateral light leaks.",
+        "Attach reflective aluminum-backed roller blinds inside the window recess, ensuring the reflective side faces outward toward the glass.",
+        "Install magnetic closure strips along the vertical edges of blackout shades to prevent hot air drafting around the fabric seams.",
+        "Test the retraction mechanism of all roller blinds and lubricate metal side tracks with a silicone-based spray if friction occurs.",
+        "Pull all blackout curtains completely closed across every sun-exposed window frame prior to 10:00 AM daily."
+      ]
+    },
+    {
+      "heading": "AC Maintenance and Airflow Optimization",
+      "body": "Maintain central air conditioning units and ceiling fans to maximize cooling distribution and prevent mechanical strain.",
+      "checklist": [
+        "Remove and vacuum return air grilles in the hallway and bedrooms using a brush attachment to clear dust accumulation.",
+        "Extract washable mesh air filters from the indoor fan coil unit, wash them with warm water and mild detergent, and dry completely before reinstallation.",
+        "Inspect the condensate drain line outlet on the balcony to ensure unobstructed water flow and prevent overflow backups into the ceiling cavity.",
+        "Set thermostat to 23 degrees Celsius on continuous cool with fan on auto.",
+        "Reverse the direction of ceiling fans to rotate counterclockwise at medium speed to create a direct downward cooling wind chill effect.",
+        "Verify that all bedroom and bathroom exhaust fans vent freely to the exterior shaft to expel trapped ambient humidity."
+      ]
+    },
+    {
+      "heading": "Balcony and Glazing Thermal Sealing",
+      "body": "Seal gaps around windows and doors to prevent conditioned indoor air from escaping and hot ambient air from infiltrating.",
+      "checklist": [
+        "Inspect rubber perimeter gaskets on all sliding balcony doors for cracking, shrinkage, or compression loss.",
+        "Apply self-adhesive EPDM rubber weatherstripping tape along the rebate of entry doors and balcony thresholds where light or air passes through.",
+        "Apply a continuous bead of exterior-grade neutral-cure silicone sealant along hairline gaps between aluminum window frames and concrete masonry.",
+        "Install draft stoppers along the bottom gap of the main apartment entrance door to block corridor heat transfer.",
+        "Check balcony sliding door latch alignment and tighten adjustment screws to ensure a complete airtight compression seal when locked.",
+        "Test the perimeter seal integrity by running an incense stick along closed window frames during high wind conditions to detect air infiltration."
+      ]
+    },
+    {
+      "heading": "Internal Heat Load Management",
+      "body": "Reduce internal heat generation from electrical appliances and lighting fixtures to lessen the thermal load on the cooling system.",
+      "checklist": [
+        "Replace all incandescent and halogen bulbs with cool-running integrated LED fixtures to minimize localized heat emissions.",
+        "Unplug high-wattage kitchen appliances such as air fryers, toasters, and coffee makers when not in active use.",
+        "Run major heat-producing appliances like washing machines and dishwashers exclusively after 9:00 PM when ambient outdoor temperatures drop.",
+        "Pull freestanding floor fans into narrow corridors to force stagnant hot air out of utility rooms and toward return air grilles.",
+        "Cover large electronic displays and television sets with breathable cotton dust covers when powered off during peak daylight hours.",
+        "Log daily room temperatures and submit a formal maintenance request to building management for chilled water pipe balancing if living spaces exceed 26 degrees Celsius."
+      ]
+    }
+  ],
+  "closing": "Maintain this cooling and shading configuration throughout the summer months. Periodically inspect window seals, clean air filters bi-weekly, and adjust internal shading schedules to match changing solar angles."
+}

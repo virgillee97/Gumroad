@@ -2,21 +2,20 @@
   "status": "passed",
   "revised": true,
   "passed": true,
-  "overall": 4.2,
+  "overall": 4.0,
   "scores": {
     "specificity": 4,
     "actionability": 4,
     "accuracy_safety": 5,
     "promise_delivered": 4,
-    "depth_uniqueness": 4
+    "depth_uniqueness": 3
   },
   "rule_problems": [],
   "judge_problems": [
-    "The subtitle says 'supply inventory and weekly chore tracker for your flat', but lacks specific tracking mechanisms or formulas inside the checklist text itself.",
-    "Item 'Purchase multi-surface antibacterial spray' is somewhat generic; specify formulation suitable for specific Scottish countertop materials if applicable.",
-    "Checklist item 'Acquire heavy-duty scouring pads and thick rubber gloves' is a shopping item, not an action task.",
-    "The deep cleaning section mentions descaling the kettle, but lacks frequency parameters (e.g., 'every two weeks') given Edinburgh's extremely hard water.",
-    "The trackers have a fixed row count of 15, which might constrain users depending on flat size."
+    "The checklist includes advice-style items that are not pure actionable tasks, such as 'Select bio or non-bio laundry detergent and stain remover.'",
+    "Several items mix decision-making into the task instead of stating a direct instruction, such as 'Purchase multi-surface antibacterial spray for daily counter wipe-downs.'",
+    "The depth is somewhat generic and could apply to any apartment globally, missing any specific nuances related to Edinburgh properties (such as handling high mineral water hardness or managing Victorian stone dust/ventilation challenges).",
+    "The trackers use arbitrary row counts (15 rows) rather than matching the specific number of checklist inventory items and weekly chores generated in the sections."
   ],
   "first_pass": {
     "passed": false,
@@ -52,6 +51,14 @@
     "changes": [
       "removed three claims that Edinburgh has hard water (Scottish Water data class the Edinburgh-area supply zones as soft)"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
   }
 }
