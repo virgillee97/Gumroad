@@ -273,6 +273,591 @@
    "heart"
   ],
   [
+   "beef",
+   "牛肉",
+   "niúròu",
+   "我喜欢牛肉。",
+   "Wǒ xǐhuan niúròu.",
+   "I like beef.",
+   "heart"
+  ],
+  [
+   "pork",
+   "猪肉",
+   "zhūròu",
+   "猪肉很新鲜。",
+   "Zhūròu hěn xīnxiān.",
+   "The pork is very fresh.",
+   "heart"
+  ],
+  [
+   "shrimp",
+   "虾",
+   "xiā",
+   "我想吃虾。",
+   "Wǒ xiǎng chī xiā.",
+   "I want to eat shrimp.",
+   "heart"
+  ],
+  [
+   "sausage",
+   "香肠",
+   "xiāngcháng",
+   "我喜欢香肠。",
+   "Wǒ xǐhuan xiāngcháng.",
+   "I like sausage.",
+   "heart"
+  ],
+  [
+   "cheese",
+   "奶酪",
+   "nǎilào",
+   "奶酪在冰箱里。",
+   "Nǎilào zài bīngxiāng lǐ.",
+   "The cheese is in the refrigerator.",
+   "star"
+  ],
+  [
+   "butter",
+   "黄油",
+   "huángyóu",
+   "我想要一点黄油。",
+   "Wǒ xiǎng yào yīdiǎn huángyóu.",
+   "I would like a little butter.",
+   "star"
+  ],
+  [
+   "yogurt",
+   "酸奶",
+   "suānnǎi",
+   "我喝酸奶。",
+   "Wǒ hē suānnǎi.",
+   "I drink yogurt.",
+   "drop"
+  ],
+  [
+   "flour",
+   "面粉",
+   "miànfěn",
+   "我需要面粉。",
+   "Wǒ xūyào miànfěn.",
+   "I need flour.",
+   "box"
+  ],
+  [
+   "oil",
+   "油",
+   "yóu",
+   "我需要一点油。",
+   "Wǒ xūyào yīdiǎn yóu.",
+   "I need a little oil.",
+   "drop"
+  ],
+  [
+   "vinegar",
+   "醋",
+   "cù",
+   "桌子上有醋。",
+   "Zhuōzi shàng yǒu cù.",
+   "There is vinegar on the table.",
+   "drop"
+  ],
+  [
+   "soy sauce",
+   "酱油",
+   "jiàngyóu",
+   "我想要酱油。",
+   "Wǒ xiǎng yào jiàngyóu.",
+   "I would like soy sauce.",
+   "drop"
+  ],
+  [
+   "pepper",
+   "胡椒",
+   "hújiāo",
+   "这是黑胡椒。",
+   "Zhè shì hēi hújiāo.",
+   "This is black pepper.",
+   "star"
+  ],
+  [
+   "garlic",
+   "大蒜",
+   "dàsuàn",
+   "我需要大蒜。",
+   "Wǒ xūyào dàsuàn.",
+   "I need garlic.",
+   "leaf"
+  ],
+  [
+   "onion",
+   "洋葱",
+   "yángcōng",
+   "我需要一个洋葱。",
+   "Wǒ xūyào yī gè yángcōng.",
+   "I need an onion.",
+   "leaf"
+  ],
+  [
+   "ginger",
+   "姜",
+   "jiāng",
+   "我需要一块姜。",
+   "Wǒ xūyào yī kuài jiāng.",
+   "I need a piece of ginger.",
+   "leaf"
+  ],
+  [
+   "carrot",
+   "胡萝卜",
+   "húluóbo",
+   "我喜欢胡萝卜。",
+   "Wǒ xǐhuan húluóbo.",
+   "I like carrots.",
+   "leaf"
+  ],
+  [
+   "cucumber",
+   "黄瓜",
+   "huángguā",
+   "我想吃黄瓜。",
+   "Wǒ xiǎng chī huángguā.",
+   "I want to eat cucumber.",
+   "leaf"
+  ],
+  [
+   "cabbage",
+   "白菜",
+   "báicài",
+   "白菜很便宜。",
+   "Báicài hěn piányi.",
+   "Cabbage is cheap.",
+   "leaf"
+  ],
+  [
+   "spinach",
+   "菠菜",
+   "bōcài",
+   "我喜欢菠菜。",
+   "Wǒ xǐhuan bōcài.",
+   "I like spinach.",
+   "leaf"
+  ],
+  [
+   "corn",
+   "玉米",
+   "yùmǐ",
+   "我想吃玉米。",
+   "Wǒ xiǎng chī yùmǐ.",
+   "I want to eat corn.",
+   "leaf"
+  ],
+  [
+   "mushroom",
+   "蘑菇",
+   "mógu",
+   "我喜欢蘑菇。",
+   "Wǒ xǐhuan mógu.",
+   "I like mushrooms.",
+   "leaf"
+  ],
+  [
+   "pumpkin",
+   "南瓜",
+   "nánguā",
+   "南瓜很大。",
+   "Nánguā hěn dà.",
+   "The pumpkin is big.",
+   "leaf"
+  ],
+  [
+   "eggplant",
+   "茄子",
+   "qiézi",
+   "我不喜欢茄子。",
+   "Wǒ bù xǐhuan qiézi.",
+   "I do not like eggplant.",
+   "leaf"
+  ],
+  [
+   "bean",
+   "豆子",
+   "dòuzi",
+   "我喜欢豆子。",
+   "Wǒ xǐhuan dòuzi.",
+   "I like beans.",
+   "leaf"
+  ],
+  [
+   "peanut",
+   "花生",
+   "huāshēng",
+   "我想吃花生。",
+   "Wǒ xiǎng chī huāshēng.",
+   "I want to eat peanuts.",
+   "star"
+  ],
+  [
+   "tofu",
+   "豆腐",
+   "dòufu",
+   "我喜欢豆腐。",
+   "Wǒ xǐhuan dòufu.",
+   "I like tofu.",
+   "heart"
+  ],
+  [
+   "strawberry",
+   "草莓",
+   "cǎoméi",
+   "草莓很甜。",
+   "Cǎoméi hěn tián.",
+   "Strawberries are very sweet.",
+   "heart"
+  ],
+  [
+   "grape",
+   "葡萄",
+   "pútao",
+   "我想吃葡萄。",
+   "Wǒ xiǎng chī pútao.",
+   "I want to eat grapes.",
+   "leaf"
+  ],
+  [
+   "watermelon",
+   "西瓜",
+   "xīguā",
+   "西瓜很大。",
+   "Xīguā hěn dà.",
+   "The watermelon is big.",
+   "leaf"
+  ],
+  [
+   "pear",
+   "梨",
+   "lí",
+   "我想吃梨。",
+   "Wǒ xiǎng chī lí.",
+   "I want to eat a pear.",
+   "leaf"
+  ],
+  [
+   "peach",
+   "桃子",
+   "táozi",
+   "桃子很甜。",
+   "Táozi hěn tián.",
+   "The peach is very sweet.",
+   "leaf"
+  ],
+  [
+   "lemon",
+   "柠檬",
+   "níngméng",
+   "我想要一个柠檬。",
+   "Wǒ xiǎng yào yī gè níngméng.",
+   "I would like a lemon.",
+   "sparkle"
+  ],
+  [
+   "mango",
+   "芒果",
+   "mángguǒ",
+   "我喜欢芒果。",
+   "Wǒ xǐhuan mángguǒ.",
+   "I like mango.",
+   "leaf"
+  ],
+  [
+   "pineapple",
+   "菠萝",
+   "bōluó",
+   "菠萝很甜。",
+   "Bōluó hěn tián.",
+   "Pineapple is very sweet.",
+   "leaf"
+  ],
+  [
+   "cherry",
+   "樱桃",
+   "yīngtáo",
+   "我想吃樱桃。",
+   "Wǒ xiǎng chī yīngtáo.",
+   "I want to eat cherries.",
+   "leaf"
+  ],
+  [
+   "soy milk",
+   "豆浆",
+   "dòujiāng",
+   "我早上喝豆浆。",
+   "Wǒ zǎoshang hē dòujiāng.",
+   "I drink soy milk in the morning.",
+   "drop"
+  ],
+  [
+   "ice cream",
+   "冰淇淋",
+   "bīngqílín",
+   "我想吃冰淇淋。",
+   "Wǒ xiǎng chī bīngqílín.",
+   "I want to eat ice cream.",
+   "snowflake"
+  ],
+  [
+   "candy",
+   "糖果",
+   "tángguǒ",
+   "我喜欢糖果。",
+   "Wǒ xǐhuan tángguǒ.",
+   "I like candy.",
+   "star"
+  ],
+  [
+   "chocolate",
+   "巧克力",
+   "qiǎokèlì",
+   "我喜欢巧克力。",
+   "Wǒ xǐhuan qiǎokèlì.",
+   "I like chocolate.",
+   "heart"
+  ],
+  [
+   "dumpling",
+   "饺子",
+   "jiǎozi",
+   "我想吃饺子。",
+   "Wǒ xiǎng chī jiǎozi.",
+   "I want to eat dumplings.",
+   "heart"
+  ],
+  [
+   "steamed bun",
+   "包子",
+   "bāozi",
+   "我想吃包子。",
+   "Wǒ xiǎng chī bāozi.",
+   "I want to eat steamed buns.",
+   "heart"
+  ],
+  [
+   "fried rice",
+   "炒饭",
+   "chǎofàn",
+   "我想吃炒饭。",
+   "Wǒ xiǎng chī chǎofàn.",
+   "I want to eat fried rice.",
+   "flame"
+  ],
+  [
+   "sandwich",
+   "三明治",
+   "sānmíngzhì",
+   "我想吃三明治。",
+   "Wǒ xiǎng chī sānmíngzhì.",
+   "I want to eat a sandwich.",
+   "heart"
+  ],
+  [
+   "salad",
+   "沙拉",
+   "shālā",
+   "我想吃沙拉。",
+   "Wǒ xiǎng chī shālā.",
+   "I want to eat salad.",
+   "leaf"
+  ],
+  [
+   "porridge",
+   "粥",
+   "zhōu",
+   "我早上喝粥。",
+   "Wǒ zǎoshang hē zhōu.",
+   "I eat porridge in the morning.",
+   "heart"
+  ],
+  [
+   "frying pan",
+   "平底锅",
+   "píngdǐguō",
+   "平底锅在炉子上。",
+   "Píngdǐguō zài lúzi shàng.",
+   "The frying pan is on the stove.",
+   "flame"
+  ],
+  [
+   "kettle",
+   "水壶",
+   "shuǐhú",
+   "水壶在桌子上。",
+   "Shuǐhú zài zhuōzi shàng.",
+   "The kettle is on the table.",
+   "drop"
+  ],
+  [
+   "cutting board",
+   "菜板",
+   "càibǎn",
+   "菜板在水槽旁边。",
+   "Càibǎn zài shuǐcáo pángbiān.",
+   "The cutting board is next to the sink.",
+   "box"
+  ],
+  [
+   "rice cooker",
+   "电饭锅",
+   "diànfànguō",
+   "电饭锅是新的。",
+   "Diànfànguō shì xīn de.",
+   "The rice cooker is new.",
+   "bolt"
+  ],
+  [
+   "glass",
+   "玻璃杯",
+   "bōlibēi",
+   "玻璃杯在桌子上。",
+   "Bōlibēi zài zhuōzi shàng.",
+   "The glass is on the table.",
+   "drop"
+  ],
+  [
+   "napkin",
+   "餐巾纸",
+   "cānjīnzhǐ",
+   "我需要餐巾纸。",
+   "Wǒ xūyào cānjīnzhǐ.",
+   "I need napkins.",
+   "clipboard"
+  ],
+  [
+   "bottle",
+   "瓶子",
+   "píngzi",
+   "瓶子是空的。",
+   "Píngzi shì kōng de.",
+   "The bottle is empty.",
+   "drop"
+  ],
+  [
+   "tray",
+   "托盘",
+   "tuōpán",
+   "托盘上有两个杯子。",
+   "Tuōpán shàng yǒu liǎng gè bēizi.",
+   "There are two cups on the tray.",
+   "box"
+  ],
+  [
+   "stove",
+   "炉子",
+   "lúzi",
+   "炉子在厨房里。",
+   "Lúzi zài chúfáng lǐ.",
+   "The stove is in the kitchen.",
+   "flame"
+  ],
+  [
+   "dishwasher",
+   "洗碗机",
+   "xǐwǎnjī",
+   "洗碗机是新的。",
+   "Xǐwǎnjī shì xīn de.",
+   "The dishwasher is new.",
+   "bolt"
+  ],
+  [
+   "sponge",
+   "海绵",
+   "hǎimián",
+   "我需要一块海绵。",
+   "Wǒ xūyào yī kuài hǎimián.",
+   "I need a sponge.",
+   "sparkle"
+  ],
+  [
+   "apron",
+   "围裙",
+   "wéiqún",
+   "这是我的围裙。",
+   "Zhè shì wǒ de wéiqún.",
+   "This is my apron.",
+   "clipboard"
+  ],
+  [
+   "to cook",
+   "做饭",
+   "zuòfàn",
+   "我喜欢做饭。",
+   "Wǒ xǐhuan zuòfàn.",
+   "I like to cook.",
+   "flame"
+  ],
+  [
+   "to eat",
+   "吃",
+   "chī",
+   "我想吃米饭。",
+   "Wǒ xiǎng chī mǐfàn.",
+   "I want to eat rice.",
+   "heart"
+  ],
+  [
+   "to drink",
+   "喝",
+   "hē",
+   "我想喝茶。",
+   "Wǒ xiǎng hē chá.",
+   "I want to drink tea.",
+   "drop"
+  ],
+  [
+   "to bake",
+   "烤",
+   "kǎo",
+   "我在烤面包。",
+   "Wǒ zài kǎo miànbāo.",
+   "I am baking bread.",
+   "flame"
+  ],
+  [
+   "sweet",
+   "甜",
+   "tián",
+   "这个苹果很甜。",
+   "Zhège píngguǒ hěn tián.",
+   "This apple is very sweet.",
+   "star"
+  ],
+  [
+   "bitter",
+   "苦",
+   "kǔ",
+   "这个茶很苦。",
+   "Zhège chá hěn kǔ.",
+   "This tea is very bitter.",
+   "star"
+  ],
+  [
+   "salty",
+   "咸",
+   "xián",
+   "这个汤很咸。",
+   "Zhège tāng hěn xián.",
+   "This soup is very salty.",
+   "star"
+  ],
+  [
+   "fresh",
+   "新鲜",
+   "xīnxiān",
+   "这条鱼很新鲜。",
+   "Zhè tiáo yú hěn xīnxiān.",
+   "This fish is very fresh.",
+   "sparkle"
+  ],
+  [
    "orange",
    "橙子",
    "chéngzi",
@@ -288,6 +873,105 @@
    "土豆很便宜。",
    "Tǔdòu hěn piányi.",
    "Potatoes are cheap.",
+   "leaf"
+  ],
+  [
+   "tomato",
+   "西红柿",
+   "xīhóngshì",
+   "我喜欢西红柿。",
+   "Wǒ xǐhuan xīhóngshì.",
+   "I like tomatoes.",
+   "leaf"
+  ],
+  [
+   "juice",
+   "果汁",
+   "guǒzhī",
+   "我想喝果汁。",
+   "Wǒ xiǎng hē guǒzhī.",
+   "I want to drink juice.",
+   "drop"
+  ],
+  [
+   "thirsty",
+   "渴",
+   "kě",
+   "我现在很渴。",
+   "Wǒ xiànzài hěn kě.",
+   "I am very thirsty now.",
+   "drop"
+  ],
+  [
+   "snack",
+   "零食",
+   "língshí",
+   "我想吃零食。",
+   "Wǒ xiǎng chī língshí.",
+   "I want to eat snacks.",
+   "star"
+  ],
+  [
+   "menu",
+   "菜单",
+   "càidān",
+   "请给我菜单。",
+   "Qǐng gěi wǒ càidān.",
+   "Please give me the menu.",
+   "clipboard"
+  ],
+  [
+   "honey",
+   "蜂蜜",
+   "fēngmì",
+   "我想要蜂蜜。",
+   "Wǒ xiǎng yào fēngmì.",
+   "I would like honey.",
+   "star"
+  ],
+  [
+   "jam",
+   "果酱",
+   "guǒjiàng",
+   "我想要果酱。",
+   "Wǒ xiǎng yào guǒjiàng.",
+   "I would like jam.",
+   "star"
+  ],
+  [
+   "lettuce",
+   "生菜",
+   "shēngcài",
+   "我想吃生菜。",
+   "Wǒ xiǎng chī shēngcài.",
+   "I want to eat lettuce.",
+   "leaf"
+  ],
+  [
+   "radish",
+   "萝卜",
+   "luóbo",
+   "我不喜欢萝卜。",
+   "Wǒ bù xǐhuan luóbo.",
+   "I do not like radishes.",
+   "leaf"
+  ],
+  [
+   "sesame",
+   "芝麻",
+   "zhīma",
+   "我喜欢芝麻。",
+   "Wǒ xǐhuan zhīma.",
+   "I like sesame.",
+   "star"
+  ],
+  [
+   "grapefruit",
+   "柚子",
+   "yòuzi",
+   "我想吃柚子。",
+   "Wǒ xiǎng chī yòuzi.",
+   "I want to eat grapefruit.",
    "leaf"
   ]
  ],

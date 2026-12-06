@@ -143,6 +143,24 @@ def check_card(card: tuple) -> list:
 # RULE (owner, 2026-12-06): keep only cards Google Translate agrees with. A card Google
 # disagrees with is never accepted by hand; it is regenerated: the first ALTERNATES variant
 # Google agrees with replaces it, then RESERVE cards fill any gap.
+MIN_CARDS = 100   # owner's rule (2026-12-06): every theme has at least 100 cards
+
+
+def pack_problems(cards) -> list:
+    """Reasons a checked pack may not be built: too few cards or repeated words."""
+    out = []
+    if len(cards) < MIN_CARDS:
+        out.append(f"only {len(cards)} cards agree with Google; at least {MIN_CARDS} needed")
+    for i, field in ((0, "English"), (1, "Chinese")):
+        seen, dups = set(), set()
+        for c in cards:
+            key = c[i].strip().lower()
+            (dups if key in seen else seen).add(key)
+        if dups:
+            out.append(f"repeated {field} words: {', '.join(sorted(dups))}")
+    return out
+
+
 def verify(slug: str) -> tuple:
     """(passed cards, {english: problems}). Raises CheckError if the check cannot run."""
     pack = flashcard_packs.PACKS[slug]
@@ -444,6 +462,11 @@ def main() -> int:
         print(f"[{slug}] {len(ok)} of {total} cards agree with Google Translate")
         for name, problems in bad.items():
             print(f"  - dropped/regenerated {name}: " + "; ".join(problems))
+        problems = pack_problems(ok)
+        if mode == "build" and problems:
+            print(f"[{slug}] NOT BUILT: " + "; ".join(problems))
+            code = 1
+            continue
         if mode == "build":
             OUT_DIR.mkdir(exist_ok=True)
             path = OUT_DIR / f"chinese-english-flashcards-{slug}.pdf"
