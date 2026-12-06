@@ -33,7 +33,7 @@
     ]
   },
   "sensitive": false,
-  "audit": {
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -60,5 +60,15 @@
     "problems": [],
     "version": 2,
     "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "removed 'ensure compliance with Irish building ventilation standards' and 'meet Irish ventilation standards' (a regulatory promise cleaning cannot keep)",
+      "removed 'Dublin City Council designated' bins (household waste is collected by private operators) and 'waste compound'",
+      "removed the 'Dublin hard water' claim (doubtful); limescale steps kept generic"
+    ],
+    "note": "Edited after QA and the audit: the backlog re-scores and re-audits it. Not Ready until both pass."
   }
 }

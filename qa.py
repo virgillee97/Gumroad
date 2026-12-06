@@ -53,6 +53,7 @@ Current product JSON:
 Keep the same JSON shape and the same rules: 5-7 sections, 5-8 checklist items each,
 every item a short concrete task (max 25 words, no advice phrasing, no duplicates),
 no emojis, plain text only, no country-specific terms unless the topic names a country.
+If the JSON has a "trackers" field, copy it back unchanged.
 Return ONLY the full corrected JSON."""
 
 
@@ -240,6 +241,9 @@ def revise(product: dict, topic: str, problems: list) -> dict:
         new = gp.parse_json(gp.ask(REVISE_PROMPT.format(
             topic=topic, problems="\n".join(f"- {p}" for p in problems),
             product=json.dumps(product, indent=1))))
+        if product.get("trackers") and (not isinstance(new, dict)
+                                        or gp.validate_trackers(new.get("trackers"), True)):
+            new["trackers"] = product["trackers"]  # blank tables: keep the validated originals
         bad = gp.validate(new)
         if bad:
             raise ValueError("; ".join(bad))
