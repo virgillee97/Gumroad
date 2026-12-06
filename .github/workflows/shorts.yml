@@ -1,0 +1,77 @@
+name: YouTube Shorts
+
+# Makes and uploads at most SHORTS_PER_DAY (default 1, hard max 3) Shorts a day with no human
+# step. Every check fails closed; see shorts.py for the gates and the automatic stops.
+# Pause uploads at any time: add a file named PAUSE in the shorts folder, or set the repository
+# variable SHORTS_UPLOAD to off.
+on:
+  schedule:
+    - cron: "41 */4 * * *"   # every 4 hours; the daily cap decides whether anything is made
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write   # "Shorts alert" issues; closing one lets a paused upload start again
+
+concurrency:
+  group: shorts
+  cancel-in-progress: false
+
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install reportlab
+          sudo apt-get update -q
+          sudo apt-get install -y -q poppler-utils ffmpeg fonts-wqy-zenhei fonts-dejavu-core
+
+      - name: Make and upload a Short
+        id: shorts
+        run: python shorts.py run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SHORTS_PER_DAY: ${{ vars.SHORTS_PER_DAY }}
+          SHORTS_UPLOAD: ${{ vars.SHORTS_UPLOAD }}
+          SHORTS_PRIVACY: ${{ vars.SHORTS_PRIVACY }}
+          SHORTS_FORMATS: ${{ vars.SHORTS_FORMATS }}
+          SLEEP_SECONDS: "15"
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shorts
+          git diff --staged --quiet && exit 0
+          git commit -m "Shorts $(date -u +%FT%H)"
+          for i in 1 2 3 4; do
+            if git pull --rebase || { git rebase --abort; git pull --rebase -X theirs; }; then
+              git push && exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 15))
+          done
+          exit 1
+
+      - name: Tell Discord the job itself broke
+        if: failure() && steps.shorts.outcome != 'failure'
+        run: |
+          python3 notify.py text "Shorts job broke outside the Shorts step (setup or push). Log: $RUN_URL"
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
