@@ -82,7 +82,10 @@ def products():
         n = len(d["cards"])
         pin_title, pin_desc = (x.format(n=n) for x in PIN_TEXT[slug])
         out.append({"slug": slug, "title": title, "subtitle": subtitle, "pin_title": pin_title,
-                    "pin_desc": pin_desc, "buy": f"{STORE}/l/{permalink}", "built": d.get("built", "")})
+                    "pin_desc": pin_desc, "buy": f"{STORE}/l/{permalink}", "built": d.get("built", ""),
+                    # Pinterest copies a pin when it first reads it, so a new card count needs a
+                    # new feed item: the image name and guid carry the count.
+                    "pin": f"{slug}-{n}.pin.png", "guid": f"{slug}-{n}cards"})
     return out
 
 
@@ -95,11 +98,11 @@ def build():
     for p in items:
         s = p["slug"]
         shutil.copy(flashcards.OUT_DIR / f"chinese-english-flashcards-{s}.cover.png", DOCS / "img" / f"{s}.cover.png")
-        shutil.copy(promo.OUT / f"{s}.pin.png", DOCS / "img" / f"{s}.pin.png")
+        shutil.copy(promo.OUT / f"{s}.pin.png", DOCS / "img" / p["pin"])
         body = (f'<div class="card"><img src="{BASE}/img/{s}.cover.png" alt="{html.escape(p["title"])}">'
                 f'<div><h2>{html.escape(p["title"])}</h2><p>{html.escape(p["pin_desc"])}</p>'
                 f'<a class="btn" href="{p["buy"]}">Buy on Gumroad</a></div></div>'
-                f'<div class="card"><img src="{BASE}/img/{s}.pin.png" alt="Sample cards"></div>')
+                f'<div class="card"><img src="{BASE}/img/{p['pin']}" alt="Sample cards"></div>')
         (DOCS / "p" / f"{s}.html").write_text(page(p["title"], body, p["pin_desc"]), encoding="utf-8")
         cards.append(f'<div class="card"><a href="{BASE}/p/{s}.html"><img src="{BASE}/img/{s}.cover.png" '
                      f'alt="{html.escape(p["title"])}"></a><div><h2>{html.escape(p["title"])}</h2>'
@@ -117,11 +120,11 @@ def build():
            f"<lastBuildDate>{format_datetime(newest)}</lastBuildDate>"]
     for p in items:            # oldest first is what Pinterest publishes first; order is stable
         s = p["slug"]
-        img = f"{BASE}/img/{s}.pin.png"
-        size = (DOCS / "img" / f"{s}.pin.png").stat().st_size
+        img = f"{BASE}/img/{p['pin']}"
+        size = (DOCS / "img" / p["pin"]).stat().st_size
         when = datetime.strptime(p["built"], "%Y-%m-%d").replace(tzinfo=timezone.utc) if p["built"] else now
         rss += ["<item>", f"<title>{html.escape(p['pin_title'])}</title>",
-                f"<link>{BASE}/p/{s}.html</link>", f'<guid isPermaLink="false">{s}-pin-1</guid>',
+                f"<link>{BASE}/p/{s}.html?cards={p['guid'].split('-')[-1][:-5]}</link>", f'<guid isPermaLink="false">{p['guid']}</guid>',
                 f"<description>{html.escape(p['pin_desc'])}</description>",
                 f"<pubDate>{format_datetime(when)}</pubDate>",
                 f'<enclosure url="{img}" length="{size}" type="image/png"/>',
@@ -151,7 +154,7 @@ def write_csv(items, start=None, every_days=1):
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         w.writeheader()
         for i, p in enumerate(items):
-            w.writerow({"Title": p["pin_title"][:100], "Media URL": f"{RAW}/{p['slug']}.pin.png",
+            w.writerow({"Title": p["pin_title"][:100], "Media URL": f"{RAW}/{p['pin']}",
                         "Pinterest board": BOARD, "Thumbnail": "", "Description": p["pin_desc"][:500],
                         "Link": p["buy"],
                         "Publish date": (start + timedelta(days=i * every_days)).strftime("%Y-%m-%dT%H:%M:%S"),
