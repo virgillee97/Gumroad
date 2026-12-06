@@ -95,11 +95,14 @@ def build():
     (DOCS / "index.html").write_text(page(SITE_NAME, "".join(cards) or "<p>Coming soon.</p>",
                                           "Printable Chinese-English flashcards"), encoding="utf-8")
     now = datetime.now(timezone.utc)
+    dates = [datetime.strptime(p["built"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+             for p in items if p["built"]]
+    newest = max(dates) if dates else now      # stable, so rebuilding changes nothing
     rss = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>',
            f"<title>{SITE_NAME}</title><link>{BASE}/</link>",
            "<description>Printable flashcards, planners and checklists</description>",
-           f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>"]
+           f"<lastBuildDate>{format_datetime(newest)}</lastBuildDate>"]
     for p in items:            # oldest first is what Pinterest publishes first; order is stable
         s = p["slug"]
         img = f"{BASE}/img/{s}.pin.png"
