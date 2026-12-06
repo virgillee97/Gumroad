@@ -38,7 +38,7 @@ The main session plans, decides, talks to the owner, and does every safety judge
 - `design.py`: how the PDFs look. Colour theme and section icons are picked from the title and headings; icons, cover hero and page furniture are all drawn with ReportLab (no image files, no new dependency). Page 1 is a cover page. `design.make_cover` also makes the landscape 1280x720 store cover (`<name>.cover.png`: title, facts and two real pages of the PDF).
 - `listing.py`: store listing (`.listing.md`) per published product; best effort.
 - `weekly_run.py`: batch runner (`PRODUCTS_PER_RUN`=3); writes `state.json`, `digest.md` (`PASSED` / `REJECTED` / `ERROR (will retry)`).
-- `.github/workflows/weekly.yml`: Mondays 14:00 UTC plus manual run; secret `GEMINI_API_KEY`.
+- `.github/workflows/weekly.yml` ("Hourly product run", 2026-12-06): every hour at :07 UTC plus manual run; secret `GEMINI_API_KEY`. `weekly_run.py` makes up to 3 per run, at most `DAILY_CAP` (50, repo variable) a day (`daily.json`), and skips while `BACKLOG_MAX` (100) passed products lack `reviewed` in their `.qa.json`. `pending_review.md` lists them with a pipeline verdict (pipeline-ready or HOLD); only the chat task's review makes a product Ready. Owner chose 50/day on 2026-12-06 after being warned about topic supply, Gemini limits and mass-production rules.
 - `test_qa.py`: offline fake-LLM tests. Run `python test_qa.py`.
 - `GUMROAD_TASK.md`: procedure for the weekly Claude task (run from the owner's chat) that creates Gumroad drafts and proposes improvements.
 - `research.py`, `niche.txt`, `topics_auto.txt`: automatic topic research. `topics.txt` stays human-curated.

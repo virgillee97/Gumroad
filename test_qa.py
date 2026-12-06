@@ -1,5 +1,6 @@
 """Offline tests for the QA gate using a fake LLM. Run: python test_qa.py"""
 import copy
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -114,6 +115,34 @@ class T(unittest.TestCase):
         dg = Path("digest.md").read_text() if Path("digest.md").exists() else ""
         return code, st, dg, sorted(str(p) for p in Path("output").rglob("*")) \
             if Path("output").exists() else []
+
+    def test_daily_cap_skips_run(self):
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        f = Fake([product()], [GOOD])
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("topics.txt").write_text(TOPIC)
+        Path("daily.json").write_text(json.dumps({"date": today, "count": wr.DAILY_CAP}))
+        gp.call_llm = f
+        wr.main()
+        self.assertEqual(f.calls, [])
+        self.assertFalse(Path("digest.md").exists())
+
+    def test_backlog_skips_run_and_verdict(self):
+        f = Fake([product()], [GOOD])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("pipeline-ready", dg)
+        self.assertIn("1/50 made today, 1 waiting for review", dg)
+        self.assertIn("road-trip-pack", Path("pending_review.md").read_text())
+        old = wr.BACKLOG_MAX
+        wr.BACKLOG_MAX = 1
+        self.addCleanup(setattr, wr, "BACKLOG_MAX", old)
+        f2 = Fake([product()], [GOOD])
+        gp.call_llm = f2
+        wr.main()  # same folder: one product already waits, so nothing is made
+        self.assertEqual(f2.calls, [])
 
     def test_pass(self):
         f = Fake([product()], [GOOD])
