@@ -620,6 +620,13 @@ class NewTypeTests(unittest.TestCase):
         self.assertTrue(any("column" in p for p in problems))
         self.assertTrue(any("rows" in p for p in problems))
 
+    def test_revision_keeps_valid_trackers_when_the_rewrite_breaks_them(self):
+        broken = {**product(), "trackers": [{"heading": "Box inventory",
+                                              "columns": ["Box"], "rows": [["1"], ["2"]]}]}
+        gp.call_llm = Fake([product()], [GOOD], revisions=[broken])
+        new = qa.revise(self.TRACKER, "tracker: box inventory", ["items are vague"])
+        self.assertEqual(new["trackers"], self.TRACKER["trackers"])
+
     def test_tracker_text_is_checked_for_legal_wording(self):
         bad = {**self.TRACKER, "trackers": [{"heading": "Statutory deadline log",
                                              "columns": ["Date", "Legal requirement"], "rows": 10}]}
