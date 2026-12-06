@@ -43,6 +43,8 @@ import os
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -334,23 +336,51 @@ def _llm_json(prompt: str, what: str) -> dict:
 
 
 # ---------- format: facts (Wikipedia) ----------
+_ARTICLES = {}        # fetched this run: research and script reuse them
+_LAST_WIKI = [0.0]
+WIKI_GAP = 1.0        # seconds between Wikipedia requests (be polite, avoid rate limits)
+
+
 def wiki_article(title: str):
     """(title, plain text, url) of an English Wikipedia article, or None if there is no usable
     article. Raises SourceError when Wikipedia cannot be reached."""
+    if title.lower() in _ARTICLES:
+        return _ARTICLES[title.lower()]
     q = urllib.parse.urlencode({"action": "query", "prop": "extracts|info", "explaintext": 1,
                                 "redirects": 1, "inprop": "url", "titles": title,
-                                "format": "json", "formatversion": 2})
+                                "format": "json", "formatversion": 2, "maxlag": 5})
     req = urllib.request.Request(f"{WIKI_API}?{q}", headers={"User-Agent": WIKI_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            pages = json.load(r)["query"]["pages"]
-    except Exception as exc:
-        raise SourceError(f"Wikipedia unavailable: {type(exc).__name__}") from exc
+    for attempt in range(3):
+        time.sleep(max(0.0, _LAST_WIKI[0] + WIKI_GAP - time.time()))
+        _LAST_WIKI[0] = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.load(r)
+            if "error" in data:        # maxlag or another API error: wait and retry
+                raise SourceError(f"Wikipedia API error {data['error'].get('code')}")
+            pages = data["query"]["pages"]
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise SourceError(f"Wikipedia unavailable: HTTP {exc.code}") from exc
+            wait = exc.headers.get("Retry-After", "")
+            time.sleep(min(60, int(wait)) if wait.isdigit() else 10 * (attempt + 1))
+        except SourceError:
+            if attempt == 2:
+                raise
+            time.sleep(10 * (attempt + 1))
+        except Exception as exc:
+            if attempt == 2:
+                raise SourceError(f"Wikipedia unavailable: {type(exc).__name__}") from exc
+            time.sleep(5)
     p = pages[0] if pages else {}
     text = p.get("extract") or ""
     if p.get("missing") or len(text) < MIN_ARTICLE or "may refer to" in text[:300]:
-        return None
-    return p["title"], text, p.get("fullurl") or f"https://en.wikipedia.org/wiki/{p['title']}"
+        art = None
+    else:
+        art = (p["title"], text, p.get("fullurl") or f"https://en.wikipedia.org/wiki/{p['title']}")
+    _ARTICLES[title.lower()] = art
+    return art
 
 
 def topic_ok(title: str) -> bool:
