@@ -32,7 +32,7 @@ jobs:
         run: |
           pip install reportlab
           sudo apt-get update -q
-          sudo apt-get install -y -q poppler-utils ffmpeg fonts-wqy-zenhei fonts-dejavu-core fonts-noto-color-emoji
+          sudo apt-get install -y -q poppler-utils ffmpeg fonts-wqy-zenhei fonts-dejavu-core fonts-noto-color-emoji fonts-inter
 
       - name: Self-test (nothing is made or uploaded if this fails)
         run: python test_shorts.py
