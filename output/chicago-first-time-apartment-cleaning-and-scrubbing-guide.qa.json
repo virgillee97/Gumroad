@@ -20,24 +20,6 @@
   "made": "2026-12-06",
   "topic": "first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States",
   "previous_audit": {
-    "passed": true,
-    "claims": [],
-    "problems": [],
-    "version": 2,
-    "revised": false
-  },
-  "manual_edit": {
-    "date": "2026-12-06",
-    "by": "weekly task review",
-    "changes": [
-      "no bleach in the sink soak; added a never-mix-cleaners line (bleach plus vinegar or ammonia makes toxic gas)",
-      "oven cleaner line now says follow the label, open a window, skip self-cleaning ovens"
-    ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
-    "rejudged": "2026-12-06"
-  },
-  "reviewed": "2026-12-06",
-  "audit": {
     "passed": false,
     "claims": [],
     "problems": [
@@ -45,5 +27,14 @@
     ],
     "version": 2,
     "revised": false
-  }
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "cleaner-safety line reworded to one product at a time, rinse between (the audit flagged naming the toxic mix as a harm risk)"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  },
+  "reviewed": "2026-12-06"
 }
