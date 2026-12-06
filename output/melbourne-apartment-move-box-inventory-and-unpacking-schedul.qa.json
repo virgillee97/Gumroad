@@ -19,7 +19,9 @@
     "The tracker section defines a 'Master Box Inventory Log' with a static row count (15 rows) rather than advising the user to scale rows to their total box count."
   ],
   "sensitive": false,
-  "audit": {
+  "made": "2026-12-06",
+  "topic": "tracker: moving box inventory and room-by-room unpacking schedule for an apartment move in Melbourne, Australia",
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -32,6 +34,13 @@
     "version": 2,
     "revised": false
   },
-  "made": "2026-12-06",
-  "topic": "tracker: moving box inventory and room-by-room unpacking schedule for an apartment move in Melbourne, Australia"
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "lighting line no longer says to mount light fixtures (fixed wiring is a licensed electrician's job); now lamps only",
+      "building rules line made into a plain question for building management"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  }
 }
