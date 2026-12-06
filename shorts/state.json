@@ -28,6 +28,33 @@
         "banned wording 'drugs': Roman-era Scandinavians used tiny spoon-shaped objects for drugs.",
         "title too close to an earlier video: 'Three Surprising Facts About Paper Clips'"
       ]
+    },
+    {
+      "id": "20261206-164232-facts",
+      "format": "facts",
+      "made": "2026-12-06 16:42",
+      "topic": "Slipper",
+      "source_url": "https://en.wikipedia.org/wiki/Slipper",
+      "hook": "Wild history of slippers",
+      "title": "Three Surprising Facts About Slippers",
+      "status": "rejected",
+      "reasons": [
+        "title too close to an earlier video: 'Three Surprising Facts About Paper Clips'"
+      ]
+    },
+    {
+      "id": "20261206-164253-facts",
+      "format": "facts",
+      "made": "2026-12-06 16:42",
+      "topic": "Alarm clock",
+      "source_url": "https://en.wikipedia.org/wiki/Alarm_clock",
+      "hook": "Secrets of the alarm clock!",
+      "title": "Three Surprising Facts About Alarm Clocks",
+      "status": "rejected",
+      "reasons": [
+        "banned wording 'Secrets': Secrets of the alarm clock!",
+        "title too close to an earlier video: 'Three Surprising Facts About Paper Clips'"
+      ]
     }
   ],
   "daily": {},
@@ -37,8 +64,6 @@
   "alert": null,
   "calibrated": "2026-12-06",
   "topics": [
-    "Slipper",
-    "Alarm clock",
     "Sticky note",
     "Rubber band",
     "Teaspoon",
