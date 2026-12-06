@@ -6,6 +6,7 @@ The webhook URL is a secret: it comes only from the DISCORD_WEBHOOK_URL environm
 Sending never raises, so a Discord outage cannot break the weekly run.
 
   python notify.py issue    # forward a GitHub issue (ISSUE_TITLE, ISSUE_BODY, ISSUE_URL env)
+  python notify.py text "message"   # post one plain message (used when a workflow breaks)
 """
 import json
 import os
@@ -47,4 +48,6 @@ if __name__ == "__main__":
         ok = send(issue_report(os.environ.get("ISSUE_TITLE", ""), os.environ.get("ISSUE_BODY", ""),
                                os.environ.get("ISSUE_URL", "")))
         sys.exit(0 if ok else 1)
-    sys.exit("usage: python notify.py issue")
+    if len(sys.argv) == 3 and sys.argv[1] == "text":
+        sys.exit(0 if send(sys.argv[2]) else 1)
+    sys.exit("usage: python notify.py issue | text MESSAGE")

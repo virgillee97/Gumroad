@@ -17,6 +17,9 @@ import weekly_run as wr  # noqa: E402
 import lessons  # noqa: E402
 import pricing  # noqa: E402
 import notify  # noqa: E402
+import harness  # noqa: E402
+import urllib.error  # noqa: E402
+os.environ.pop("GITHUB_TOKEN", None)  # alerts must never reach the real repo from tests
 
 TOPIC = "pre-trip packing checklist for a week-long road trip"
 
@@ -73,15 +76,16 @@ HARM_AUDIT = {"claims": [], "advice_risks": [],
 class Fake:
     """Scripted replies by call kind; an Exception instance is raised."""
     def __init__(self, gen, judges, revisions=(), listings=(LISTING,), research=(), lesson_lists=(),
-                 audits=(CLEAN_AUDIT,)):
+                 audits=(CLEAN_AUDIT,), salvages=(RuntimeError("no salvage scripted"),)):
         self.q = {"gen": list(gen), "judge": list(judges), "rev": list(revisions),
                   "listing": list(listings), "research": list(research),
                   "lessons": list(lesson_lists),
-                  "audit": list(audits)}
+                  "audit": list(audits), "salvage": list(salvages)}
         self.calls = []
 
     def __call__(self, prompt):
-        kind = ("judge" if "strict editor" in prompt else
+        kind = ("salvage" if "second chance" in prompt else
+                "judge" if "strict editor" in prompt else
                 "rev" if "Rewrite this" in prompt else
                 "listing" if "store listing" in prompt else
                 "research" if "researching what to make" in prompt else
@@ -738,6 +742,204 @@ class PricingTests(unittest.TestCase):
         self.assertEqual(pricing.review(299, 140, 5, 20)["change"], "none")
         self.assertEqual(pricing.review(199, 140, 0, 20)["price_cents"], 199)  # floor
         self.assertEqual(pricing.review(299, 100, 50, 20)["price_cents"], 299)  # ceiling
+
+
+def http_error(code, detail=""):
+    e = urllib.error.HTTPError("https://example.invalid", code, "err", {}, None)
+    e.detail = detail
+    return e
+
+
+class HarnessTests(unittest.TestCase):
+    run_weekly = T.run_weekly
+
+    def setUp(self):
+        self.gh = []
+        orig = harness._gh
+
+        def fake_gh(method, path, body):
+            self.gh.append((method, path, body))
+            return {"number": 7} if path == "/issues" else {}
+        harness._gh = fake_gh
+        self.addCleanup(setattr, harness, "_gh", orig)
+
+    def again(self, fake):
+        """Run once more in the current folder."""
+        gp.call_llm = fake
+        try:
+            wr.main()
+            code = 0
+        except SystemExit as e:
+            code = e.code
+        st = json.loads(Path("state.json").read_text()) if Path("state.json").exists() else None
+        return code, st, Path("digest.md").read_text() if Path("digest.md").exists() else ""
+
+    def health(self):
+        return json.loads(Path("health.json").read_text())
+
+    def test_error_kinds(self):
+        k = gp.error_kind
+        self.assertEqual(k(http_error(429)), "quota")
+        self.assertEqual(k(http_error(401)), "config")
+        self.assertEqual(k(http_error(404)), "config")
+        self.assertEqual(k(http_error(400, "API key not valid. Please pass a valid API key.")), "config")
+        self.assertEqual(k(http_error(400, "request too large")), "content")
+        self.assertEqual(k(http_error(503)), "transient")
+        self.assertEqual(k(urllib.error.URLError("dns")), "transient")
+        self.assertEqual(k(RuntimeError("503")), "content")
+        try:  # the judge wraps errors in QAError; the cause still counts
+            try:
+                raise http_error(429)
+            except Exception as exc:
+                raise qa.QAError("judge failed") from exc
+        except qa.QAError as wrapped:
+            self.assertEqual(k(wrapped), "quota")
+
+    def test_ask_retries_rate_limit_once(self):
+        replies = [http_error(429), "ok"]
+
+        def llm(prompt):
+            r = replies.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        gp.call_llm = llm
+        self.assertEqual(gp.ask("x"), "ok")
+        gp.call_llm = lambda p: (_ for _ in ()).throw(RuntimeError("bad json"))
+        with self.assertRaises(RuntimeError):  # content errors are not retried
+            gp.ask("x")
+
+    def test_quota_stops_run_and_pauses_later_runs(self):
+        f = Fake([http_error(429)], [GOOD])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(code, 0)
+        self.assertEqual(f.calls, ["gen", "gen"])  # one retry, then stop: no more attempts
+        self.assertIn("STOPPED (quota)", dg)
+        self.assertIsNone(st)  # topic not recorded, retried after the pause
+        h = self.health()
+        self.assertTrue(h["cooldown_until"])
+        self.assertEqual(h["topic_errors"], {})
+        f2 = Fake([product()], [GOOD])
+        self.again(f2)
+        self.assertEqual(f2.calls, [])  # paused
+        os.environ["FORCE_RUN"] = "true"  # a manual run ignores the pause; it works and resets
+        try:
+            code, st, dg = self.again(f2)
+        finally:
+            del os.environ["FORCE_RUN"]
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertEqual(self.health()["quota_stops"], 0)
+
+    def test_quota_after_a_product_keeps_the_pause(self):
+        f = Fake([product(), http_error(429)], [GOOD])
+        code, st, dg, files = self.run_weekly(f, topics=(TOPIC, "second topic for a road trip"))
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertIn("STOPPED (quota)", dg)
+        self.assertTrue(harness.cooling(self.health()))
+
+    def test_bad_key_opens_alert_and_recovery_closes_it(self):
+        f = Fake([http_error(401)], [GOOD])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertIn("STOPPED (config)", dg)
+        opened = [c for c in self.gh if c[1] == "/issues"]
+        self.assertEqual(len(opened), 1)
+        self.assertIn("key or model", opened[0][2]["title"])
+        self.assertIn("GEMINI_API_KEY", opened[0][2]["body"])
+        h = self.health()
+        self.assertEqual(h["alert"]["number"], 7)
+        h["cooldown_until"] = "2000-01-01T00:00+00:00"
+        Path("health.json").write_text(json.dumps(h))
+        self.again(Fake([product()], [GOOD]))
+        self.assertIn(("PATCH", "/issues/7", {"state": "closed"}), self.gh)
+        self.assertIsNone(self.health()["alert"])
+
+    def test_erroring_topic_is_parked_and_alerts(self):
+        f = Fake([product()], [RuntimeError("judge said nonsense")])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(code, 1)
+        self.again(f)
+        self.assertEqual([c for c in self.gh if c[1] == "/issues"], [])  # 2 failures: no alert yet
+        code, st, dg = self.again(f)
+        self.assertIn("PARKED after 3 errored runs", dg)
+        self.assertIn(TOPIC, self.health()["parked"])
+        self.assertEqual(len([c for c in self.gh if c[1] == "/issues"]), 1)  # 3 failures: alert
+        f2 = Fake([product()], [GOOD])
+        self.again(f2)
+        self.assertEqual(f2.calls, [])  # parked topic is skipped; queue empty
+        self.assertEqual(self.health()["alert"]["key"], "queue")
+
+    def test_fresh_topics_go_before_erroring_ones(self):
+        h = harness.load()
+        h["topic_errors"] = {"a": 2}
+        h["parked"] = {"p": {"date": "d", "reason": "r"}}
+        self.assertEqual(harness.order(["a", "p", "b", "c"], h), ["b", "c", "a"])
+
+    def test_rejected_topic_gets_one_second_chance(self):
+        f = Fake([product()], [BAD], [product()])
+        code, st, dg, files = self.run_weekly(f)
+        self.assertEqual(st["rejected"], [TOPIC])
+        self.assertEqual(self.health()["rejections"][TOPIC]["salvage"], "pending")
+        new = "car packing and cooler organising checklist for a road trip in Ontario, Canada"
+        f2 = Fake([product()], [GOOD], salvages=[{"topic": new}])
+        code, st, dg = self.again(f2)
+        self.assertEqual(f2.calls[0], "salvage")
+        self.assertIn("SECOND CHANCE | " + new, dg)
+        self.assertEqual(st["done"], [new])  # made through the full gate and audit
+        self.assertIn("audit", f2.calls)
+        h = self.health()
+        self.assertEqual(h["salvage_of"][new], TOPIC)
+        self.assertEqual(h["rejections"][TOPIC]["salvage"], "done")
+        self.assertIn(new, Path("topics_auto.txt").read_text())
+
+    def test_no_second_chance_for_harm_or_twice(self):
+        h = harness.load()
+        harness.note_rejection(h, "t1", ["harm risk: explains how to track a roommate"])
+        h["salvage_of"]["t2"] = "t0"
+        harness.note_rejection(h, "t2", ["items are vague"])
+        self.assertEqual(h["rejections"]["t1"]["salvage"], "skip")
+        self.assertEqual(h["rejections"]["t2"]["salvage"], "skip")
+
+    def test_sensitive_second_chance_is_dropped(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        h = harness.load()
+        harness.note_rejection(h, "x topic about cleaning", ["vague"])
+        gp.call_llm = Fake([], [], salvages=[{"topic": "renters insurance claim checklist in Canada"}])
+        self.assertEqual(harness.salvage(h, []), [])
+        self.assertEqual(h["rejections"]["x topic about cleaning"]["salvage"], "done")
+
+    def test_repair_rebuilds_missing_files(self):
+        f = Fake([product()], [GOOD])
+        code, st, dg, files = self.run_weekly(f)
+        listing_file = next(Path("output").glob("*.listing.md"))
+        listing_file.unlink()
+        next(Path("output").glob("*.pdf")).unlink()
+        lines = wr.repair_outputs()
+        self.assertEqual(len(lines), 1)
+        self.assertIn("rebuilt pdf", lines[0])
+        self.assertIn("listing", lines[0])
+        self.assertTrue(listing_file.exists())
+        self.assertEqual(wr.repair_outputs(), [])  # nothing left to fix
+
+    def test_stage_crash_does_not_lose_the_run(self):
+        orig = wr.audit_backlog
+        wr.audit_backlog = lambda: 1 / 0
+        self.addCleanup(setattr, wr, "audit_backlog", orig)
+        code, st, dg, files = self.run_weekly(Fake([product()], [GOOD]))
+        self.assertEqual(code, 0)
+        self.assertEqual(st["done"], [TOPIC])
+        self.assertIn("STAGE ERROR (will retry) | audit backlog", dg)
+        self.assertIn("- health:", dg)
+
+    def test_crash_counts_as_failed_run(self):
+        orig = wr.load_state
+        wr.load_state = lambda: 1 / 0
+        self.addCleanup(setattr, wr, "load_state", orig)
+        with self.assertRaises(ZeroDivisionError):
+            self.run_weekly(Fake([product()], [GOOD]))
+        self.assertEqual(self.health()["failed_runs"], 1)
 
 
 if __name__ == "__main__":
