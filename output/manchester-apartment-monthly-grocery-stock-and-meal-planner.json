@@ -1,0 +1,98 @@
+{
+  "title": "Manchester Apartment Monthly Grocery Stock and Meal Planner",
+  "subtitle": "Printable monthly inventory tracker, meal log, and waste disposal guide for city-centre flats",
+  "intro": "Use this printable monthly log to manage compact apartment kitchen storage in Manchester. Track dry goods, fresh produce, monthly meal schedules, and local recycling protocols to reduce food waste and avoid overcrowding small cupboards and under-counter fridge-freezers.",
+  "sections": [
+    {
+      "heading": "Monthly Cupboard and Pantry Inventory",
+      "body": "Inspect dry goods stored in wall cabinets and floor-level units once a month. Check packaging seals and note remaining volumes before writing out comprehensive supermarket shopping lists.",
+      "checklist": [
+        "Note remaining packets of pasta, rice, and lentils on shelves to estimate needed restocks.",
+        "Check expiry dates on all canned tomatoes and beans, separating items needing prompt use.",
+        "Estimate remaining cooking oil levels in glass bottles to ensure adequate supplies for the month.",
+        "Wipe sticky residue from spice jars using a damp cloth and verify lid seals close tightly.",
+        "Sort dried herbs on wire shelf inserts to verify quantities and discard expired options."
+      ]
+    },
+    {
+      "heading": "Monthly Fridge and Freezer Management",
+      "body": "Maintain strict temperature controls in compact apartment cooling units. Check perishable items monthly and rotate stock to place older dairy and proteins at the front.",
+      "checklist": [
+        "Verify internal fridge temperature reads between 2 and 4 degrees Celsius using a hanging thermometer.",
+        "Inspect unsealed milk cartons using sensory checks for freshness before deciding to use them in cooking.",
+        "Clear out expired condiments and old freezer items to maintain adequate airflow in small cooling units.",
+        "Group open condiment bottles together on the top door shelf in clear view.",
+        "Inspect raw meat packaging for liquid leakage and wipe glass shelves with warm soapy water."
+      ]
+    },
+    {
+      "heading": "Monthly Meal Preparation Overview",
+      "body": "Plan monthly breakfast, lunch, and dinner structures utilising ingredients already in stock to minimise carrier bag weight on the walk home from local stores.",
+      "checklist": [
+        "Draft dinner ideas for the month using at least 3 ingredients already stored in kitchen cupboards.",
+        "Plan container sizes for batch-cooked meals to fit neatly into limited freezer compartments.",
+        "List fresh vegetables needed for upcoming weeks, balancing root crops and leafy greens.",
+        "Check local supermarket opening hours for bank holidays before finalising monthly shopping trips.",
+        "Assign designated days for consuming leftovers before opening fresh ingredients."
+      ]
+    },
+    {
+      "heading": "Shopping Trip Execution",
+      "body": "Execute efficient grocery runs carrying reusable canvas bags. Inspect store items for physical damage before loading into shopping baskets.",
+      "checklist": [
+        "Pack heavy-duty canvas tote bags into the hallway entryway before leaving the flat.",
+        "Inspect outer cardboard packaging on frozen items for tears before placing in baskets.",
+        "Weigh loose produce on store scales, noting approximate quantities for budgeting purposes.",
+        "Check receipt item prices against shelf labels immediately upon collecting bags at checkout tills.",
+        "Stow refrigerated items in insulated cool bags within 20 minutes of leaving the store."
+      ]
+    },
+    {
+      "heading": "Food Waste Disposal and Manchester Recycling",
+      "body": "Manage organic waste correctly according to Manchester municipal guidelines, utilising council food waste caddies and designated recycling bins for packaging.",
+      "checklist": [
+        "Empty the kitchen food waste caddy into the designated Manchester council brown bin weekly.",
+        "Rinse empty glass jars and food tins before placing them in local dry mixed recycling bins.",
+        "Flatten cardboard delivery boxes and outer packaging to save space in communal bin stores.",
+        "Tie plastic liner bags securely before depositing waste into designated apartment complex chutes.",
+        "Wipe down the interior and exterior of the countertop food waste caddy with warm soapy water."
+      ]
+    }
+  ],
+  "trackers": [
+    {
+      "heading": "Pantry Stock Log",
+      "columns": [
+        "Item",
+        "Location",
+        "Quantity",
+        "Expiry Date",
+        "Restock Needed"
+      ],
+      "rows": 15
+    },
+    {
+      "heading": "Weekly Meal Planner",
+      "columns": [
+        "Day",
+        "Breakfast",
+        "Lunch",
+        "Dinner",
+        "Prep Status"
+      ],
+      "rows": 14
+    },
+    {
+      "heading": "Grocery Budget and Receipt Tracker",
+      "columns": [
+        "Date",
+        "Store Name",
+        "Item Count",
+        "Total Cost",
+        "Checked"
+      ],
+      "rows": 12
+    }
+  ],
+  "closing": "Store completed tracking pages in a kitchen folder near the refrigerator for quick reference during monthly kitchen cleaning and planning routines."
+}

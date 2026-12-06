@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The instruction to check official city utility guidelines in the third section is passive and vague; specify the exact utility portal or standard metric to look for.",
+    "The checklist lacks a step regarding checking window tint film compatibility with dual-pane glass to prevent thermal stress fractures (solar glass cracking), which is a critical safety and property damage risk in extreme heat.",
+    "The instruction regarding verifying dual-pane compatibility in the first section mentions purchasing dark films, but high solar absorption films on dual-pane glass can cause seal failure or glass breakage without proper manufacturer rating specs."
+  ],
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Check official city utility guidelines for recommended solar screen performance ratings before purchasing exterior shades.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Identify local public cooling center locations by checking official municipal emergency portals prior to heat waves.",
+        "type": "government_process",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "made": "2026-12-06",
+  "topic": "summer heat preparation and window tinting setup checklist for an apartment in Phoenix, United States"
+}

@@ -1,8 +1,8 @@
-- Write direct, actionable physical tasks instead of passive advice, generic filler, or repetitive household chores.
-- Include concrete numbers, specific quantities, exact thresholds, or precise measurements for every instruction.
-- Provide necessary safety warnings, hazard cautions, or critical operational prerequisites directly within each task.
-- Keep each checklist item concise, brief, and under 25 words to maintain readability and immediate utility.
-- Focus actions strictly on the core product scope without drifting into administrative, policy, or inspection duties.
-- Ensure every step is universally applicable without relying on rigid row counts or specific regional assumptions.
-- Structure tasks for immediate physical execution rather than tedious preparation or meta-organization.
-- Demand clear structural parameters, physical tolerances, and explicit handling guidelines for physical items.
+- Ensure every checklist item directly supports the core topic rather than serving as general digital, admin, or lifestyle habits.
+- Deliver on all regional or location-specific promises made in titles and subtitles with concrete, actionable local details.
+- Make instructions actionable and specific, avoiding vague phrasing, filler advice, or passive recommendations.
+- Provide clear, precise quantitative metrics, safety thresholds, or safety warnings instead of overly granular or rigid rules.
+- Keep tasks focused on direct physical execution and setup rather than tedious micro-steps, property inspections, or administrative complaints.
+- Design trackers with flexible scaling options rather than arbitrary, rigid row counts.
+- Keep item lengths concise and punchy by avoiding overly wordy descriptions and lengthy multi-clause sentences.
+- Maintain strict scope relevance by excluding peripheral chores, utility management, or unrelated room tasks from focused product guides.

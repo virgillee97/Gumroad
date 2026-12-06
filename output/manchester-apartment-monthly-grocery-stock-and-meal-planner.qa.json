@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 5,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "Item 'Inspect unsealed milk cartons using sensory checks for freshness before deciding to use them in cooking.' in Fridge and Freezer Management is somewhat vague on safety thresholds for dairy.",
+    "Item 'Weigh loose produce on store scales, noting approximate quantities for budgeting purposes.' in Shopping Trip Execution is a generic task rather than a distinct apartment-focused step.",
+    "Item 'Check local supermarket opening hours for bank holidays before finalising monthly shopping trips.' in Meal Preparation Overview lacks local specific context beyond a generic mention.",
+    "The subtitle and intro mention local recycling protocols and compact apartment kitchen storage, but the checklist items are fairly standard and lack unique Manchester-specific waste details (though general council brown bin mentions are present)."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.6,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 3,
+      "depth_uniqueness": 4
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The item 'Count exact packets of pasta, rice, and lentils remaining on shelves, keeping under 5 total packs per grain' is too rigid and prescriptive for a general household planner.",
+      "The instruction 'Discard unsealed milk cartons with less than 100 millilitres remaining or past printed use-by dates' is wasteful and gives unsafe food safety advice (ignoring sensory checks or using past use-by dates safely in cooking before spoilage).",
+      "The item 'Scrape frost buildup thicker than 5 millimetres from freezer interior walls using a plastic scraper' is overly specific maintenance detail for a simple grocery log checklist.",
+      "The checklist lacks a section or specific task for managing food waste disposal, council food waste caddies, or Manchester-specific recycling guidelines.",
+      "The title promises a 'monthly grocery stock and meal planning log', but the trackers and checklists are heavily focused on weekly actions rather than a structured monthly overview."
+    ]
+  },
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Manage organic waste correctly according to Manchester municipal guidelines, utilising council food waste caddies and designated recycling bins for packaging.",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Empty the kitchen food waste caddy into the designated Manchester council brown bin weekly.",
+        "type": "government_process",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "made": "2026-12-06",
+  "topic": "tracker: monthly grocery stock and meal planning log for apartment renters in Manchester, UK"
+}

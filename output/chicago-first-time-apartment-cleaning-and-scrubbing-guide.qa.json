@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.2,
+  "scores": {
+    "specificity": 4,
+    "actionability": 5,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The product mentions tackling soot from city heating and winter salt stains in the intro, but the checklist items are standard cleaning tasks without specific local context or actionable remediation for heavy salt or soot damage.",
+    "Checklist item 'Run 2 cups of white vinegar through an empty dishwasher cycle' lacks specificity regarding water temperature settings or running a rinse aid cycle after.",
+    "Checklist item 'Apply mildew-removal spray to shower tile grout lines' should explicitly warn the user not to mix chlorine bleach with other cleaning agents (like vinegar or ammonia) for safety reasons.",
+    "Checklist item 'Soak the showerhead in a bag filled with 1 cup of white vinegar' does not specify the type of vinegar or a precaution against prolonged acid exposure on certain metal finishes (like brass or plated fixtures)."
+  ],
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "made": "2026-12-06",
+  "topic": "first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States"
+}

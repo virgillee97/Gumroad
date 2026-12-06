@@ -12,9 +12,10 @@
   },
   "rule_problems": [],
   "judge_problems": [
-    "The instruction to set thermostat to 23 degrees Celsius lacks energy-saving context suitable for Dubai's Empower or DEWA guidelines, though functionally okay, it could be more nuanced.",
-    "Item on film installation requires written building management approval which brushes on regulatory/rules issues, but generally acceptable for exterior alterations.",
-    "Some checklist items mix inspection with execution, but overall the steps are concrete, actionable, and tailored to Dubai apartment environments."
+    "The checklist item 'Set thermostat to 23 degrees Celsius on continuous cool with fan on auto' lacks context on why this specific setting is recommended for Dubai summers or energy efficiency.",
+    "The item 'Inspect the applied film after 48 hours of curing time' is a monitoring task rather than an immediate physical setup action, which could be better streamlined.",
+    "Some checklist items mix instructions with conditional landlord approvals rather than separating the pre-requisite workflow.",
+    "The instruction to 'Test the perimeter seal integrity by running an incense stick along closed window frames' is somewhat qualitative and could specify checking for smoke deflection more precisely."
   ],
   "first_pass": {
     "passed": true,
@@ -60,6 +61,14 @@
       "drilling into lintels and sealing window frames with silicone replaced with landlord-first, no-drill and report-in-writing tasks",
       "replaced the TV cover line and the chilled-water balancing jargon with plain tasks"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
   }
 }
