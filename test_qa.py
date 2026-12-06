@@ -138,7 +138,7 @@ class T(unittest.TestCase):
         f = Fake([product()], [GOOD])
         code, st, dg, files = self.run_weekly(f)
         self.assertIn("pipeline-ready", dg)
-        self.assertIn("1/50 made today, 1 waiting for review", dg)
+        self.assertIn(f"1/{wr.DAILY_CAP} made today, 1 waiting for review", dg)
         self.assertIn("road-trip-pack", Path("pending_review.md").read_text())
         old = wr.BACKLOG_MAX
         wr.BACKLOG_MAX = 1

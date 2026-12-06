@@ -3,7 +3,7 @@
 
 Env vars:
   PRODUCTS_PER_RUN  how many products to make per run (default 3, also the safety cap)
-  DAILY_CAP         most products made per UTC day across all runs (default 50)
+  DAILY_CAP         most products made per UTC day across all runs (default 10, matches the Gumroad limit of 10 new products a day)
   BACKLOG_MAX       stop making products while this many wait for the owner's review (default 100)
   SLEEP_SECONDS     pause after every LLM call (default 15, applied in gp.ask)
   QA_MIN_OVERALL    minimum judge average to publish (default 3.8)
@@ -34,7 +34,7 @@ TOPICS = Path("topics.txt")
 STATE = Path("state.json")
 DIGEST = Path("digest.md")
 PER_RUN = int(os.environ.get("PRODUCTS_PER_RUN") or 3)
-DAILY_CAP = int(os.environ.get("DAILY_CAP") or 50)
+DAILY_CAP = int(os.environ.get("DAILY_CAP") or 10)
 BACKLOG_MAX = int(os.environ.get("BACKLOG_MAX") or 100)
 DAILY = Path("daily.json")
 PENDING = Path("pending_review.md")
