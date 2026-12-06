@@ -19,6 +19,7 @@ from pathlib import Path
 
 from reportlab.lib import colors
 from reportlab.lib.units import inch
+from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Flowable, KeepTogether, NextPageTemplate, PageBreak, Paragraph, Spacer
@@ -27,56 +28,26 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 import design
 
 OUT_DIR = Path(__file__).parent / "output"
-TITLE = "Chinese-English Flashcards: Housing and Moving"
-SUBTITLE = ("32 fold-over flashcards for renters and movers: English on the front, "
-            "Chinese characters, Pinyin and an example sentence on the back.")
-INTRO = ("Learn the words you meet when you rent a home and move house. Each card has the "
-         "English word, the Chinese characters, Pinyin with tone marks, and one short "
-         "example sentence. Print the pages, cut out the cards, fold each one along the "
-         "dotted line and tape or glue it shut.")
+import flashcard_packs
+
 DISCLAIMER = ("These cards teach everyday vocabulary only. They are general information, not "
-              "legal advice, and say nothing about your rights or duties as a tenant.")
+              "legal, medical or professional advice.")
+
+
+def pack_text(slug: str, n: int) -> tuple:
+    """(title, subtitle, intro) for a pack with n cards."""
+    p = flashcard_packs.PACKS[slug]
+    title = f"Chinese-English Flashcards: {p['name']}"
+    subtitle = (f"{n} fold-over flashcards for {p['blurb']}: English on the front, Chinese "
+                "characters, Pinyin and an example sentence on the back.")
+    intro = (p["intro"] + " Each card has the English word, the Chinese characters, Pinyin "
+             "with tone marks, and one short example sentence. Print the pages, cut out the "
+             "cards, fold each one along the dotted line and tape or glue it shut.")
+    return title, subtitle, intro
 
 FONT_ZH = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
 FONT_LATIN = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_LATIN_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-
-# english, hanzi, pinyin, example hanzi, example pinyin, example english, icon
-CARDS = [
-    ("apartment", "公寓", "gōngyù", "我租了一间公寓。", "Wǒ zūle yī jiān gōngyù.", "I rented an apartment.", "house"),
-    ("landlord", "房东", "fángdōng", "房东住在楼下。", "Fángdōng zhù zài lóuxià.", "The landlord lives downstairs.", "key"),
-    ("tenant", "租客", "zūkè", "租客每个月付房租。", "Zūkè měi gè yuè fù fángzū.", "The tenant pays rent every month.", "key"),
-    ("rent", "房租", "fángzū", "房租是多少？", "Fángzū shì duōshao?", "How much is the rent?", "coin"),
-    ("lease", "租约", "zūyuē", "请仔细看租约。", "Qǐng zǐxì kàn zūyuē.", "Please read the lease carefully.", "clipboard"),
-    ("deposit", "押金", "yājīn", "我付了押金。", "Wǒ fùle yājīn.", "I paid the deposit.", "coin"),
-    ("key", "钥匙", "yàoshi", "我找不到钥匙。", "Wǒ zhǎo bù dào yàoshi.", "I cannot find my key.", "key"),
-    ("box", "箱子", "xiāngzi", "我需要更多箱子。", "Wǒ xūyào gèng duō xiāngzi.", "I need more boxes.", "box"),
-    ("to move house", "搬家", "bānjiā", "我们下周搬家。", "Wǒmen xià zhōu bānjiā.", "We are moving next week.", "box"),
-    ("furniture", "家具", "jiājù", "这些家具很重。", "Zhèxiē jiājù hěn zhòng.", "This furniture is heavy.", "box"),
-    ("refrigerator", "冰箱", "bīngxiāng", "冰箱里有牛奶。", "Bīngxiāng lǐ yǒu niúnǎi.", "There is milk in the refrigerator.", "snowflake"),
-    ("microwave", "微波炉", "wēibōlú", "微波炉在厨房里。", "Wēibōlú zài chúfáng lǐ.", "The microwave is in the kitchen.", "sparkle"),
-    ("heater", "暖气", "nuǎnqì", "暖气坏了。", "Nuǎnqì huài le.", "The heater is broken.", "flame"),
-    ("kitchen", "厨房", "chúfáng", "厨房很干净。", "Chúfáng hěn gānjìng.", "The kitchen is very clean.", "sparkle"),
-    ("bedroom", "卧室", "wòshì", "卧室在二楼。", "Wòshì zài èr lóu.", "The bedroom is on the second floor.", "house"),
-    ("bathroom", "卫生间", "wèishēngjiān", "卫生间在哪里？", "Wèishēngjiān zài nǎlǐ?", "Where is the bathroom?", "drop"),
-    ("living room", "客厅", "kètīng", "客厅有一个沙发。", "Kètīng yǒu yī gè shāfā.", "The living room has a sofa.", "house"),
-    ("window", "窗户", "chuānghu", "请关上窗户。", "Qǐng guānshàng chuānghu.", "Please close the window.", "window"),
-    ("door", "门", "mén", "门没有锁。", "Mén méiyǒu suǒ.", "The door is not locked.", "window"),
-    ("elevator", "电梯", "diàntī", "电梯在左边。", "Diàntī zài zuǒbiān.", "The elevator is on the left.", "pin"),
-    ("stairs", "楼梯", "lóutī", "我走楼梯。", "Wǒ zǒu lóutī.", "I take the stairs.", "pin"),
-    ("neighbor", "邻居", "línjū", "我的邻居很友好。", "Wǒ de línjū hěn yǒuhǎo.", "My neighbor is friendly.", "heart"),
-    ("address", "地址", "dìzhǐ", "你的新地址是什么？", "Nǐ de xīn dìzhǐ shì shénme?", "What is your new address?", "envelope"),
-    ("mailbox", "信箱", "xìnxiāng", "信箱在门口。", "Xìnxiāng zài ménkǒu.", "The mailbox is at the entrance.", "envelope"),
-    ("electricity", "电", "diàn", "今天没有电。", "Jīntiān méiyǒu diàn.", "There is no electricity today.", "bolt"),
-    ("internet", "网络", "wǎngluò", "网络很慢。", "Wǎngluò hěn màn.", "The internet is slow.", "bolt"),
-    ("water", "水", "shuǐ", "我想喝水。", "Wǒ xiǎng hē shuǐ.", "I want to drink water.", "drop"),
-    ("leak", "漏水", "lòushuǐ", "水管漏水了。", "Shuǐguǎn lòushuǐ le.", "The pipe is leaking.", "drop"),
-    ("repair", "修理", "xiūlǐ", "请修理水龙头。", "Qǐng xiūlǐ shuǐlóngtóu.", "Please repair the faucet.", "clipboard"),
-    ("garbage", "垃圾", "lājī", "垃圾放在哪里？", "Lājī fàng zài nǎlǐ?", "Where do I put the garbage?", "leaf"),
-    ("washing machine", "洗衣机", "xǐyījī", "洗衣机在地下室。", "Xǐyījī zài dìxiàshì.", "The washing machine is in the basement.", "sparkle"),
-    ("parking space", "停车位", "tíngchēwèi", "这里有停车位吗？", "Zhèlǐ yǒu tíngchēwèi ma?", "Is there a parking space here?", "car"),
-]
-
 
 # ---------- Google Translate check ----------
 class CheckError(Exception):
@@ -169,25 +140,13 @@ def check_card(card: tuple) -> list:
 
 
 # RULE (owner, 2026-12-06): keep only cards Google Translate agrees with. A card Google
-# disagrees with is never accepted by hand; it is regenerated instead: the first variant
-# below that Google agrees with replaces it, then spare cards fill any gap.
-ALTERNATES = {
-    "apartment": [("apartment", "公寓", "gōngyù", "这个公寓很大。", "Zhège gōngyù hěn dà.", "This apartment is big.", "house")],
-    "key": [("lock", "门锁", "ménsuǒ", "门锁坏了。", "Ménsuǒ huài le.", "The door lock is broken.", "key")],
-    "microwave": [("oven", "烤箱", "kǎoxiāng", "烤箱在厨房里。", "Kǎoxiāng zài chúfáng lǐ.", "The oven is in the kitchen.", "sparkle")],
-    "garbage": [("balcony", "阳台", "yángtái", "阳台很小。", "Yángtái hěn xiǎo.", "The balcony is small.", "leaf")],
-}
-RESERVE = [
-    ("floor", "地板", "dìbǎn", "地板很干净。", "Dìbǎn hěn gānjìng.", "The floor is very clean.", "sparkle"),
-    ("wall", "墙", "qiáng", "墙是白色的。", "Qiáng shì báisè de.", "The wall is white.", "house"),
-    ("sofa", "沙发", "shāfā", "沙发很舒服。", "Shāfā hěn shūfu.", "The sofa is comfortable.", "house"),
-]
-
-
-def verify(cards=CARDS) -> tuple:
+# disagrees with is never accepted by hand; it is regenerated: the first ALTERNATES variant
+# Google agrees with replaces it, then RESERVE cards fill any gap.
+def verify(slug: str) -> tuple:
     """(passed cards, {english: problems}). Raises CheckError if the check cannot run."""
+    pack = flashcard_packs.PACKS[slug]
     ok, bad = [], {}
-    spare = list(RESERVE)
+    spare = list(pack["reserve"])
 
     def try_card(card):
         problems = check_card(card)
@@ -195,16 +154,16 @@ def verify(cards=CARDS) -> tuple:
             bad[card[0]] = problems
         return not problems
 
-    for card in cards:
+    for card in pack["cards"]:
         if try_card(card):
             ok.append(card)
             continue
-        for alt in ALTERNATES.get(card[0], []):
+        for alt in pack["alternates"].get(card[0], []):
             if try_card(alt):
                 ok.append(alt)
                 print(f"- {card[0]}: Google disagreed, regenerated as '{alt[0]}'")
                 break
-    while len(ok) < len(cards) and spare:   # fill gaps with spare cards that pass
+    while len(ok) < len(pack["cards"]) and spare:   # fill gaps with spare cards that pass
         card = spare.pop(0)
         if try_card(card):
             ok.append(card)
@@ -281,8 +240,9 @@ class CardGrid(Flowable):
         c.restoreState()
 
 
-def render(cards: list, path: Path) -> None:
+def render(cards: list, path: Path, slug: str) -> None:
     register_fonts()
+    TITLE, SUBTITLE, INTRO = pack_text(slug, len(cards))
     th = design.Theme(TITLE, SUBTITLE, INTRO)
     base = getSampleStyleSheet()
     intro = ParagraphStyle("In", parent=base["Normal"], fontSize=11.5, leading=17,
@@ -306,22 +266,111 @@ def render(cards: list, path: Path) -> None:
     doc.build(story)
 
 
+COVER_W, COVER_H = 1280, 720
+
+
+def make_cover(cards: list, slug: str, out: Path) -> None:
+    """Landscape 1280x720 store cover: title, facts and two real cards."""
+    import shutil
+    import subprocess
+    import tempfile
+    from reportlab.pdfgen import canvas
+    register_fonts()
+    title, subtitle, intro = pack_text(slug, len(cards))
+    th = design.Theme(title, subtitle, intro)
+    exe = shutil.which("pdftoppm")
+    if not exe:
+        raise RuntimeError("pdftoppm not found")
+    with tempfile.TemporaryDirectory() as tmp:
+        sheet = Path(tmp) / "cover.pdf"
+        c = canvas.Canvas(str(sheet), pagesize=(COVER_W, COVER_H))
+        design._cover_background(c, th, title)
+        x, w = 72, 560
+        c.setFillColor(colors.white)
+        c.setFont("Helvetica-Bold", 17)
+        c.drawString(x, 640, "PRINTABLE FLASHCARDS")
+        size = 56
+        while size > 28:
+            lines = simpleSplit(design.plain(title), "Helvetica-Bold", size, w)
+            if len(lines) <= 4:
+                break
+            size -= 4
+        y = 640 - 38 - size * 0.8
+        c.setFont("Helvetica-Bold", size)
+        for line in lines:
+            c.drawString(x, y, line)
+            y -= size * 1.12
+        y = 150
+        for text in (f"Print it ({th.paper} PDF)", "Pinyin with tone marks", f"{len(cards)} fold-over cards")[:3]:
+            design.draw_icon(c, "check", x + 17, y + 9, 17, th.primary, badge=colors.white)
+            c.setFillColor(colors.white)
+            c.setFont("Helvetica-Bold", 22)
+            c.drawString(x + 46, y + 1, text)
+            y += 44
+        # one card shown as two upright sides: front on top, back below
+        en, zh, py, ex_zh, ex_py, ex_en, icon = cards[0]
+        pw, ph = 470, 190
+        px, py0 = 740, 440
+        for label, top in (("FRONT", py0 + 100), ("BACK", py0 - 130)):
+            c.saveState()
+            c.setFillColor(colors.black)
+            c.setFillAlpha(0.12)
+            c.roundRect(px + 6, top - ph - 6, pw, ph, 14, stroke=0, fill=1)
+            c.restoreState()
+            c.setFillColor(colors.white)
+            c.roundRect(px, top - ph, pw, ph, 14, stroke=0, fill=1)
+            c.setFillColor(th.accent)
+            c.setFont("Helvetica-Bold", 14)
+            c.drawString(px + 20, top - 30, label)
+        design.draw_icon(c, icon, px + 60, py0 + 100 - ph / 2, 30, th.accent, badge=th.tint)
+        c.setFillColor(design.INK)
+        c.setFont("Latin-Bold", 46)
+        c.drawCentredString(px + pw / 2 + 30, py0 + 100 - ph / 2 - 14, en)
+        bt = py0 - 130
+        c.setFillColor(th.primary)
+        c.setFont("ZH", 56)
+        c.drawCentredString(px + pw / 2, bt - 78, zh)
+        c.setFillColor(design.INK)
+        c.setFont("Latin-Bold", 24)
+        c.drawCentredString(px + pw / 2, bt - 112, py)
+        c.setFillColor(design.MUTED)
+        c.setFont("ZH", 16)
+        c.drawCentredString(px + pw / 2, bt - 142, ex_zh)
+        c.setFont("Latin", 13)
+        c.drawCentredString(px + pw / 2, bt - 162, ex_en)
+        c.showPage()
+        c.save()
+        base = str(out.with_suffix("")) if out.suffix == ".png" else str(out)
+        subprocess.run([exe, "-png", "-r", "72", "-f", "1", "-l", "1", "-singlefile",
+                        str(sheet), base], check=True, capture_output=True, timeout=120)
+
+
 def main() -> int:
-    mode = sys.argv[1] if len(sys.argv) > 1 else "verify"
-    try:
-        ok, bad = verify()
-    except CheckError as exc:
-        print(f"CHECK FAILED, nothing built: {exc}")
-        return 1
-    print(f"{len(ok)} of {len(CARDS)} cards passed the Google Translate check")
-    for name, problems in bad.items():
-        print(f"- {name}: " + "; ".join(problems))
-    if mode == "build":
-        OUT_DIR.mkdir(exist_ok=True)
-        path = OUT_DIR / "chinese-english-flashcards-housing-and-moving.pdf"
-        render(ok, path)
-        print("wrote", path)
-    return 0
+    args = sys.argv[1:]
+    mode = args[0] if args else "verify"
+    slugs = args[1:] or list(flashcard_packs.PACKS)
+    code = 0
+    for slug in slugs:
+        try:
+            ok, bad = verify(slug)
+        except CheckError as exc:
+            print(f"CHECK FAILED, nothing built: {exc}")
+            return 1
+        total = len(flashcard_packs.PACKS[slug]["cards"])
+        print(f"[{slug}] {len(ok)} of {total} cards agree with Google Translate")
+        for name, problems in bad.items():
+            print(f"  - dropped/regenerated {name}: " + "; ".join(problems))
+        if mode == "build":
+            OUT_DIR.mkdir(exist_ok=True)
+            path = OUT_DIR / f"chinese-english-flashcards-{slug}.pdf"
+            render(ok, path, slug)
+            make_cover(ok, slug, path.with_suffix(".cover.png"))
+            path.with_suffix(".json").write_text(json.dumps(
+                {"type": "flashcards", "pack": slug, "cards": [list(x) for x in ok],
+                 "checked_with": "google-translate", "built": time.strftime("%Y-%m-%d")},
+                ensure_ascii=False, indent=1), encoding="utf-8")
+            print("wrote", path)
+    return code
 
 
 if __name__ == "__main__":

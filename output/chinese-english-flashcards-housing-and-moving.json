@@ -1,0 +1,296 @@
+{
+ "type": "flashcards",
+ "pack": "housing-and-moving",
+ "cards": [
+  [
+   "apartment",
+   "公寓",
+   "gōngyù",
+   "这个公寓很大。",
+   "Zhège gōngyù hěn dà.",
+   "This apartment is big.",
+   "house"
+  ],
+  [
+   "landlord",
+   "房东",
+   "fángdōng",
+   "房东住在楼下。",
+   "Fángdōng zhù zài lóuxià.",
+   "The landlord lives downstairs.",
+   "key"
+  ],
+  [
+   "tenant",
+   "租客",
+   "zūkè",
+   "租客每个月付房租。",
+   "Zūkè měi gè yuè fù fángzū.",
+   "The tenant pays rent every month.",
+   "key"
+  ],
+  [
+   "rent",
+   "房租",
+   "fángzū",
+   "房租是多少？",
+   "Fángzū shì duōshao?",
+   "How much is the rent?",
+   "coin"
+  ],
+  [
+   "lease",
+   "租约",
+   "zūyuē",
+   "请仔细看租约。",
+   "Qǐng zǐxì kàn zūyuē.",
+   "Please read the lease carefully.",
+   "clipboard"
+  ],
+  [
+   "deposit",
+   "押金",
+   "yājīn",
+   "我付了押金。",
+   "Wǒ fùle yājīn.",
+   "I paid the deposit.",
+   "coin"
+  ],
+  [
+   "lock",
+   "门锁",
+   "ménsuǒ",
+   "门锁坏了。",
+   "Ménsuǒ huài le.",
+   "The door lock is broken.",
+   "key"
+  ],
+  [
+   "box",
+   "箱子",
+   "xiāngzi",
+   "我需要更多箱子。",
+   "Wǒ xūyào gèng duō xiāngzi.",
+   "I need more boxes.",
+   "box"
+  ],
+  [
+   "to move house",
+   "搬家",
+   "bānjiā",
+   "我们下周搬家。",
+   "Wǒmen xià zhōu bānjiā.",
+   "We are moving next week.",
+   "box"
+  ],
+  [
+   "furniture",
+   "家具",
+   "jiājù",
+   "这些家具很重。",
+   "Zhèxiē jiājù hěn zhòng.",
+   "This furniture is heavy.",
+   "box"
+  ],
+  [
+   "refrigerator",
+   "冰箱",
+   "bīngxiāng",
+   "冰箱里有牛奶。",
+   "Bīngxiāng lǐ yǒu niúnǎi.",
+   "There is milk in the refrigerator.",
+   "snowflake"
+  ],
+  [
+   "oven",
+   "烤箱",
+   "kǎoxiāng",
+   "烤箱在厨房里。",
+   "Kǎoxiāng zài chúfáng lǐ.",
+   "The oven is in the kitchen.",
+   "sparkle"
+  ],
+  [
+   "heater",
+   "暖气",
+   "nuǎnqì",
+   "暖气坏了。",
+   "Nuǎnqì huài le.",
+   "The heater is broken.",
+   "flame"
+  ],
+  [
+   "kitchen",
+   "厨房",
+   "chúfáng",
+   "厨房很干净。",
+   "Chúfáng hěn gānjìng.",
+   "The kitchen is very clean.",
+   "sparkle"
+  ],
+  [
+   "bedroom",
+   "卧室",
+   "wòshì",
+   "卧室在二楼。",
+   "Wòshì zài èr lóu.",
+   "The bedroom is on the second floor.",
+   "house"
+  ],
+  [
+   "bathroom",
+   "卫生间",
+   "wèishēngjiān",
+   "卫生间在哪里？",
+   "Wèishēngjiān zài nǎlǐ?",
+   "Where is the bathroom?",
+   "drop"
+  ],
+  [
+   "living room",
+   "客厅",
+   "kètīng",
+   "客厅有一个沙发。",
+   "Kètīng yǒu yī gè shāfā.",
+   "The living room has a sofa.",
+   "house"
+  ],
+  [
+   "window",
+   "窗户",
+   "chuānghu",
+   "请关上窗户。",
+   "Qǐng guānshàng chuānghu.",
+   "Please close the window.",
+   "window"
+  ],
+  [
+   "door",
+   "门",
+   "mén",
+   "门没有锁。",
+   "Mén méiyǒu suǒ.",
+   "The door is not locked.",
+   "window"
+  ],
+  [
+   "elevator",
+   "电梯",
+   "diàntī",
+   "电梯在左边。",
+   "Diàntī zài zuǒbiān.",
+   "The elevator is on the left.",
+   "pin"
+  ],
+  [
+   "stairs",
+   "楼梯",
+   "lóutī",
+   "我走楼梯。",
+   "Wǒ zǒu lóutī.",
+   "I take the stairs.",
+   "pin"
+  ],
+  [
+   "neighbor",
+   "邻居",
+   "línjū",
+   "我的邻居很友好。",
+   "Wǒ de línjū hěn yǒuhǎo.",
+   "My neighbor is friendly.",
+   "heart"
+  ],
+  [
+   "address",
+   "地址",
+   "dìzhǐ",
+   "你的新地址是什么？",
+   "Nǐ de xīn dìzhǐ shì shénme?",
+   "What is your new address?",
+   "envelope"
+  ],
+  [
+   "mailbox",
+   "信箱",
+   "xìnxiāng",
+   "信箱在门口。",
+   "Xìnxiāng zài ménkǒu.",
+   "The mailbox is at the entrance.",
+   "envelope"
+  ],
+  [
+   "electricity",
+   "电",
+   "diàn",
+   "今天没有电。",
+   "Jīntiān méiyǒu diàn.",
+   "There is no electricity today.",
+   "bolt"
+  ],
+  [
+   "internet",
+   "网络",
+   "wǎngluò",
+   "网络很慢。",
+   "Wǎngluò hěn màn.",
+   "The internet is slow.",
+   "bolt"
+  ],
+  [
+   "water",
+   "水",
+   "shuǐ",
+   "我想喝水。",
+   "Wǒ xiǎng hē shuǐ.",
+   "I want to drink water.",
+   "drop"
+  ],
+  [
+   "leak",
+   "漏水",
+   "lòushuǐ",
+   "水管漏水了。",
+   "Shuǐguǎn lòushuǐ le.",
+   "The pipe is leaking.",
+   "drop"
+  ],
+  [
+   "repair",
+   "修理",
+   "xiūlǐ",
+   "请修理水龙头。",
+   "Qǐng xiūlǐ shuǐlóngtóu.",
+   "Please repair the faucet.",
+   "clipboard"
+  ],
+  [
+   "balcony",
+   "阳台",
+   "yángtái",
+   "阳台很小。",
+   "Yángtái hěn xiǎo.",
+   "The balcony is small.",
+   "leaf"
+  ],
+  [
+   "washing machine",
+   "洗衣机",
+   "xǐyījī",
+   "洗衣机在地下室。",
+   "Xǐyījī zài dìxiàshì.",
+   "The washing machine is in the basement.",
+   "sparkle"
+  ],
+  [
+   "parking space",
+   "停车位",
+   "tíngchēwèi",
+   "这里有停车位吗？",
+   "Zhèlǐ yǒu tíngchēwèi ma?",
+   "Is there a parking space here?",
+   "car"
+  ]
+ ],
+ "checked_with": "google-translate",
+ "built": "2026-12-06"
+}
