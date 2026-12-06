@@ -300,6 +300,50 @@ class Pipeline(Base):
         self.assertEqual(self.uploads, [])
 
 
+class Wikipedia(unittest.TestCase):
+    def test_rate_limit_is_retried_and_articles_cached(self):
+        import io
+        import urllib.error
+        import urllib.request
+        real = shorts.wiki_article
+        calls = []
+        ok = json.dumps({"query": {"pages": [{"title": "Spoon", "extract": ARTICLE * 2,
+                                              "fullurl": "https://en.wikipedia.org/wiki/Spoon"}]}})
+
+        def fake_open(req, timeout=0):
+            calls.append(req.full_url)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {"Retry-After": "1"}, None)
+            return io.BytesIO(ok.encode())
+        saved = (urllib.request.urlopen, shorts.time.sleep)
+        urllib.request.urlopen, shorts.time.sleep = fake_open, lambda s: None
+        shorts._ARTICLES.clear()
+        try:
+            art = real("Spoon")
+            again = real("spoon")
+        finally:
+            urllib.request.urlopen, shorts.time.sleep = saved
+            shorts._ARTICLES.clear()
+        self.assertEqual(art[0], "Spoon")
+        self.assertIs(again, art)
+        self.assertEqual(len(calls), 2)
+
+    def test_forbidden_fails_closed(self):
+        import urllib.error
+        import urllib.request
+
+        def fake_open(req, timeout=0):
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+        saved = (urllib.request.urlopen, shorts.time.sleep)
+        urllib.request.urlopen, shorts.time.sleep = fake_open, lambda s: None
+        shorts._ARTICLES.clear()
+        try:
+            with self.assertRaisesRegex(shorts.SourceError, "HTTP 403"):
+                shorts.wiki_article("Spoon")
+        finally:
+            urllib.request.urlopen, shorts.time.sleep = saved
+
+
 class Words(Base):
     def test_word_must_come_from_offered_list(self):
         cards = [(f"w{i}", "字", "zì", "例子。", "lìzi.", "Example.", "star") for i in range(12)]
