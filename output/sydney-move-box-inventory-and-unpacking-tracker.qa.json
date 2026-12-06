@@ -39,7 +39,8 @@
     ]
   },
   "sensitive": false,
-  "audit": {
+  "made": "2026-12-06",
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -60,5 +61,14 @@
       "law claim: council fines"
     ]
   },
-  "made": "2026-12-06"
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "fixed duplicated word in a heading",
+      "replaced two garbled 'check your lease or official sources' lines with concrete tasks",
+      "replaced vague transit documentation and claim-form lines with plain tasks"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  }
 }

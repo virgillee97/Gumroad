@@ -24,7 +24,7 @@
         "Note the specific room where the box belongs in the new flat",
         "Check off inventory items as you pack them into the box",
         "Store a digital photograph of the open box contents in a dedicated album",
-        "Cross-reference fragile item counts against your transit documentation limits"
+        "Write the number of fragile boxes on the removalist's inventory sheet"
       ]
     },
     {
@@ -40,14 +40,14 @@
       ]
     },
     {
-      "heading": "Strata and Building Management Management",
+      "heading": "Strata and Building Rules",
       "body": "Manage box movement efficiently around strict apartment building rules.",
       "checklist": [
-        "Check your lease or official sources regarding loading dock height clearance limits",
+        "Ask building management for the loading dock height clearance and pass it to your removalist",
         "Confirm the approved service elevator time slot with building management",
         "Affix protective padding to heavy boxes destined for tight stairwells",
         "Keep moving dollies within approved common property pathways",
-        "Coordinate box offloading schedules with the truck driver to check your lease or official sources"
+        "Agree the box offloading order with the truck driver so boxes go straight to their rooms"
       ]
     },
     {
@@ -56,8 +56,8 @@
       "checklist": [
         "Audit all master inventory row entries against unpacked room totals",
         "Inspect high-value items against your pre-move photo album records",
-        "Schedule official collection or recycling drop-off for remaining cardboard boxes",
-        "File transit damage claim forms for any compromised box contents",
+        "Book a cardboard recycling drop-off or give leftover boxes to someone else who is moving",
+        "Photograph any damaged box contents and tell your removalist as soon as you find them",
         "Archive the completed digital photo album and inventory log for future reference"
       ]
     }
