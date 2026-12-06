@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [
+    "legal or regulatory claim 'bylaws': Check strata bylaws regarding loading dock height clearance limits",
+    "legal or regulatory claim 'fines': Coordinate box offloading schedules with the truck driver to avoid council fines"
+  ],
+  "judge_problems": [
+    "Heading duplication typo in Section 4: 'Strata and Building Management Management' repeats the word management.",
+    "Section 4, item 3 suggests affixing protective padding to heavy boxes rather than protecting the building's walls or common property lift interiors as typical for strata rules.",
+    "Tracker row counts (15 and 12) are too low for a standard apartment move, as most moves require tracking significantly more boxes.",
+    "Item under High-Value items recommends storing passports, jewellery, and signed property deeds in a personal handbag, which is a good tip but lacks instruction to ensure these items are kept physically secure on your person at all times during transit."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 2.6,
+    "scores": {
+      "specificity": 2,
+      "actionability": 3,
+      "accuracy_safety": 4,
+      "promise_delivered": 2,
+      "depth_uniqueness": 2
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The title and subtitle mention Sydney, Australia, but the content contains zero localized details, specific tips for Sydney moving logistics (such as parking permits, strata building lift bookings, or narrow streets), making it generic.",
+      "Checklist item 'List high-value items separately and store them in your personal bag' is a general packing tip but lacks specific guidance on what constitutes a high-value item for a move.",
+      "Checklist item 'Store a digital photograph of the open box contents on your phone' is a helpful tip, but does not specify how to organize these photos to correlate with box numbers.",
+      "Scores are adjusted downward for depth and uniqueness because the steps are standard moving advice applicable to any city globally, failing to deliver deeply on the Sydney-specific promise."
+    ]
+  },
+  "sensitive": false,
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Check your lease or official sources regarding loading dock height clearance limits",
+        "type": "government_process",
+        "needs_official_source": true
+      },
+      {
+        "text": "Coordinate box offloading schedules with the truck driver to check your lease or official sources",
+        "type": "other",
+        "needs_official_source": true
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": true,
+    "first_problems": [
+      "law claim: council fines"
+    ]
+  },
+  "made": "2026-12-06"
+}

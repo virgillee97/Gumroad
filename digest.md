@@ -54,3 +54,10 @@
 - AUDIT FAILED | the-irregular-income-monthly-budget-reset | advice risk: The product provides specific instructions on how to handle tax money ('Move the amount you plan to keep for income tax into a separate savings account'), which could be construed as specific tax or financial planning guidance.; advice risk: The entire checklist functions as a step-by-step personal finance management and budgeting methodology, which borders on professional financial advisory content.
 - first-draft score this run 3.3, previous runs 3.9; 0 lessons refreshed
 - 1 products ready, 1 rejected, 1 errors, 10 topics were pending
+
+## 2026-12-06
+- PASSED 4.0 | Sydney Move Box Inventory and Unpacking Tracker (sydney-move-box-inventory-and-unpacking-tracker.pdf) | tracker: moving box inventory and unpacking tracker for a move in Sydney, Australia | pipeline-ready
+- PASSED 4.2 | Auckland Renter Furniture Sizing and Room Layout Measurement Sheet (auckland-renter-furniture-sizing-and-room-layout-measurement.pdf) | tracker: furniture sizing and room layout measurements sheet for renters in Auckland, New Zealand | pipeline-ready
+- REJECTED 3.8 | The checklist treats Enbridge Gas and water management as universal steps for all Toronto renters, but most Toronto apartment condos do not have individual gas meters or separate water bills; this can confuse newcomers.; The section on water assumes renters might manage water accounts directly, which is incorrect for almost all Toronto tenants since water is managed by Toronto Hydro for specific buildings or included in maintenance fees/rent.; Item 'Test circuit breakers in the breaker panel to ensure proper power flow' is slightly vague regarding safety precautions for renters who may not know how to handle electrical panels. | utility setup and internet connection day checklist for newcomers in Toronto, Canada
+- first-draft score this run 3.33, previous runs 3.7; 8 lessons refreshed
+- 2 products ready, 1 rejected, 0 errors, 8 topics were pending, 2/50 made today, 2 waiting for review
