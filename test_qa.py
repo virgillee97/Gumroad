@@ -225,6 +225,10 @@ class T(unittest.TestCase):
         # the next generation prompt carries the lesson
         self.assertIn("Name a concrete object", gp.build_prompt("t"))
 
+    def test_lessons_prompt_keeps_place_and_number_rules(self):
+        self.assertIn("country or city its", lessons.PROMPT)
+        self.assertIn("never invented ratings", lessons.PROMPT)
+
     def test_lessons_failure_keeps_old_lessons(self):
         Path("lessons.txt").write_text("- old\n") if False else None
         f = Fake([product()], [{"problems": ["p"] * 7, "scores": BAD["scores"]}, GOOD],
@@ -913,6 +917,22 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(st["done"], [TOPIC])
         self.assertIn("STAGE ERROR (will retry) | audit backlog", dg)
         self.assertIn("- health:", dg)
+
+    def test_daily_cap_still_reaudits_hand_edits(self):
+        code, st, dg, files = self.run_weekly(Fake([product()], [GOOD]))
+        q = next(Path("output").glob("*.qa.json"))
+        r = json.loads(q.read_text())
+        r["previous_audit"] = r.pop("audit")
+        r["manual_edit"] = {"date": "2026-12-06"}
+        q.write_text(json.dumps(r))
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        Path("daily.json").write_text(json.dumps({"date": today, "count": wr.DAILY_CAP}))
+        f = Fake([product()], [GOOD])
+        self.again(f)
+        self.assertEqual(f.calls, ["judge", "audit"])  # re-score and re-audit, no new product
+        r = json.loads(q.read_text())
+        self.assertTrue(r["audit"]["passed"])
+        self.assertIn("no new products", Path("digest.md").read_text())
 
     def test_crash_counts_as_failed_run(self):
         orig = wr.load_state

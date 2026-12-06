@@ -32,13 +32,13 @@ SITE_NAME = "Easy Planner Printables"
 # Pinterest titles and descriptions (same text as promo/POSTING.md)
 PIN_TEXT = {
     "housing-and-moving": (
-        "Chinese Vocabulary Flashcards for Renters: 32 Printable Cards",
-        "Learn 32 Chinese words for renting and moving house: landlord, lease, deposit, heater "
+        "Chinese Vocabulary Flashcards for Renters: {n} Printable Cards",
+        "Learn {n} Chinese words for renting and moving house: landlord, lease, deposit, heater "
         "and more. Each fold-over card has English on the front and Chinese characters, Pinyin "
         "with tone marks and an example sentence on the back. Printable PDF."),
     "kitchen-and-food": (
-        "Chinese Food Vocabulary Flashcards: 32 Printable Kitchen Words",
-        "Learn 32 Chinese words for the kitchen and the table: rice, tea, chopsticks, bowl, "
+        "Chinese Food Vocabulary Flashcards: {n} Printable Kitchen Words",
+        "Learn {n} Chinese words for the kitchen and the table: rice, tea, chopsticks, bowl, "
         "breakfast and more. Each fold-over card has English on the front and Chinese characters, "
         "Pinyin with tone marks and an example sentence on the back. Printable PDF."),
 }
@@ -79,7 +79,8 @@ def products():
         if not (qa.get("audit") or {}).get("passed"):
             continue                       # never promote anything that has not passed the audit
         title, subtitle, _ = flashcards.pack_text(slug, len(d["cards"]))
-        pin_title, pin_desc = PIN_TEXT[slug]
+        n = len(d["cards"])
+        pin_title, pin_desc = (x.format(n=n) for x in PIN_TEXT[slug])
         out.append({"slug": slug, "title": title, "subtitle": subtitle, "pin_title": pin_title,
                     "pin_desc": pin_desc, "buy": f"{STORE}/l/{permalink}", "built": d.get("built", "")})
     return out

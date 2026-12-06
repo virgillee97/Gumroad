@@ -289,6 +289,654 @@
    "Dōngtiān hěn gānzào.",
    "Winter is very dry.",
    "flame"
+  ],
+  [
+   "thunder",
+   "雷",
+   "léi",
+   "今天有雷声。",
+   "Jīntiān yǒu léishēng.",
+   "There is thunder today.",
+   "bolt"
+  ],
+  [
+   "lightning",
+   "闪电",
+   "shǎndiàn",
+   "我看到了闪电。",
+   "Wǒ kàndào le shǎndiàn.",
+   "I saw lightning.",
+   "bolt"
+  ],
+  [
+   "storm",
+   "暴风雨",
+   "bàofēngyǔ",
+   "今天有暴风雨。",
+   "Jīntiān yǒu bàofēngyǔ.",
+   "There is a storm today.",
+   "bolt"
+  ],
+  [
+   "typhoon",
+   "台风",
+   "táifēng",
+   "台风来了。",
+   "Táifēng lái le.",
+   "The typhoon is coming.",
+   "wind"
+  ],
+  [
+   "heavy rain",
+   "大雨",
+   "dàyǔ",
+   "昨天下大雨。",
+   "Zuótiān xià dàyǔ.",
+   "It rained heavily yesterday.",
+   "drop"
+  ],
+  [
+   "heavy snow",
+   "大雪",
+   "dàxuě",
+   "明天会下大雪。",
+   "Míngtiān huì xià dàxuě.",
+   "It will snow heavily tomorrow.",
+   "snowflake"
+  ],
+  [
+   "snowman",
+   "雪人",
+   "xuěrén",
+   "孩子们堆了一个雪人。",
+   "Háizimen duīle yī gè xuěrén.",
+   "The children built a snowman.",
+   "snowflake"
+  ],
+  [
+   "snowflake",
+   "雪花",
+   "xuěhuā",
+   "雪花很漂亮。",
+   "Xuěhuā hěn piàoliang.",
+   "The snowflakes are beautiful.",
+   "snowflake"
+  ],
+  [
+   "raindrop",
+   "雨滴",
+   "yǔdī",
+   "窗户上有雨滴。",
+   "Chuānghu shàng yǒu yǔdī.",
+   "There are raindrops on the window.",
+   "drop"
+  ],
+  [
+   "puddle",
+   "水坑",
+   "shuǐkēng",
+   "路上有一个水坑。",
+   "Lù shàng yǒu yī gè shuǐkēng.",
+   "There is a puddle on the road.",
+   "drop"
+  ],
+  [
+   "frost",
+   "霜",
+   "shuāng",
+   "草上有霜。",
+   "Cǎo shàng yǒu shuāng.",
+   "There is frost on the grass.",
+   "snowflake"
+  ],
+  [
+   "sunrise",
+   "日出",
+   "rìchū",
+   "我喜欢看日出。",
+   "Wǒ xǐhuan kàn rìchū.",
+   "I like watching the sunrise.",
+   "sparkle"
+  ],
+  [
+   "sunset",
+   "日落",
+   "rìluò",
+   "日落很美。",
+   "Rìluò hěn měi.",
+   "The sunset is beautiful.",
+   "sparkle"
+  ],
+  [
+   "shade",
+   "树荫",
+   "shùyīn",
+   "我们坐在树荫下。",
+   "Wǒmen zuò zài shùyīn xià.",
+   "We sit in the shade of the tree.",
+   "leaf"
+  ],
+  [
+   "shadow",
+   "影子",
+   "yǐngzi",
+   "我看到了我的影子。",
+   "Wǒ kàndào le wǒ de yǐngzi.",
+   "I saw my shadow.",
+   "star"
+  ],
+  [
+   "warm",
+   "暖和",
+   "nuǎnhuo",
+   "今天很暖和。",
+   "Jīntiān hěn nuǎnhuo.",
+   "It is very warm today.",
+   "flame"
+  ],
+  [
+   "Celsius",
+   "摄氏度",
+   "shèshìdù",
+   "今天三十摄氏度。",
+   "Jīntiān sānshí shèshìdù.",
+   "It is thirty degrees Celsius today.",
+   "clipboard"
+  ],
+  [
+   "high temperature",
+   "高温",
+   "gāowēn",
+   "今天是高温。",
+   "Jīntiān shì gāowēn.",
+   "Today is high temperature.",
+   "flame"
+  ],
+  [
+   "low temperature",
+   "低温",
+   "dīwēn",
+   "今天是低温。",
+   "Jīntiān shì dīwēn.",
+   "Today is low temperature.",
+   "snowflake"
+  ],
+  [
+   "flower",
+   "花",
+   "huā",
+   "春天花开了。",
+   "Chūntiān huā kāi le.",
+   "In spring the flowers bloom.",
+   "leaf"
+  ],
+  [
+   "tree",
+   "树",
+   "shù",
+   "这棵树很高。",
+   "Zhè kē shù hěn gāo.",
+   "This tree is very tall.",
+   "leaf"
+  ],
+  [
+   "grass",
+   "草",
+   "cǎo",
+   "草是绿色的。",
+   "Cǎo shì lǜsè de.",
+   "The grass is green.",
+   "leaf"
+  ],
+  [
+   "mountain",
+   "山",
+   "shān",
+   "那座山很高。",
+   "Nà zuò shān hěn gāo.",
+   "That mountain is very high.",
+   "pin"
+  ],
+  [
+   "lake",
+   "湖",
+   "hú",
+   "这个湖很大。",
+   "Zhège hú hěn dà.",
+   "This lake is very big.",
+   "drop"
+  ],
+  [
+   "sea",
+   "大海",
+   "dàhǎi",
+   "大海很蓝。",
+   "Dàhǎi hěn lán.",
+   "The sea is very blue.",
+   "drop"
+  ],
+  [
+   "forest",
+   "森林",
+   "sēnlín",
+   "森林很大。",
+   "Sēnlín hěn dà.",
+   "The forest is very big.",
+   "leaf"
+  ],
+  [
+   "field",
+   "田野",
+   "tiányě",
+   "田野是绿色的。",
+   "Tiányě shì lǜsè de.",
+   "The field is green.",
+   "leaf"
+  ],
+  [
+   "seed",
+   "种子",
+   "zhǒngzi",
+   "春天我们种种子。",
+   "Chūntiān wǒmen zhòng zhǒngzi.",
+   "In spring we plant seeds.",
+   "leaf"
+  ],
+  [
+   "harvest",
+   "收获",
+   "shōuhuò",
+   "秋天是收获的季节。",
+   "Qiūtiān shì shōuhuò de jìjié.",
+   "Autumn is the harvest season.",
+   "leaf"
+  ],
+  [
+   "fallen leaves",
+   "落叶",
+   "luòyè",
+   "地上有很多落叶。",
+   "Dìshàng yǒu hěn duō luòyè.",
+   "There are many fallen leaves on the ground.",
+   "leaf"
+  ],
+  [
+   "shirt",
+   "衬衫",
+   "chènshān",
+   "我穿白色的衬衫。",
+   "Wǒ chuān báisè de chènshān.",
+   "I wear a white shirt.",
+   "heart"
+  ],
+  [
+   "shorts",
+   "短裤",
+   "duǎnkù",
+   "夏天我穿短裤。",
+   "Xiàtiān wǒ chuān duǎnkù.",
+   "In summer I wear shorts.",
+   "heart"
+  ],
+  [
+   "skirt",
+   "裙子",
+   "qúnzi",
+   "这条裙子很漂亮。",
+   "Zhè tiáo qúnzi hěn piàoliang.",
+   "This skirt is beautiful.",
+   "heart"
+  ],
+  [
+   "sweater",
+   "毛衣",
+   "máoyī",
+   "冬天我穿毛衣。",
+   "Dōngtiān wǒ chuān máoyī.",
+   "In winter I wear a sweater.",
+   "snowflake"
+  ],
+  [
+   "jacket",
+   "夹克",
+   "jiákè",
+   "我有一件夹克。",
+   "Wǒ yǒu yī jiàn jiákè.",
+   "I have a jacket.",
+   "heart"
+  ],
+  [
+   "raincoat",
+   "雨衣",
+   "yǔyī",
+   "我有一件雨衣。",
+   "Wǒ yǒu yī jiàn yǔyī.",
+   "I have a raincoat.",
+   "drop"
+  ],
+  [
+   "boots",
+   "靴子",
+   "xuēzi",
+   "我有一双靴子。",
+   "Wǒ yǒu yī shuāng xuēzi.",
+   "I have a pair of boots.",
+   "snowflake"
+  ],
+  [
+   "rain boots",
+   "雨靴",
+   "yǔxuē",
+   "我有一双雨靴。",
+   "Wǒ yǒu yī shuāng yǔxuē.",
+   "I have a pair of rain boots.",
+   "drop"
+  ],
+  [
+   "sandals",
+   "凉鞋",
+   "liángxié",
+   "夏天我穿凉鞋。",
+   "Xiàtiān wǒ chuān liángxié.",
+   "In summer I wear sandals.",
+   "sparkle"
+  ],
+  [
+   "sunglasses",
+   "太阳镜",
+   "tàiyángjìng",
+   "我有一副太阳镜。",
+   "Wǒ yǒu yī fù tàiyángjìng.",
+   "I have a pair of sunglasses.",
+   "sparkle"
+  ],
+  [
+   "straw hat",
+   "草帽",
+   "cǎomào",
+   "我有一顶草帽。",
+   "Wǒ yǒu yī dǐng cǎomào.",
+   "I have a straw hat.",
+   "sparkle"
+  ],
+  [
+   "down jacket",
+   "羽绒服",
+   "yǔróngfú",
+   "冬天我穿羽绒服。",
+   "Dōngtiān wǒ chuān yǔróngfú.",
+   "In winter I wear a down jacket.",
+   "snowflake"
+  ],
+  [
+   "swimsuit",
+   "泳衣",
+   "yǒngyī",
+   "我有一件泳衣。",
+   "Wǒ yǒu yī jiàn yǒngyī.",
+   "I have a swimsuit.",
+   "drop"
+  ],
+  [
+   "today",
+   "今天",
+   "jīntiān",
+   "今天天气很好。",
+   "Jīntiān tiānqì hěn hǎo.",
+   "The weather is nice today.",
+   "calendar"
+  ],
+  [
+   "tomorrow",
+   "明天",
+   "míngtiān",
+   "明天会下雨。",
+   "Míngtiān huì xià yǔ.",
+   "It will rain tomorrow.",
+   "calendar"
+  ],
+  [
+   "yesterday",
+   "昨天",
+   "zuótiān",
+   "昨天很冷。",
+   "Zuótiān hěn lěng.",
+   "Yesterday was cold.",
+   "calendar"
+  ],
+  [
+   "noon",
+   "中午",
+   "zhōngwǔ",
+   "中午很热。",
+   "Zhōngwǔ hěn rè.",
+   "It is hot at noon.",
+   "calendar"
+  ],
+  [
+   "afternoon",
+   "下午",
+   "xiàwǔ",
+   "下午会下雨。",
+   "Xiàwǔ huì xià yǔ.",
+   "It will rain in the afternoon.",
+   "calendar"
+  ],
+  [
+   "weekend",
+   "周末",
+   "zhōumò",
+   "周末天气很好。",
+   "Zhōumò tiānqì hěn hǎo.",
+   "The weather is nice on the weekend.",
+   "calendar"
+  ],
+  [
+   "daytime",
+   "白天",
+   "báitiān",
+   "白天很热。",
+   "Báitiān hěn rè.",
+   "It is hot in the daytime.",
+   "calendar"
+  ],
+  [
+   "swim",
+   "游泳",
+   "yóuyǒng",
+   "夏天我喜欢游泳。",
+   "Xiàtiān wǒ xǐhuan yóuyǒng.",
+   "In summer I like to swim.",
+   "drop"
+  ],
+  [
+   "picnic",
+   "野餐",
+   "yěcān",
+   "春天我们去野餐。",
+   "Chūntiān wǒmen qù yěcān.",
+   "In spring we go on a picnic.",
+   "leaf"
+  ],
+  [
+   "ski",
+   "滑雪",
+   "huáxuě",
+   "冬天我们去滑雪。",
+   "Dōngtiān wǒmen qù huáxuě.",
+   "In winter we go skiing.",
+   "snowflake"
+  ],
+  [
+   "kite",
+   "风筝",
+   "fēngzheng",
+   "春天我们放风筝。",
+   "Chūntiān wǒmen fàng fēngzheng.",
+   "In spring we fly kites.",
+   "wind"
+  ],
+  [
+   "air",
+   "空气",
+   "kōngqì",
+   "山上的空气很好。",
+   "Shān shàng de kōngqì hěn hǎo.",
+   "The air on the mountain is good.",
+   "wind"
+  ],
+  [
+   "ground",
+   "地面",
+   "dìmiàn",
+   "地面是湿的。",
+   "Dìmiàn shì shī de.",
+   "The ground is wet.",
+   "drop"
+  ],
+  [
+   "pond",
+   "池塘",
+   "chítáng",
+   "池塘里有鱼。",
+   "Chítáng lǐ yǒu yú.",
+   "There are fish in the pond.",
+   "drop"
+  ],
+  [
+   "sand",
+   "沙子",
+   "shāzi",
+   "海边有很多沙子。",
+   "Hǎibiān yǒu hěn duō shāzi.",
+   "There is a lot of sand at the beach.",
+   "sparkle"
+  ],
+  [
+   "wave",
+   "海浪",
+   "hǎilàng",
+   "海浪很大。",
+   "Hǎilàng hěn dà.",
+   "The waves are big.",
+   "drop"
+  ],
+  [
+   "island",
+   "岛",
+   "dǎo",
+   "那个岛很小。",
+   "Nàge dǎo hěn xiǎo.",
+   "That island is small.",
+   "pin"
+  ],
+  [
+   "wet",
+   "湿",
+   "shī",
+   "衣服湿了。",
+   "Yīfu shī le.",
+   "The clothes are wet.",
+   "drop"
+  ],
+  [
+   "leaves",
+   "树叶",
+   "shùyè",
+   "秋天树叶变黄了。",
+   "Qiūtiān shùyè biàn huáng le.",
+   "In autumn the leaves turn yellow.",
+   "leaf"
+  ],
+  [
+   "desert",
+   "沙漠",
+   "shāmò",
+   "沙漠很干燥。",
+   "Shāmò hěn gānzào.",
+   "The desert is very dry.",
+   "flame"
+  ],
+  [
+   "sunflower",
+   "向日葵",
+   "xiàngrìkuí",
+   "夏天向日葵开了。",
+   "Xiàtiān xiàngrìkuí kāi le.",
+   "In summer the sunflowers bloom.",
+   "leaf"
+  ],
+  [
+   "bamboo",
+   "竹子",
+   "zhúzi",
+   "山上有很多竹子。",
+   "Shān shàng yǒu hěn duō zhúzi.",
+   "There is a lot of bamboo on the mountain.",
+   "leaf"
+  ],
+  [
+   "cherry blossom",
+   "樱花",
+   "yīnghuā",
+   "春天樱花开了。",
+   "Chūntiān yīnghuā kāi le.",
+   "In spring the cherry blossoms bloom.",
+   "leaf"
+  ],
+  [
+   "moonlight",
+   "月光",
+   "yuèguāng",
+   "月光很亮。",
+   "Yuèguāng hěn liàng.",
+   "The moonlight is very bright.",
+   "star"
+  ],
+  [
+   "snowball",
+   "雪球",
+   "xuěqiú",
+   "孩子们在玩雪球。",
+   "Háizimen zài wán xuěqiú.",
+   "The children are playing with snowballs.",
+   "snowflake"
+  ],
+  [
+   "thermometer",
+   "温度计",
+   "wēndùjì",
+   "温度计在墙上。",
+   "Wēndùjì zài qiáng shàng.",
+   "The thermometer is on the wall.",
+   "clipboard"
+  ],
+  [
+   "tent",
+   "帐篷",
+   "zhàngpeng",
+   "夏天我们住帐篷。",
+   "Xiàtiān wǒmen zhù zhàngpeng.",
+   "In summer we stay in a tent.",
+   "house"
+  ],
+  [
+   "snowy day",
+   "雪天",
+   "xuětiān",
+   "我喜欢雪天。",
+   "Wǒ xǐhuan xuětiān.",
+   "I like snowy days.",
+   "snowflake"
+  ],
+  [
+   "dew",
+   "露水",
+   "lùshuǐ",
+   "草上有露水。",
+   "Cǎo shàng yǒu lùshuǐ.",
+   "There is dew on the grass.",
+   "drop"
   ]
  ],
  "checked_with": "google-translate",

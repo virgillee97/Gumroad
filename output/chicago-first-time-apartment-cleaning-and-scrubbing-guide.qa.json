@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "revised": false,
+  "passed": true,
+  "overall": 4.0,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 4,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The checklist item 'unless the oven is self-cleaning, spray oven cleaner as its label says with a window open, wait 30 minutes, then scrub' is overly casual and lacks specific safety gear instructions required for caustic oven cleaners (such as eye protection).",
+    "The instruction 'use one cleaning product at a time, and rinse the surface with water before switching products' is a good basic chemical safety measure, but mixing specific chemicals like vinegar and bleach (though not explicitly mentioned here) requires a more explicit warning about dangerous gas reactions."
+  ],
+  "sensitive": false,
+  "made": "2026-12-06",
+  "topic": "first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States",
+  "previous_audit": {
+    "passed": false,
+    "claims": [],
+    "problems": [
+      "harm risk: Mixing bleach or mildew spray with vinegar, ammonia, or other cleaners can create toxic chlorine gas or hazardous chemical reactions, posing a physical health hazard."
+    ],
+    "version": 2,
+    "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "cleaner-safety line reworded to one product at a time, rinse between (the audit flagged naming the toxic mix as a harm risk)"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "reviewed": "2026-12-06",
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  }
+}

@@ -2,19 +2,19 @@
   "status": "passed",
   "revised": true,
   "passed": true,
-  "overall": 4.4,
+  "overall": 4.0,
   "scores": {
     "specificity": 4,
-    "actionability": 5,
-    "accuracy_safety": 5,
+    "actionability": 4,
+    "accuracy_safety": 4,
     "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The instruction to set thermostat to 23 degrees Celsius lacks energy-saving context suitable for Dubai's Empower or DEWA guidelines, though functionally okay, it could be more nuanced.",
-    "Item on film installation requires written building management approval which brushes on regulatory/rules issues, but generally acceptable for exterior alterations.",
-    "Some checklist items mix inspection with execution, but overall the steps are concrete, actionable, and tailored to Dubai apartment environments."
+    "The instruction 'Set thermostat to 23 degrees Celsius on continuous cool with fan on auto' in the AC maintenance section lacks specific local context for Dubai summers, where setting the thermostat too low combined with extreme humidity can cause condensation and mold growth inside walls.",
+    "The checklist lacks a critical safety check for checking refrigerant levels or professional servicing of the AC compressor, which is vital during peak Dubai summer when units are prone to failing under extreme heat load.",
+    "The task 'Report any gaps between window frames and walls to your landlord or building management in writing' is a bit passive; it should specify tracking mechanisms or follow-up timelines given how slow maintenance responses can be in peak summer."
   ],
   "first_pass": {
     "passed": true,
@@ -40,26 +40,47 @@
   "topic": "summer cooling and window shade setup checklist for an apartment in Dubai, UAE",
   "previous_audit": {
     "passed": true,
-    "claims": [
-      {
-        "text": "Obtain written building management approval for exterior shading materials and color schemes before mounting any balcony sunscreens.",
-        "type": "government_process",
-        "needs_official_source": false
-      }
-    ],
+    "claims": [],
     "problems": [],
     "version": 2,
     "revised": false
   },
   "manual_edit": {
     "date": "2026-12-06",
-    "by": "chat review (owner said keep going)",
+    "by": "weekly task review",
     "changes": [
-      "window cleaning line now says the inside of the pane (no exterior high-rise window cleaning)",
-      "removed the technical film rating; film line says ask the landlord and use removable film made for the glass type",
-      "drilling into lintels and sealing window frames with silicone replaced with landlord-first, no-drill and report-in-writing tasks",
-      "replaced the TV cover line and the chilled-water balancing jargon with plain tasks"
+      "draft test uses a tissue strip instead of a lit incense stick (no flame near curtains)"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "reviewed": "2026-12-06",
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Ask your landlord before applying film, then apply a removable heat-control film made for your glass type to the windows that get the most sun.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Obtain written building management approval for exterior shading materials and color schemes before mounting any balcony sunscreens.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Ask your landlord before drilling; if you cannot drill, use tension rods or no-drill curtain brackets above the sunniest windows.",
+        "type": "other",
+        "needs_official_source": false
+      },
+      {
+        "text": "Report any gaps between window frames and walls to your landlord or building management in writing.",
+        "type": "other",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
   }
 }

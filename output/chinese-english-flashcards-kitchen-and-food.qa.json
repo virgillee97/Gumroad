@@ -6,9 +6,9 @@
   "sensitive": false,
   "checks": {
     "google_translate_agrees": true,
-    "cards": 32
+    "cards": 108
   },
-  "cards_hash": "ad6291637fef53ef",
+  "cards_hash": "238e27bd9ff93516",
   "note": "Word list checked card by card against Google Translate (meaning and Pinyin); disagreed cards were regenerated, never accepted by hand. Compliance audit: qa.audit, run by .github/workflows/audit-flashcards.yml.",
   "audit": {
     "passed": true,
@@ -17,6 +17,5 @@
     "version": 2,
     "revised": false,
     "date": "2026-12-06"
-  },
-  "reviewed": "2026-12-06"
+  }
 }
