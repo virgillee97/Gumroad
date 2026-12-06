@@ -18,13 +18,23 @@
     "Checklist item 'Soak the showerhead in a bag filled with 1 cup of white vinegar' does not specify the type of vinegar or a precaution against prolonged acid exposure on certain metal finishes (like brass or plated fixtures)."
   ],
   "sensitive": false,
-  "audit": {
+  "made": "2026-12-06",
+  "topic": "first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States",
+  "previous_audit": {
     "passed": true,
     "claims": [],
     "problems": [],
     "version": 2,
     "revised": false
   },
-  "made": "2026-12-06",
-  "topic": "first-time apartment cleaning supplies and surface-by-surface scrubbing checklist for renters in Chicago, United States"
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "no bleach in the sink soak; added a never-mix-cleaners line (bleach plus vinegar or ammonia makes toxic gas)",
+      "oven cleaner line now says follow the label, open a window, skip self-cleaning ovens"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  },
+  "reviewed": "2026-12-06"
 }

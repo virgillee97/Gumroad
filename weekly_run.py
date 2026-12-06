@@ -314,6 +314,12 @@ def run(health: dict) -> None:
               f"({len(unreviewed())}/{BACKLOG_MAX}) reached.")
         if len(unreviewed()) >= BACKLOG_MAX:
             harness.raise_alert(health, "backlog", harness.BACKLOG_HELP.format(n=len(unreviewed())))
+        # The caps limit new products only: re-scores, re-audits and repairs still run.
+        lines = stage("repair", repair_outputs, health) + stage("audit backlog", audit_backlog, health)
+        if lines:
+            write_pending()
+            _write_digest(stamp, lines + ["- daily cap or review backlog reached: no new products",
+                                          harness.summary(health)])
         return
     skip = set(state["done"]) | set(state["rejected"])
     pending = harness.order([t for t in load_topics() if t not in skip], health)

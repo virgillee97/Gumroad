@@ -37,7 +37,9 @@
     ]
   },
   "sensitive": false,
-  "audit": {
+  "made": "2026-12-06",
+  "topic": "tracker: monthly grocery stock and meal planning log for apartment renters in Manchester, UK",
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -55,6 +57,14 @@
     "version": 2,
     "revised": false
   },
-  "made": "2026-12-06",
-  "topic": "tracker: monthly grocery stock and meal planning log for apartment renters in Manchester, UK"
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "food waste goes in the green bin, not the brown bin; glass and tins go in the brown bin (manchester.gov.uk, checked 2026-12-06)",
+      "section intro points to the council's which-bin page instead of 'municipal guidelines'"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  },
+  "reviewed": "2026-12-06"
 }
