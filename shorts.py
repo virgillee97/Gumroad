@@ -106,7 +106,8 @@ Return ONLY JSON:
 Rules: plain text, no emojis, no links, no hashtags, no clickbait ("you won't believe",
 "shocking", "secret"), no advice, no claims about health, safety, law, money, groups of people,
 politics or religion, nothing rude or suggestive.
-Every "emoji" is exactly one character from this list, showing the thing the line is about:
+Every "emoji" is exactly one character copied from this list, showing the thing the line is
+about; if nothing fits, use ✨:
 {emoji}"""
 
 VERIFY_PROMPT = """Check each fact against its quote. A fact is supported only if the quote alone
@@ -159,6 +160,7 @@ STEREOTYPE = re.compile(r"\b(men|women|girls|boys|kids|old people|millennials|bo
                         r"(always|never|are|can'?t|don'?t|love|hate|all)\b", re.I)
 LINK = re.compile(r"https?://|www\.|\.(com|net|org|io|ly)\b", re.I)
 NUMBER = re.compile(r"\d[\d,.]*")
+SPARE_PROP = "✨"
 
 
 # ---------- state ----------
@@ -439,9 +441,9 @@ def facts_shape(script: dict) -> list:
             elif len(v) > limit:
                 out.append(f"fact {i}: {key} over {limit} characters")
         if not motion.emoji_ok(x.get("emoji")):
-            out.append(f"fact {i}: prop {x.get('emoji')!r} is not on the allowed list")
+            x["emoji"] = SPARE_PROP      # a prop is decoration: swap it, never show an off-list one
     if not motion.emoji_ok(script.get("emoji")):
-        out.append(f"hook prop {script.get('emoji')!r} is not on the allowed list")
+        script["emoji"] = SPARE_PROP
     return out
 
 
