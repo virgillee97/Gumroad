@@ -289,6 +289,672 @@
    "Zhèlǐ yǒu tíngchēwèi ma?",
    "Is there a parking space here?",
    "car"
+  ],
+  [
+   "bed",
+   "床",
+   "chuáng",
+   "我的床很软。",
+   "Wǒ de chuáng hěn ruǎn.",
+   "My bed is soft.",
+   "house"
+  ],
+  [
+   "pillow",
+   "枕头",
+   "zhěntou",
+   "我需要一个枕头。",
+   "Wǒ xūyào yī gè zhěntou.",
+   "I need a pillow.",
+   "house"
+  ],
+  [
+   "curtain",
+   "窗帘",
+   "chuānglián",
+   "窗帘是蓝色的。",
+   "Chuānglián shì lánsè de.",
+   "The curtain is blue.",
+   "window"
+  ],
+  [
+   "lamp",
+   "台灯",
+   "táidēng",
+   "台灯在书桌上。",
+   "Táidēng zài shūzhuō shàng.",
+   "The lamp is on the desk.",
+   "sparkle"
+  ],
+  [
+   "desk",
+   "书桌",
+   "shūzhuō",
+   "书桌很大。",
+   "Shūzhuō hěn dà.",
+   "The desk is big.",
+   "clipboard"
+  ],
+  [
+   "bookshelf",
+   "书架",
+   "shūjià",
+   "书架上有很多书。",
+   "Shūjià shàng yǒu hěn duō shū.",
+   "There are many books on the bookshelf.",
+   "clipboard"
+  ],
+  [
+   "mirror",
+   "镜子",
+   "jìngzi",
+   "镜子很干净。",
+   "Jìngzi hěn gānjìng.",
+   "The mirror is very clean.",
+   "sparkle"
+  ],
+  [
+   "carpet",
+   "地毯",
+   "dìtǎn",
+   "地毯是灰色的。",
+   "Dìtǎn shì huīsè de.",
+   "The carpet is gray.",
+   "house"
+  ],
+  [
+   "toilet",
+   "马桶",
+   "mǎtǒng",
+   "马桶很干净。",
+   "Mǎtǒng hěn gānjìng.",
+   "The toilet is very clean.",
+   "drop"
+  ],
+  [
+   "sink",
+   "水槽",
+   "shuǐcáo",
+   "水槽在厨房里。",
+   "Shuǐcáo zài chúfáng lǐ.",
+   "The sink is in the kitchen.",
+   "drop"
+  ],
+  [
+   "towel",
+   "毛巾",
+   "máojīn",
+   "我需要一条毛巾。",
+   "Wǒ xūyào yī tiáo máojīn.",
+   "I need a towel.",
+   "drop"
+  ],
+  [
+   "soap",
+   "肥皂",
+   "féizào",
+   "这是新肥皂。",
+   "Zhè shì xīn féizào.",
+   "This is new soap.",
+   "drop"
+  ],
+  [
+   "toothbrush",
+   "牙刷",
+   "yáshuā",
+   "我有一把新牙刷。",
+   "Wǒ yǒu yī bǎ xīn yáshuā.",
+   "I have a new toothbrush.",
+   "sparkle"
+  ],
+  [
+   "toothpaste",
+   "牙膏",
+   "yágāo",
+   "牙膏在卫生间里。",
+   "Yágāo zài wèishēngjiān lǐ.",
+   "The toothpaste is in the bathroom.",
+   "sparkle"
+  ],
+  [
+   "broom",
+   "扫把",
+   "sàobǎ",
+   "扫把在门后面。",
+   "Sàobǎ zài mén hòumiàn.",
+   "The broom is behind the door.",
+   "sparkle"
+  ],
+  [
+   "mop",
+   "拖把",
+   "tuōbǎ",
+   "拖把在卫生间里。",
+   "Tuōbǎ zài wèishēngjiān lǐ.",
+   "The mop is in the bathroom.",
+   "sparkle"
+  ],
+  [
+   "bucket",
+   "水桶",
+   "shuǐtǒng",
+   "水桶是空的。",
+   "Shuǐtǒng shì kōng de.",
+   "The bucket is empty.",
+   "drop"
+  ],
+  [
+   "vacuum cleaner",
+   "吸尘器",
+   "xīchénqì",
+   "吸尘器在衣柜里。",
+   "Xīchénqì zài yīguì lǐ.",
+   "The vacuum cleaner is in the wardrobe.",
+   "sparkle"
+  ],
+  [
+   "iron",
+   "熨斗",
+   "yùndǒu",
+   "我有一个熨斗。",
+   "Wǒ yǒu yī gè yùndǒu.",
+   "I have an iron.",
+   "sparkle"
+  ],
+  [
+   "hanger",
+   "衣架",
+   "yījià",
+   "我需要五个衣架。",
+   "Wǒ xūyào wǔ gè yījià.",
+   "I need five hangers.",
+   "box"
+  ],
+  [
+   "fan",
+   "风扇",
+   "fēngshàn",
+   "风扇在床边。",
+   "Fēngshàn zài chuáng biān.",
+   "The fan is next to the bed.",
+   "wind"
+  ],
+  [
+   "television",
+   "电视",
+   "diànshì",
+   "电视在客厅里。",
+   "Diànshì zài kètīng lǐ.",
+   "The television is in the living room.",
+   "bolt"
+  ],
+  [
+   "remote control",
+   "遥控器",
+   "yáokòngqì",
+   "遥控器在沙发上。",
+   "Yáokòngqì zài shāfā shàng.",
+   "The remote control is on the sofa.",
+   "bolt"
+  ],
+  [
+   "socket",
+   "插座",
+   "chāzuò",
+   "这里有一个插座。",
+   "Zhèlǐ yǒu yī gè chāzuò.",
+   "There is a socket here.",
+   "bolt"
+  ],
+  [
+   "plug",
+   "插头",
+   "chātóu",
+   "这个插头是新的。",
+   "Zhège chātóu shì xīn de.",
+   "This plug is new.",
+   "bolt"
+  ],
+  [
+   "battery",
+   "电池",
+   "diànchí",
+   "我需要新电池。",
+   "Wǒ xūyào xīn diànchí.",
+   "I need new batteries.",
+   "bolt"
+  ],
+  [
+   "light bulb",
+   "灯泡",
+   "dēngpào",
+   "灯泡是新的。",
+   "Dēngpào shì xīn de.",
+   "The light bulb is new.",
+   "bolt"
+  ],
+  [
+   "ladder",
+   "梯子",
+   "tīzi",
+   "梯子在车库里。",
+   "Tīzi zài chēkù lǐ.",
+   "The ladder is in the garage.",
+   "pin"
+  ],
+  [
+   "hammer",
+   "锤子",
+   "chuízi",
+   "我有一把锤子。",
+   "Wǒ yǒu yī bǎ chuízi.",
+   "I have a hammer.",
+   "clipboard"
+  ],
+  [
+   "screwdriver",
+   "螺丝刀",
+   "luósīdāo",
+   "螺丝刀在盒子里。",
+   "Luósīdāo zài hézi lǐ.",
+   "The screwdriver is in the box.",
+   "clipboard"
+  ],
+  [
+   "scissors",
+   "剪刀",
+   "jiǎndāo",
+   "剪刀在抽屉里。",
+   "Jiǎndāo zài chōuti lǐ.",
+   "The scissors are in the drawer.",
+   "clipboard"
+  ],
+  [
+   "bag",
+   "袋子",
+   "dàizi",
+   "我有两个袋子。",
+   "Wǒ yǒu liǎng gè dàizi.",
+   "I have two bags.",
+   "box"
+  ],
+  [
+   "suitcase",
+   "行李箱",
+   "xínglǐxiāng",
+   "行李箱很重。",
+   "Xínglǐxiāng hěn zhòng.",
+   "The suitcase is heavy.",
+   "box"
+  ],
+  [
+   "truck",
+   "卡车",
+   "kǎchē",
+   "卡车在门口。",
+   "Kǎchē zài ménkǒu.",
+   "The truck is at the door.",
+   "car"
+  ],
+  [
+   "roof",
+   "屋顶",
+   "wūdǐng",
+   "屋顶是红色的。",
+   "Wūdǐng shì hóngsè de.",
+   "The roof is red.",
+   "house"
+  ],
+  [
+   "ceiling",
+   "天花板",
+   "tiānhuābǎn",
+   "天花板很高。",
+   "Tiānhuābǎn hěn gāo.",
+   "The ceiling is high.",
+   "house"
+  ],
+  [
+   "garden",
+   "花园",
+   "huāyuán",
+   "房子后面有花园。",
+   "Fángzi hòumiàn yǒu huāyuán.",
+   "There is a garden behind the house.",
+   "leaf"
+  ],
+  [
+   "garage",
+   "车库",
+   "chēkù",
+   "车库在楼下。",
+   "Chēkù zài lóuxià.",
+   "The garage is downstairs.",
+   "car"
+  ],
+  [
+   "basement",
+   "地下室",
+   "dìxiàshì",
+   "地下室很大。",
+   "Dìxiàshì hěn dà.",
+   "The basement is big.",
+   "house"
+  ],
+  [
+   "entrance",
+   "入口",
+   "rùkǒu",
+   "入口在右边。",
+   "Rùkǒu zài yòubiān.",
+   "The entrance is on the right.",
+   "pin"
+  ],
+  [
+   "exit",
+   "出口",
+   "chūkǒu",
+   "出口在左边。",
+   "Chūkǒu zài zuǒbiān.",
+   "The exit is on the left.",
+   "pin"
+  ],
+  [
+   "room",
+   "房间",
+   "fángjiān",
+   "这个房间很大。",
+   "Zhège fángjiān hěn dà.",
+   "This room is big.",
+   "house"
+  ],
+  [
+   "house",
+   "房子",
+   "fángzi",
+   "我们的房子很新。",
+   "Wǒmen de fángzi hěn xīn.",
+   "Our house is new.",
+   "house"
+  ],
+  [
+   "shelf",
+   "架子",
+   "jiàzi",
+   "架子上有书。",
+   "Jiàzi shàng yǒu shū.",
+   "There are books on the shelf.",
+   "clipboard"
+  ],
+  [
+   "cabinet",
+   "柜子",
+   "guìzi",
+   "柜子在墙边。",
+   "Guìzi zài qiáng biān.",
+   "The cabinet is next to the wall.",
+   "box"
+  ],
+  [
+   "doorbell",
+   "门铃",
+   "ménlíng",
+   "门铃响了。",
+   "Ménlíng xiǎng le.",
+   "The doorbell rang.",
+   "bell"
+  ],
+  [
+   "roommate",
+   "室友",
+   "shìyǒu",
+   "我的室友很安静。",
+   "Wǒ de shìyǒu hěn ānjìng.",
+   "My roommate is very quiet.",
+   "heart"
+  ],
+  [
+   "moving company",
+   "搬家公司",
+   "bānjiā gōngsī",
+   "搬家公司来了。",
+   "Bānjiā gōngsī lái le.",
+   "The moving company is here.",
+   "car"
+  ],
+  [
+   "new home",
+   "新家",
+   "xīnjiā",
+   "我喜欢我的新家。",
+   "Wǒ xǐhuan wǒ de xīnjiā.",
+   "I like my new home.",
+   "heart"
+  ],
+  [
+   "empty",
+   "空的",
+   "kōng de",
+   "这个箱子是空的。",
+   "Zhège xiāngzi shì kōng de.",
+   "This box is empty.",
+   "box"
+  ],
+  [
+   "clean",
+   "干净",
+   "gānjìng",
+   "房间很干净。",
+   "Fángjiān hěn gānjìng.",
+   "The room is clean.",
+   "sparkle"
+  ],
+  [
+   "quiet",
+   "安静",
+   "ānjìng",
+   "这里很安静。",
+   "Zhèlǐ hěn ānjìng.",
+   "It is quiet here.",
+   "heart"
+  ],
+  [
+   "bright",
+   "明亮",
+   "míngliàng",
+   "客厅很明亮。",
+   "Kètīng hěn míngliàng.",
+   "The living room is bright.",
+   "sparkle"
+  ],
+  [
+   "big",
+   "大",
+   "dà",
+   "卧室很大。",
+   "Wòshì hěn dà.",
+   "The bedroom is big.",
+   "star"
+  ],
+  [
+   "small",
+   "小",
+   "xiǎo",
+   "厨房很小。",
+   "Chúfáng hěn xiǎo.",
+   "The kitchen is small.",
+   "star"
+  ],
+  [
+   "far",
+   "远",
+   "yuǎn",
+   "车站离这里很远。",
+   "Chēzhàn lí zhèlǐ hěn yuǎn.",
+   "The station is far from here.",
+   "pin"
+  ],
+  [
+   "street",
+   "街道",
+   "jiēdào",
+   "街道很干净。",
+   "Jiēdào hěn gānjìng.",
+   "The street is clean.",
+   "pin"
+  ],
+  [
+   "supermarket",
+   "超市",
+   "chāoshì",
+   "超市在街道对面。",
+   "Chāoshì zài jiēdào duìmiàn.",
+   "The supermarket is across the street.",
+   "pin"
+  ],
+  [
+   "subway",
+   "地铁",
+   "dìtiě",
+   "地铁站很近。",
+   "Dìtiě zhàn hěn jìn.",
+   "The subway station is near.",
+   "car"
+  ],
+  [
+   "bus stop",
+   "公交站",
+   "gōngjiāo zhàn",
+   "公交站在前面。",
+   "Gōngjiāo zhàn zài qiánmiàn.",
+   "The bus stop is ahead.",
+   "car"
+  ],
+  [
+   "hook",
+   "挂钩",
+   "guàgōu",
+   "门后面有一个挂钩。",
+   "Mén hòumiàn yǒu yī gè guàgōu.",
+   "There is a hook behind the door.",
+   "key"
+  ],
+  [
+   "floor",
+   "地板",
+   "dìbǎn",
+   "地板很干净。",
+   "Dìbǎn hěn gānjìng.",
+   "The floor is very clean.",
+   "sparkle"
+  ],
+  [
+   "wall",
+   "墙",
+   "qiáng",
+   "墙是白色的。",
+   "Qiáng shì báisè de.",
+   "The wall is white.",
+   "house"
+  ],
+  [
+   "sofa",
+   "沙发",
+   "shāfā",
+   "沙发很舒服。",
+   "Shāfā hěn shūfu.",
+   "The sofa is comfortable.",
+   "house"
+  ],
+  [
+   "nail",
+   "钉子",
+   "dīngzi",
+   "我有一些钉子。",
+   "Wǒ yǒu yīxiē dīngzi.",
+   "I have some nails.",
+   "clipboard"
+  ],
+  [
+   "paint",
+   "油漆",
+   "yóuqī",
+   "这是白色的油漆。",
+   "Zhè shì báisè de yóuqī.",
+   "This is white paint.",
+   "drop"
+  ],
+  [
+   "brush",
+   "刷子",
+   "shuāzi",
+   "我需要一把刷子。",
+   "Wǒ xūyào yī bǎ shuāzi.",
+   "I need a brush.",
+   "sparkle"
+  ],
+  [
+   "shoe rack",
+   "鞋架",
+   "xiéjià",
+   "鞋架在门口。",
+   "Xiéjià zài ménkǒu.",
+   "The shoe rack is at the door.",
+   "box"
+  ],
+  [
+   "bench",
+   "长椅",
+   "chángyǐ",
+   "花园里有一张长椅。",
+   "Huāyuán lǐ yǒu yī zhāng chángyǐ.",
+   "There is a bench in the garden.",
+   "leaf"
+  ],
+  [
+   "stool",
+   "凳子",
+   "dèngzi",
+   "凳子是木头的。",
+   "Dèngzi shì mùtou de.",
+   "The stool is made of wood.",
+   "house"
+  ],
+  [
+   "switch",
+   "开关",
+   "kāiguān",
+   "开关在墙上。",
+   "Kāiguān zài qiáng shàng.",
+   "The switch is on the wall.",
+   "bolt"
+  ],
+  [
+   "flowerpot",
+   "花盆",
+   "huāpén",
+   "阳台上有一个花盆。",
+   "Yángtái shàng yǒu yī gè huāpén.",
+   "There is a flowerpot on the balcony.",
+   "leaf"
+  ],
+  [
+   "clock",
+   "时钟",
+   "shízhōng",
+   "时钟在墙上。",
+   "Shízhōng zài qiáng shàng.",
+   "The clock is on the wall.",
+   "calendar"
+  ],
+  [
+   "tile",
+   "瓷砖",
+   "cízhuān",
+   "瓷砖是白色的。",
+   "Cízhuān shì báisè de.",
+   "The tile is white.",
+   "house"
   ]
  ],
  "checked_with": "google-translate",
