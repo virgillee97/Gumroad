@@ -309,9 +309,9 @@ def main() -> None:
                          f" | {topic}")
         STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
-    waiting = write_pending()
     lines += ensure_calendars()
     lines += audit_backlog()
+    waiting = write_pending()  # after the backlog, so re-audited products show their new verdict
     if items:
         lessons.record(stamp, items)
         n = lessons.refresh()

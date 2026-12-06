@@ -38,12 +38,20 @@
     ]
   },
   "sensitive": false,
-  "audit": {
+  "made": "2026-12-06",
+  "previous_audit": {
     "passed": true,
     "claims": [],
     "problems": [],
     "version": 2,
     "revised": false
   },
-  "made": "2026-12-06"
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "removed three claims that Edinburgh has hard water (Scottish Water data class the Edinburgh-area supply zones as soft)"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  }
 }
