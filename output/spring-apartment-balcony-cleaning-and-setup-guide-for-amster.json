@@ -11,7 +11,7 @@
         "Collect trapped organic matter from balcony corners and discard it.",
         "Lift heavy pots to sweep underneath and clear blocked drain channels.",
         "Clear cobwebs and dried plant matter from railings with a hand brush.",
-        "Bag all organic waste securely and place it in the designated municipal bin.",
+        "Bag the organic waste and put it in the right bin for your address, using the City of Amsterdam waste guide.",
         "Scrape away compacted mud from floor tiles using a plastic scraper.",
         "Wipe down exterior window sills to remove accumulated urban grit and dust."
       ]
@@ -26,7 +26,7 @@
         "Rinse soapy residue thoroughly using buckets of clean tap water.",
         "Wipe down glass balcony panels with a squeegee and vinegar solution.",
         "Clean metal handrails with a damp microfiber cloth to remove salt.",
-        "Scrub stubborn green algae patches caused by damp canal air with a specialized non-toxic brush."
+        "Scrub stubborn green algae patches with a stiff brush and soapy water."
       ]
     },
     {
@@ -36,9 +36,9 @@
         "Clear leaves and grit from the balcony floor drain outlet completely.",
         "Pour warm water down the drain pipe only when nighttime temperatures stay above freezing to prevent ice blockages.",
         "Unblock clogged drain grates using a flexible wire tool carefully.",
-        "Position a splash guard over the drain to prevent future clogging.",
+        "Fit a leaf guard over the drain to stop future clogs.",
         "Inspect the balcony floor surface to identify any persistent standing water pooling near doors.",
-        "Wipe the interior of the drain trap clean of silt and sediment.",
+        "Wipe silt and sediment off the drain grate and outlet.",
         "Test secondary runoff channels to confirm water escapes the edge."
       ]
     },
@@ -61,7 +61,7 @@
       "checklist": [
         "Fill compact Amsterdam balcony planters with fresh potting soil mixed with compost.",
         "Plant cold-hardy spring flowers like pansies and tulips securely.",
-        "Install vertical trellises against exterior walls for climbing plants.",
+        "Set up a freestanding trellis in a planter for climbing plants.",
         "Set up an automatic drip irrigation system for daily watering.",
         "Spread a layer of bark mulch over exposed soil to retain moisture against drying winds.",
         "Prune dead stems from perennial plants left over from last year.",
@@ -72,13 +72,13 @@
       "heading": "Final Spring Setup",
       "body": "Arrange accessories and complete the seasonal balcony setup.",
       "checklist": [
-        "Verify that the total weight of wet soil, large planters, and wooden furniture respects standard Amsterdam apartment balcony load limits.",
+        "Keep heavy planters few and close to the wall, and ask your landlord or building manager before adding anything very heavy.",
         "Hang weather-resistant string lights along the interior railing.",
         "Place outdoor cushions on cleaned chairs and test stability against gusty canal winds.",
         "Store winter covers inside a waterproof storage bench securely.",
-        "Mount a heavy-duty windbreak screen securely to the railing using reinforced zip ties.",
+        "Before adding a windbreak screen, check your building's rules, and choose one that cannot blow loose.",
         "Sweep the balcony floor one final time to remove stray soil.",
-        "Perform a structural safety check on all mounted balcony fixtures."
+        "Check that hooks, plant boxes and lights are firmly fixed, and report any loose railing to your landlord in writing."
       ]
     }
   ],

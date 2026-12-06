@@ -36,7 +36,8 @@
     ]
   },
   "sensitive": false,
-  "audit": {
+  "made": "2026-12-06",
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -49,5 +50,15 @@
     "version": 2,
     "revised": false
   },
-  "made": "2026-12-06"
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "removed the claim of 'standard Amsterdam balcony load limits' and the tenant structural check",
+      "windbreak line no longer says to zip-tie a screen to the railing (wind load at height); now: check building rules, choose one that cannot blow loose",
+      "organic waste line points to the City of Amsterdam waste guide (separate organic collection is not citywide, per amsterdam.nl)",
+      "removed made-up 'damp canal air' cause; trellis is freestanding (no drilling into the facade); drain lines made plain"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  }
 }
