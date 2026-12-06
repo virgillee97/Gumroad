@@ -417,7 +417,7 @@ def run(health: dict) -> None:
     if items:
         lessons.record(stamp, items)
         lines += stage("lessons", lambda: _lessons_line(), health)
-    waiting = write_pending()
+    waiting = write_pending()  # after the backlog, so re-audited products show their new verdict
     if published or rejected:
         harness.run_ok(health)
     elif not harness.cooling(health):

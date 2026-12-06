@@ -154,5 +154,49 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "items": [
+   {
+    "topic": "apartment balcony cleaning and seasonal setup checklist for spring in Amsterdam, Netherlands",
+    "status": "passed",
+    "first": 3.4,
+    "final": 4.6,
+    "problems": [
+     "The instruction to 'Pour warm water down the drain pipe' lacks a warning or mention of Amsterdam's freezing spring nights, where residual water in pipes can refreeze and cause damage.",
+     "The checklist misses a critical safety step regarding Amsterdam apartment balcony weight limits (belasting), especially when adding heavy wet soil, large planters, and wooden furniture after winter.",
+     "Item 'Check the balcony slope to ensure pooling water drains outward' is vague because a tenant cannot easily fix an incorrect architectural slope without structural renovation.",
+     "Item 'Apply protective wood oil to wooden furniture surfaces with a rag' should specify proper disposal of oily rags, which are a spontaneous combustion fire hazard.",
+     "The title promises an 'Amsterdam' specific guide, but the content lacks any local context such as dealing with typical Amsterdam canal winds, urban bird management, or Dutch balcony dimensions."
+    ]
+   },
+   {
+    "topic": "tracker: household cleaning supply inventory and weekly chore schedule for renters in Edinburgh, UK",
+    "status": "passed",
+    "first": 3.4,
+    "final": 4.2,
+    "problems": [
+     "The subtitle 'A printable management system for your rented home' is slightly overpromising for a simple supply and chore tracker.",
+     "Checklist items like 'verify spray nozzle functionality before use' and 'test a small hidden area prior to full room application' are generic filler advice rather than actionable cleaning steps.",
+     "Checklist items include vague phrases like 'store containers securely away from direct heat' without providing a specific safe distance or temperature guideline.",
+     "The inventory and chore trackers have a rigid row count of 15, which is arbitrary for a printable product and may not match actual flat inventory needs.",
+     "Lacks specific Edinburgh-relevant context in the tasks, such as handling Edinburgh's famously hard water in the descaling instructions beyond a brief mention in the intro."
+    ]
+   },
+   {
+    "topic": "bedroom organization and closet setup checklist for a studio apartment in New York City, United States",
+    "status": "passed",
+    "first": 4.0,
+    "final": 4.0,
+    "problems": [
+     "The item 'Test every zipper, button, and seam before returning items to the storage rotation' is excessively tedious and impractical for a clothing audit.",
+     "The checklist lacks explicit instructions on renting external self-storage units, which is a very common and practical necessity for NYC studio apartments lacking adequate square footage.",
+     "The instruction 'Check bed riser stability if increasing frame height for extra clearance space' is vague; it should specify weight limits and locking mechanisms to prevent structural collapse in tight spaces.",
+     "The advice on anchoring bookcases to wall studs needs a safety warning regarding hidden electrical wiring or lath-and-plaster walls common in older NYC buildings.",
+     "The instruction 'Clear all pathways between the bed and closet to maintain safe emergency exits' is somewhat generic filler for a standard bedroom checklist."
+    ]
+   }
+  ]
  }
 ]

@@ -1,0 +1,89 @@
+{
+  "title": "Edinburgh Flat Cleaning Supply Inventory and Weekly Chore Schedule",
+  "subtitle": "A printable supply inventory and weekly chore tracker for your flat",
+  "intro": "Use this printable kit to track your cleaning supplies and manage weekly chores in your Edinburgh flat.",
+  "sections": [
+    {
+      "heading": "Kitchen and Bathroom Cleaning Supplies",
+      "body": "Stock the degreasers, limescale removers and sanitizing sprays you will use every week.",
+      "checklist": [
+        "Purchase multi-surface antibacterial spray for daily counter wipe-downs.",
+        "Buy heavy-duty limescale remover for bathroom tiles and taps.",
+        "Stock concentrated floor cleaner suitable for linoleum and tile.",
+        "Acquire heavy-duty scouring pads and thick rubber gloves.",
+        "Obtain dishwasher detergent tablets and rinse aid."
+      ]
+    },
+    {
+      "heading": "Laundry and Surface Maintenance",
+      "body": "Gather reliable agents for fabric care, glass polishing, and dusting across all living spaces.",
+      "checklist": [
+        "Select bio or non-bio laundry detergent and stain remover.",
+        "Obtain streak-free glass cleaner and lint-free microfiber cloths.",
+        "Purchase dusting spray for wooden furniture and skirting boards.",
+        "Stock wood floor polish for hallway and living room floorboards.",
+        "Acquire spare bin liners for kitchen and bathroom waste."
+      ]
+    },
+    {
+      "heading": "Weekly Kitchen and Bathroom Chores",
+      "body": "Execute vital physical cleaning routines systematically to maintain hygiene and prevent buildup.",
+      "checklist": [
+        "Scrub kitchen sink and hob surfaces to remove stubborn grease.",
+        "Apply specialized limescale gel to shower screen and taps, leave for ten minutes, and rinse.",
+        "Mop kitchen and bathroom floors with disinfectant solution.",
+        "Empty all internal waste bins and wipe down interior plastic bins.",
+        "Clean microwave interior and wipe down exterior fridge handles.",
+        "Scrub toilet bowl and disinfect the entire porcelain exterior."
+      ]
+    },
+    {
+      "heading": "Weekly Living Areas and Hallway Chores",
+      "body": "Maintain dust-free communal zones, carpets, and entryways through structured weekly physical labor.",
+      "checklist": [
+        "Vacuum all fitted carpets and rugs throughout the living areas.",
+        "Dust all skirting boards, door frames, and wooden furniture.",
+        "Wipe down all internal door handles and light switches with disinfectant.",
+        "Clear entryway doormats of mud and debris by shaking them outdoors.",
+        "Clean hallway mirrors and glass panels using glass cleaner.",
+        "Empty and clean hallway storage shoe racks."
+      ]
+    },
+    {
+      "heading": "Deep Cleaning and Maintenance",
+      "body": "Perform periodic deep cleaning tasks to keep the Edinburgh flat in top condition.",
+      "checklist": [
+        "Descale the kettle with a citric acid solution if you see any white buildup.",
+        "Wash all window sills and check window frames for condensation mold.",
+        "Clean the oven racks and interior glass door using oven cleaner.",
+        "Wash fabric cushion covers and throw blankets on a standard cycle.",
+        "Wipe down all kitchen cupboard doors to remove grease splatter."
+      ]
+    }
+  ],
+  "trackers": [
+    {
+      "heading": "Supply Inventory Tracker",
+      "columns": [
+        "Item",
+        "Location",
+        "In Stock",
+        "Restock Needed",
+        "Notes"
+      ],
+      "rows": 15
+    },
+    {
+      "heading": "Weekly Chore Schedule Tracker",
+      "columns": [
+        "Chore",
+        "Room",
+        "Assigned",
+        "Completed",
+        "Sign-off"
+      ],
+      "rows": 15
+    }
+  ],
+  "closing": "Keep this schedule visible in your flat to maintain a consistently clean living environment."
+}

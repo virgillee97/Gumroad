@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "revised": true,
+  "passed": true,
+  "overall": 4.6,
+  "scores": {
+    "specificity": 4,
+    "actionability": 5,
+    "accuracy_safety": 5,
+    "promise_delivered": 5,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "Item 'Pour warm water down the drain pipe only when nighttime temperatures stay above freezing to prevent ice blockages' in Drainage Maintenance is slightly overly cautious for standard spring conditions, but acceptable; however, 'Pour a bucket of warm water down the drain to flush out residual silt' is more standard.",
+    "The checklist generally lacks specific measurements, frequencies, or product specifications (e.g., exact proportions for soap mixtures or specific weight limits for Amsterdam balconies, which typically range around 200-250 kg/m2).",
+    "Item 'Verify that the total weight of wet soil, large planters, and wooden furniture respects standard Amsterdam apartment balcony load limits' is a bit vague without giving a typical safety guideline or referencing standard Dutch building codes/building age considerations for older Amsterdam canal houses."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.4,
+    "scores": {
+      "specificity": 4,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "The instruction to 'Pour warm water down the drain pipe' lacks a warning or mention of Amsterdam's freezing spring nights, where residual water in pipes can refreeze and cause damage.",
+      "The checklist misses a critical safety step regarding Amsterdam apartment balcony weight limits (belasting), especially when adding heavy wet soil, large planters, and wooden furniture after winter.",
+      "Item 'Check the balcony slope to ensure pooling water drains outward' is vague because a tenant cannot easily fix an incorrect architectural slope without structural renovation.",
+      "Item 'Apply protective wood oil to wooden furniture surfaces with a rag' should specify proper disposal of oily rags, which are a spontaneous combustion fire hazard.",
+      "The title promises an 'Amsterdam' specific guide, but the content lacks any local context such as dealing with typical Amsterdam canal winds, urban bird management, or Dutch balcony dimensions."
+    ]
+  },
+  "sensitive": false,
+  "made": "2026-12-06",
+  "previous_audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Bag all organic waste securely and place it in the designated municipal bin.",
+        "type": "government_process",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "removed the claim of 'standard Amsterdam balcony load limits' and the tenant structural check",
+      "windbreak line no longer says to zip-tie a screen to the railing (wind load at height); now: check building rules, choose one that cannot blow loose",
+      "organic waste line points to the City of Amsterdam waste guide (separate organic collection is not citywide, per amsterdam.nl)",
+      "removed made-up 'damp canal air' cause; trellis is freestanding (no drilling into the facade); drain lines made plain"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  }
+}

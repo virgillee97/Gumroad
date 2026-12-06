@@ -1,20 +1,21 @@
 {
-  "status": "passed",
+  "status": "rejected",
   "revised": true,
-  "passed": true,
+  "passed": false,
   "overall": 3.8,
   "scores": {
     "specificity": 4,
     "actionability": 4,
-    "accuracy_safety": 4,
-    "promise_delivered": 3,
+    "accuracy_safety": 3,
+    "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The title claims this is the 'Definitive' guide, but it misses specific mentions of key Canadian tenancy nuances (like the mandatory condition inspection reports required by provinces such as Ontario, BC, and Alberta), which lowers the promise delivery.",
-    "Checklist items include general advice rather than strict actionable steps, such as 'Ask your landlord for their move-in inspection form and print two copies, or bring a blank notebook.'",
-    "The safety check in the bedroom section mentions counting and testing smoke detectors, but fails to specify testing the actual alarm sound or checking expiry dates, lacking precision for critical safety equipment."
+    "The checklist suggests bringing a 'testing plug' to verify power in every electrical outlet, but does not specify what kind of device (such as a standard circuit tester) or how to use it safely to prevent shock.",
+    "Step 1 under Living Room advises photographing walls for 'peeling paint,' which in older Canadian apartments may indicate lead paint; the guide lacks a safety warning regarding lead paint or asbestos handling.",
+    "The section on balconies, lockers, and parking fails to mention checking for pest droppings or evidence of mice/insects in the storage locker, which is a common and critical move-in issue.",
+    "The guide mentions Canadian apartments in the title, but does not include any mention of checking heating radiators, baseboard heaters, or thermostat function, which is critical for Canadian winters."
   ],
   "first_pass": {
     "passed": false,
@@ -82,7 +83,8 @@
       "inspection form step is a direct task"
     ],
     "earlier": "2026-12-05 rewrite removed province laws, deadlines and deposit promises (failed audit kept as previous_audit)",
-    "note": "Re-scored 3.8 on 2026-12-06 (below the Gumroad bar of 4.0), so edited again; the backlog re-scores and re-audits it."
+    "note": "Re-scored 3.8 on 2026-12-06 (below the Gumroad bar of 4.0), so edited again; the backlog re-scores and re-audits it.",
+    "rejudged": "2026-12-06"
   },
   "previous_audit_2": {
     "passed": true,

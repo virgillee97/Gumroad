@@ -1,8 +1,7 @@
-- Remove all financial, legal, statutory, regulatory, deadline, fee, and jurisdiction-specific claims or advice.
-- Focus entirely on actionable, direct tasks rather than general lifestyle advice, generic filler, or digital housekeeping.
-- Ensure every checklist item includes necessary preventive steps, backup plans, or emergency fallbacks.
-- Avoid giving professional advice that borders on financial, insurance, or adjuster guidance.
-- Frame all items as imperative execution tasks rather than passive research suggestions or subjective tips.
-- Eliminate repetitive tasks across sections and ensure distinct, specialized actions for every checklist step.
-- Keep instructions concise, clear, and strictly under 160 characters without relying on regional examples.
-- Exclude preparatory sub-steps or redundant digital actions that do not represent core physical execution.
+- Ensure every checklist item is a direct, actionable physical task rather than general lifestyle advice or generic filler.
+- Include specific technical parameters, metrics, or safety warnings where tasks involve physical adjustments or potential hazards.
+- Provide complete operational workflows with necessary fallback steps instead of stopping at initial actions.
+- Focus strictly on core execution steps relevant to the specific domain rather than peripheral digital housekeeping or prep work.
+- Eliminate repetitive, overly granular, or excessively tedious micro-tasks across sections.
+- Design trackers and structural components with flexible or realistic capacities rather than arbitrary limits.
+- Avoid vague modifiers or incomplete guidelines by making every instruction explicit and operationally complete.
