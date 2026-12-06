@@ -22,6 +22,12 @@ API = "https://www.googleapis.com/youtube/v3"
 EDUCATION = "27"   # YouTube category id
 
 
+def SYNTHETIC() -> bool:
+    """YouTube's "altered or synthetic content" label is meant for realistic content. A cartoon
+    with an AI narrator is not realistic, so it is off unless SHORTS_SYNTHETIC=true."""
+    return os.environ.get("SHORTS_SYNTHETIC", "false").lower() in ("1", "true", "yes")
+
+
 class YouTubeError(Exception):
     def __init__(self, kind: str, message: str):
         super().__init__(message)
@@ -79,7 +85,7 @@ def upload(path: Path, title: str, description: str, tags: list, privacy: str) -
     meta = {"snippet": {"title": title, "description": description, "tags": tags,
                         "categoryId": EDUCATION, "defaultLanguage": "en"},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
-                       "containsSyntheticMedia": False, "embeddable": True,
+                       "containsSyntheticMedia": SYNTHETIC(), "embeddable": True,
                        "license": "youtube"}}
     data = Path(path).read_bytes()
     init = urllib.request.Request(UPLOAD_URL, json.dumps(meta).encode(), method="POST", headers={

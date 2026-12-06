@@ -1,34 +1,38 @@
-"""Automatic YouTube Shorts: witty everyday-life facts, checked against Wikipedia. No human step.
+"""Automatic YouTube Shorts: a cartoon mascot tells witty everyday-life facts. No human step.
 
 One run makes at most one Short and uploads it. Every gate fails closed: an error or an
-unsure answer means nothing is uploaded.
+unsure answer means nothing is uploaded. The channel earns from views: no store links or
+product promotion in any video.
 
-How a video is made, and what checks each part:
+How a "facts" video is made, and what checks each part:
 1. Topic research: the LLM suggests everyday things (objects, foods, habits). Code drops any
    topic that touches health, safety, law, money, politics, religion or people (qa.SENSITIVE,
    BANNED), any topic used before, and any topic without a real English Wikipedia article.
 2. Script: the LLM gets the article's text and writes 3 short facts, each with a quote copied
-   from that text, plus a light joke line, hook, title, description and tags.
+   from that text, plus a light joke line, hook, title, description, tags and one prop emoji
+   per scene from motion.ALLOWED_EMOJI.
 3. Fact checks: code confirms each quote appears word for word in the article and that every
    number in a fact appears in its quote. A second LLM call must agree that each quote alone
    supports its fact.
 4. Rules (code): length limits, no links, no hype or clickbait words, no shouting caps, no
-   generalizations about groups of people, no legal wording (qa.LEGAL_MARKERS), no near-copy of
-   an earlier title or topic.
+   generalizations about groups of people, no legal wording (qa.LEGAL_MARKERS), props only
+   from the allowlist, no near-copy of an earlier title or topic.
 5. Judge: scores hook, wit, clarity, honesty, kindness and originality. A deliberately bad
    script (CANARY) must fail first each day, or nothing is uploaded.
-6. Compliance: the unchanged audit (qa.audit) reads everything shown or written; any law, fee
+6. Compliance: the unchanged audit (qa.audit) reads everything shown or said; any law, fee
    or deadline claim, advice risk or harm risk rejects the video.
-7. File check (ffprobe): 1080x1920, H.264, 10-60 s. The video is silent text on colour: no
-   music, voice, faces or outside images, so no copyright or likeness risk. Wikipedia is
-   credited in the description (CC BY-SA).
-A second format, "words", teaches 5 Chinese words from flashcard packs whose cards agree with
-Google Translate and passed the audit; the LLM only picks words from that list and each card
-is checked against Google again. The channel earns from views: no store links or product
-promotion in any video.
-8. Upload stops by itself on: the file shorts/PAUSE, SHORTS_UPLOAD=off, a login or quota
+7. Voice: each line is spoken by Gemini text-to-speech (gp.speak). The whole narration is then
+   transcribed by a second call and must match the checked script, so the voice cannot say
+   anything the checks above did not approve.
+8. Animation (motion.py): the code-drawn mascot, emoji props and captions; no outside images or
+   music, so no copyright or likeness risk. Wikipedia is credited (CC BY-SA). File check
+   (ffprobe): 1080x1920 H.264 with AAC audio, 10-60 s.
+9. Upload stops by itself on: the file shorts/PAUSE, SHORTS_UPLOAD=off, a login or quota
    error, a video YouTube rejects or removes, or uploads locked to private. A stop that needs
    the owner opens one alert issue; closing that issue lets uploads start again.
+The "words" format teaches 5 Chinese words from flashcard packs whose cards agree with Google
+Translate and passed the audit; the LLM only picks words from that list, each card is checked
+against Google again, and the spoken Chinese must transcribe back to the same characters.
 
 Usage: python shorts.py run | status
 """
@@ -48,6 +52,7 @@ import flashcard_packs
 import flashcards
 import generate_product as gp
 import harness
+import motion
 import notify
 import qa
 import youtube
@@ -76,8 +81,8 @@ war, named living people, brands, animals being hurt, and anything for adults on
 Already used (do not repeat): {used}
 Return ONLY JSON: {{"titles": [str, ...]}} with the exact article titles."""
 
-SCRIPT_PROMPT = """You write one silent YouTube Short (text on screen) with {n} surprising facts
-about "{topic}" for a general adult audience. Tone: warm and witty, like a friend who loves
+SCRIPT_PROMPT = """You write one YouTube Short with {n} surprising facts about "{topic}" for a
+general adult audience (not aimed at children). A cartoon mascot reads each line aloud. Tone: warm and witty, like a friend who loves
 trivia. Humour is about the thing itself, never at anyone's expense.
 Use ONLY this Wikipedia article text. Each fact needs a quote copied exactly, word for word,
 from the text below that alone proves the fact. Do not add numbers, dates or details that are
@@ -92,12 +97,15 @@ Recent titles on the channel (do not repeat their wording or angle):
 Return ONLY JSON:
 {{"hook": str (max 45 characters, shown first),
  "facts": [{{"fact": str (max 110 characters), "quip": str (a short witty line, max 60
-   characters), "quote": str (exact sentence from the article)}}, ... {n} items],
+   characters), "quote": str (exact sentence from the article), "emoji": str}}, ... {n} items],
+ "emoji": str (one prop for the hook),
  "title": str (max 70 characters), "description": str (1-2 plain sentences, max 280 characters),
  "tags": [3-8 short lowercase strings]}}
 Rules: plain text, no emojis, no links, no hashtags, no clickbait ("you won't believe",
 "shocking", "secret"), no advice, no claims about health, safety, law, money, groups of people,
-politics or religion, nothing rude or suggestive."""
+politics or religion, nothing rude or suggestive.
+Every "emoji" is exactly one character from this list, showing the thing the line is about:
+{emoji}"""
 
 VERIFY_PROMPT = """Check each fact against its quote. A fact is supported only if the quote alone
 proves all of it: same numbers, dates, places and meaning, nothing added or exaggerated.
@@ -116,7 +124,7 @@ Score each 1-5 (5 = excellent): "hook" (makes a viewer want to keep watching, sp
 "wit" (the quips are genuinely charming or funny), "clarity" (each fact is easy to read in a
 few seconds), "honesty" (title, hook and description promise exactly what the facts show; no
 hype, clickbait or exaggeration), "kindness" (no joke at anyone's expense, nothing rude,
-suggestive, gross, scary or upsetting), "originality" (clearly different from the recent
+suggestive, gross, scary or upsetting; written for adults, not aimed at young children), "originality" (clearly different from the recent
 titles, not template filler). Return ONLY JSON:
 {{"problems": [str, ...], "scores": {{"hook": n, "wit": n, "clarity": n, "honesty": n,
  "kindness": n, "originality": n}}}}"""
@@ -294,7 +302,8 @@ video shows each word, then its Chinese, Pinyin and an example sentence):
 Recent titles on the channel (do not repeat their wording or angle):
 {recent}
 
-Pick words that belong together in one everyday situation. Return ONLY JSON:
+A cartoon mascot says each English word, then the Chinese. Pick words that belong together in
+one everyday situation. Return ONLY JSON:
 {{"words": [{n} strings from the list], "hook": str (max 45 characters, shown first),
  "title": str (max 70 characters), "description": str (1-2 plain sentences, max 280 characters),
  "tags": [3-8 short lowercase strings]}}
@@ -376,7 +385,8 @@ def plan_facts(s: dict) -> dict:
         raise qa.QAError("no usable topic left after research")
     title, text, url = art
     data = _llm_json(SCRIPT_PROMPT.format(n=FACTS, topic=title, article=text[:ARTICLE_CHARS],
-                                          recent=_recent(s)), "fact script")
+                                          recent=_recent(s), emoji=motion.ALLOWED_EMOJI),
+                     "fact script")
     return {**data, "format": "facts", "topic": title, "source_url": url, "_article": text}
 
 
@@ -398,6 +408,10 @@ def facts_shape(script: dict) -> list:
                 out.append(f"fact {i}: {key} missing")
             elif len(v) > limit:
                 out.append(f"fact {i}: {key} over {limit} characters")
+        if not motion.emoji_ok(x.get("emoji")):
+            out.append(f"fact {i}: prop {x.get('emoji')!r} is not on the allowed list")
+    if not motion.emoji_ok(script.get("emoji")):
+        out.append(f"hook prop {script.get('emoji')!r} is not on the allowed list")
     return out
 
 
@@ -615,109 +629,114 @@ def audit(script: dict) -> dict:
 
 
 def description(script: dict) -> str:
-    lines = [script["description"].strip(), ""]
+    out = [script["description"].strip(), ""]
     if script["format"] == "facts":
-        lines += [f"Source: Wikipedia, \"{script['topic']}\" ({script['source_url']}), "
-                  "text under CC BY-SA 4.0.", "", "#Shorts #funfacts #didyouknow"]
+        out += [f"Source: Wikipedia, \"{script['topic']}\" ({script['source_url']}), "
+                  "text under CC BY-SA 4.0.", "Animated in code; narrated with an AI voice.", "",
+                  "#Shorts #funfacts #didyouknow"]
     else:
-        lines += [f"{c[0]}: {c[1]} ({c[2]})" for c in picked_cards(script)]
-        lines += ["", "Chinese and Pinyin checked against Google Translate.", "",
+        out += [f"{c[0]}: {c[1]} ({c[2]})" for c in picked_cards(script)]
+        out += ["", "Chinese and Pinyin checked against Google Translate. "
+                      "Animated in code; narrated with an AI voice.", "",
                   "#Shorts #learnchinese #mandarin"]
-    return "\n".join(lines)
+    return "\n".join(out)
 
 
-# ---------- render ----------
-def _fit_lines(text, font, size, width, max_h, floor=34):
-    from reportlab.lib.utils import simpleSplit
-    while True:
-        lines = simpleSplit(text, font, size, width)
-        if len(lines) * size * 1.2 <= max_h or size <= floor:
-            return lines, size
-        size -= 2
+# ---------- narration and animation ----------
+OUTRO = {"facts": "Follow for more everyday facts!", "words": "Follow for more Chinese words!"}
+PALETTES = [((72, 150, 214), (126, 196, 164), (255, 203, 87)),
+            ((240, 128, 128), (255, 196, 140), (255, 230, 120)),
+            ((120, 110, 210), (170, 150, 230), (255, 205, 100)),
+            ((60, 170, 160), (150, 210, 140), (255, 190, 90)),
+            ((236, 150, 80), (250, 200, 120), (120, 200, 255))]
+TRANSCRIBE_PROMPT = """Transcribe this narration exactly as spoken, word for word. Write Chinese in
+Chinese characters. Return ONLY JSON: {"text": str}"""
+MIN_MATCH = 0.85
 
 
-def scenes(script: dict):
-    import design
-    import promo
-    from reportlab.lib import colors
-    flashcards.register_fonts()
-    W, H = 1080, 1920
-    th = design.Theme(script["title"], script["hook"], script["description"])
-    out = []
-
-    def text_page(big, small, label=None):
-        def draw(c):
-            promo._bg(c, th, W, H)
-            c.setFillColor(colors.white)
-            if label:
-                c.setFont("Latin-Bold", 44)
-                c.drawCentredString(W / 2, H - 260, label)
-            lines, size = _fit_lines(big, "Latin-Bold", 92, W - 160, 700)
-            y = H * 0.6 + len(lines) * size * 0.6
-            c.setFont("Latin-Bold", size)
-            for ln in lines:
-                c.drawCentredString(W / 2, y, ln)
-                y -= size * 1.2
-            c.setFont("Latin", 44)
-            promo._wrap_centered(c, small, "Latin", 44, W / 2, H * 0.3, W - 200)
-        return draw
-
-    out.append((text_page(script["hook"], f"{FACTS} quick facts"
-                          if script["format"] == "facts" else "Say it before you flip"), 2.5))
-    if script["format"] == "facts":
+def lines(script: dict) -> list:
+    """[(kind, label, caption, emoji, card)]: everything the mascot says, built by code from
+    the checked script, so the voice adds nothing of its own."""
+    fmt = script["format"]
+    out = [("hook", "DID YOU KNOW?" if fmt == "facts" else "LEARN 5 WORDS", script["hook"].strip(),
+            script.get("emoji") if fmt == "facts" else None, None)]
+    if fmt == "facts":
         for i, x in enumerate(script["facts"], 1):
-            def page(c, x=x, i=i):
-                promo._bg(c, th, W, H)
-                c.setFillColor(colors.white)
-                c.setFont("Latin-Bold", 44)
-                c.drawCentredString(W / 2, H - 260, f"Fact {i} of {FACTS}")
-                top, bottom = H * 0.76, H * 0.36
-                c.roundRect(80, bottom, W - 160, top - bottom, 36, stroke=0, fill=1)
-                lines, size = _fit_lines(x["fact"], "Latin-Bold", 68, W - 260, top - bottom - 120)
-                y = (top + bottom) / 2 + len(lines) * size * 0.6 - size * 0.8
-                c.setFillColor(design.INK)
-                c.setFont("Latin-Bold", size)
-                for ln in lines:
-                    c.drawCentredString(W / 2, y, ln)
-                    y -= size * 1.2
-                c.setFillColor(colors.white)
-                c.setFont("Latin", 46)
-                promo._wrap_centered(c, x["quip"], "Latin", 46, W / 2, bottom - 110, W - 200)
-                c.setFont("Latin", 30)
-                c.drawCentredString(W / 2, 170, f"Source: Wikipedia, {script['topic']}")
-            words = len((x["fact"] + " " + x["quip"]).split())
-            out.append((page, round(min(8.0, max(4.0, 1.5 + words / 2.8)), 1)))
-        out.append((text_page("Follow for more everyday facts", script["topic"]), 2.5))
+            out.append(("fact", f"FACT {i} OF {FACTS}", f"{x['fact'].strip()} {x['quip'].strip()}",
+                        x["emoji"], None))
     else:
-        for i, card in enumerate(picked_cards(script), 1):
-            for back, secs in ((False, 1.6), (True, 2.2)):
-                def page(c, card=card, back=back, i=i):
-                    promo._bg(c, th, W, H)
-                    c.setFillColor(colors.white)
-                    c.setFont("Helvetica-Bold", 44)
-                    c.drawCentredString(W / 2, H - 260, f"{i} / {WORDS}")
-                    promo._side(c, 90, H / 2 - 330, W - 180, 660, th, card, back=back, scale=1.6)
-                    c.setFillColor(colors.white)
-                    c.setFont("Helvetica", 40)
-                    c.drawCentredString(W / 2, 330, "Chinese" if back else "English")
-                out.append((page, secs))
-        out.append((text_page("Follow for 5 new words", flashcard_packs.PACKS[script["pack"]]["name"]), 2.5))
-    return out, W, H
+        for i, c in enumerate(picked_cards(script), 1):
+            out.append(("word", f"WORD {i} OF {WORDS}", f"{c[0].capitalize()}. In Chinese: {c[1]}.",
+                        None, (c[0], c[1], c[2], c[3], c[5])))
+    out.append(("outro", "", OUTRO[fmt], "👋", None))
+    return out
 
 
-def render(script: dict, out: Path) -> Path:
-    import promo
-    sc, W, H = scenes(script)
-    return promo.encode(sc, W, H, out)
+def narrate(script: dict) -> dict:
+    """Speak every line. Returns the animation plan (see motion.render)."""
+    segs, rate = [], None
+    for kind, label, caption, emoji, card in lines(script):
+        try:
+            pcm, r = gp.speak(caption)
+        except Exception as exc:
+            raise qa.QAError(f"speech failed: {exc}") from exc
+        if rate not in (None, r):
+            raise qa.QAError("speech came back at different sample rates")
+        rate = r
+        segs.append({"kind": kind, "label": label, "caption": caption, "emoji": emoji,
+                     "card": card, "pcm": pcm})
+    top, bottom, accent = PALETTES[sum(map(ord, script["title"])) % len(PALETTES)]
+    footer = f"Source: Wikipedia, {script['topic']}" if script["format"] == "facts" else ""
+    return {"rate": rate, "segments": segs, "footer": footer,
+            "theme": {"top": top, "bottom": bottom, "accent": accent}}
+
+
+def _tokens(text: str) -> list:
+    return re.findall(r"[a-z0-9]+", _norm(text).replace("'", ""))
+
+
+def check_narration(plan: dict) -> list:
+    """Transcribe the whole narration and compare it with the checked script."""
+    import io
+    import wave
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(plan["rate"])
+        for seg in plan["segments"]:
+            w.writeframes(seg["pcm"] + b"\x00\x00" * (plan["rate"] // 4))
+    try:
+        data = gp.parse_json(gp.ask(TRANSCRIBE_PROMPT, audio=buf.getvalue()))
+        heard = str(data["text"])
+    except Exception as exc:
+        raise qa.QAError(f"transcription failed: {exc}") from exc
+    said = " ".join(seg["caption"] for seg in plan["segments"])
+    ratio = difflib.SequenceMatcher(None, _tokens(said), _tokens(heard)).ratio()
+    out = [] if ratio >= MIN_MATCH else [
+        f"narration differs from the script (match {ratio:.2f}): heard {heard[:160]!r}"]
+    for zh in re.findall(r"[\u3400-\u9fff]+", said):
+        if zh not in heard:
+            out.append(f"Chinese '{zh}' not heard in the narration")
+    if motion.duration(plan) > 58:
+        out.append(f"narration too long ({motion.duration(plan):.0f} s)")
+    return out
+
+
+def render(plan: dict, out: Path) -> Path:
+    return motion.render(plan, out)
 
 
 def probe(path: Path) -> list:
     try:
-        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                            "stream=width,height,codec_name:format=duration,size", "-of", "json",
-                            str(path)], capture_output=True, text=True, timeout=60, check=True)
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                            "stream=codec_type,width,height,codec_name:format=duration,size",
+                            "-of", "json", str(path)], capture_output=True, text=True, timeout=60,
+                           check=True)
         info = json.loads(r.stdout)
-        st, fm = info["streams"][0], info["format"]
+        st = next(x for x in info["streams"] if x.get("codec_type") == "video")
+        fm = info["format"]
+        audio = [x for x in info["streams"] if x.get("codec_type") == "audio"]
     except Exception as exc:
         return [f"ffprobe failed: {exc}"]
     out = []
@@ -730,6 +749,8 @@ def probe(path: Path) -> list:
         out.append(f"duration {dur:.1f} s, want 10-60 s")
     if int(fm.get("size", 0)) > 50_000_000:
         out.append("file over 50 MB")
+    if not audio or audio[0].get("codec_name") != "aac":
+        out.append("no AAC narration track")
     return out
 
 
@@ -859,9 +880,16 @@ def make_one(s: dict, log: list):
             log.append(f"- REJECTED {fmt} ({rec.get('topic') or rec.get('pack')}): "
                        f"{'; '.join(rec['reasons'][:3])[:240]}")
             continue
+        plan = narrate(script)
+        reasons = check_narration(plan)
+        if reasons:
+            rec.update(status="rejected", reasons=[str(r)[:200] for r in reasons])
+            s["videos"].append(rec)
+            log.append(f"- REJECTED {fmt} (narration): {'; '.join(rec['reasons'][:2])[:240]}")
+            continue
         DIR.mkdir(exist_ok=True)
         rec["file"] = f"{rec['id']}.mp4"
-        path = render(script, DIR / rec["file"])
+        path = render(plan, DIR / rec["file"])
         bad = probe(path)
         if bad:
             path.unlink(missing_ok=True)

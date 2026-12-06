@@ -20,7 +20,7 @@ concurrency:
 jobs:
   shorts:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -32,7 +32,10 @@ jobs:
         run: |
           pip install reportlab
           sudo apt-get update -q
-          sudo apt-get install -y -q poppler-utils ffmpeg fonts-wqy-zenhei fonts-dejavu-core
+          sudo apt-get install -y -q poppler-utils ffmpeg fonts-wqy-zenhei fonts-dejavu-core fonts-noto-color-emoji
+
+      - name: Self-test (nothing is made or uploaded if this fails)
+        run: python test_shorts.py
 
       - name: Make and upload a Short
         id: shorts
@@ -47,6 +50,9 @@ jobs:
           SHORTS_UPLOAD: ${{ vars.SHORTS_UPLOAD }}
           SHORTS_PRIVACY: ${{ vars.SHORTS_PRIVACY }}
           SHORTS_FORMATS: ${{ vars.SHORTS_FORMATS }}
+          SHORTS_SYNTHETIC: ${{ vars.SHORTS_SYNTHETIC }}
+          TTS_MODEL: ${{ vars.TTS_MODEL }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
           SLEEP_SECONDS: "15"
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ github.token }}

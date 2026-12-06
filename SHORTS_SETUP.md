@@ -1,6 +1,8 @@
 # YouTube Shorts: one-time setup (phone only, about 40 minutes)
 
-After this, the `YouTube Shorts` workflow makes and uploads 1 Short a day by itself.
+After this, the `YouTube Shorts` workflow makes and uploads 1 Short a day by itself: a
+cartoon mascot, drawn in code, tells 3 witty everyday facts (or 5 Chinese words) in a natural
+AI voice (Gemini text-to-speech, using the same `GEMINI_API_KEY`).
 Until the secrets in part 3 exist, it still makes videos and keeps up to 3 in the `shorts`
 folder, but uploads nothing.
 
@@ -8,7 +10,8 @@ folder, but uploads nothing.
 
 1. Open the YouTube app, tap your picture, then **Your channel** (or **Create a channel**).
 2. Give it a name that fits light everyday facts, for example "Tiny Daily Facts".
-3. Use the Google account you will use in part 2.
+3. Upload a profile picture: a screenshot of the mascot from the first video works.
+4. Use the Google account you will use in part 2.
 
 ## Part 2: Google login for uploads (20 min)
 
@@ -59,4 +62,6 @@ views in 90 days. You also need an AdSense account. Both are one-time steps only
 - **More per day:** Settings, Secrets and variables, Actions, **Variables** tab, add `SHORTS_PER_DAY` (1 to 3).
 - **Only one format:** add variable `SHORTS_FORMATS` with `facts` or `words`.
 - **Test without going public:** add variable `SHORTS_PRIVACY` with `private` or `unlisted`.
+- **Voice:** variable `TTS_VOICE` picks another Gemini voice (default `Puck`); `TTS_MODEL` changes the speech model if Google renames it. If speech fails 3 runs in a row you get a "Shorts runs keep failing" alert.
+- **AI label:** the description says "narrated with an AI voice". To also switch on YouTube's "altered or synthetic content" label, add variable `SHORTS_SYNTHETIC` = `true`.
 - **Alerts:** every automatic stop opens one "Shorts alert" issue and posts to Discord. Closing the issue tells the pipeline you have dealt with it.

@@ -22,19 +22,23 @@ ARTICLE = ("A toaster is a small electric appliance that uses radiant heat to br
 
 FACTS = [{"fact": "The first electric toaster appeared in 1893.",
           "quip": "Bread had been waiting a long time.",
-          "quote": "The first electric bread toaster was invented in 1893 by Alan MacMasters in Scotland."},
+          "quote": "The first electric bread toaster was invented in 1893 by Alan MacMasters in Scotland.",
+          "emoji": "⏰"},
          {"fact": "The pop-up design was patented in 1921.",
           "quip": "Toast finally learned to jump.",
-          "quote": "Pop-up toasters eject the toast after toasting, a design patented by Charles Strite in 1921."},
+          "quote": "Pop-up toasters eject the toast after toasting, a design patented by Charles Strite in 1921.",
+          "emoji": "🍞"},
          {"fact": "Toasters were once the most common home appliance.",
           "quip": "The original smart device.",
-          "quote": "Toasters were the most common electrical appliance in homes in the 1920s."}]
+          "quote": "Toasters were the most common electrical appliance in homes in the 1920s.",
+          "emoji": "🏠"}]
 
 
 def script(**kw):
     d = {"hook": "Your toaster has a past", "title": "Three facts about your toaster",
          "description": "A short history of the machine that browns your bread.",
-         "tags": ["toaster", "fun facts", "kitchen"], "facts": [dict(f) for f in FACTS]}
+         "tags": ["toaster", "fun facts", "kitchen"], "facts": [dict(f) for f in FACTS],
+         "emoji": "🍞"}
     d.update(kw)
     return d
 
@@ -47,13 +51,23 @@ CLEAN_AUDIT = {"claims": [], "advice_risks": [], "harm_risks": []}
 VERIFIED = {"results": [{"supported": True, "why": "ok"}] * 3}
 
 
+def heard(sc=None):
+    """What a correct transcription of the narration returns."""
+    sc = {**(sc or script()), "format": "facts"}
+    return {"text": " ".join(line[2] for line in shorts.lines(sc))}
+
+
+HEARD = heard()
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         d = Path(self.tmp.name)
         self.saved = (shorts.DIR, shorts.STATE, shorts.PAUSE_FILE, gp.ask, shorts.wiki_article,
                       shorts.render, shorts.probe, youtube.upload, youtube.video_status,
-                      youtube.configured, shorts.issue_closed, shorts.harness._gh)
+                      youtube.configured, shorts.issue_closed, shorts.harness._gh, gp.speak)
+        gp.speak = lambda text: (b"\x10\x00" * 2400 * max(1, len(text) // 10), 24000)
         shorts.DIR, shorts.STATE, shorts.PAUSE_FILE = d, d / "state.json", d / "PAUSE"
         shorts.wiki_article = lambda t: (t, ARTICLE, f"https://en.wikipedia.org/wiki/{t}") \
             if t in ("Toaster", "Spoon", "Doorknob") else None
@@ -73,7 +87,7 @@ class Base(unittest.TestCase):
     def tearDown(self):
         (shorts.DIR, shorts.STATE, shorts.PAUSE_FILE, gp.ask, shorts.wiki_article, shorts.render,
          shorts.probe, youtube.upload, youtube.video_status, youtube.configured,
-         shorts.issue_closed, shorts.harness._gh) = self.saved
+         shorts.issue_closed, shorts.harness._gh, gp.speak) = self.saved
         os.environ.pop("SHORTS_FORMATS", None)
         os.environ.pop("SHORTS_UPLOAD", None)
         self.tmp.cleanup()
@@ -82,7 +96,7 @@ class Base(unittest.TestCase):
         queue = [json.dumps(r) for r in replies]
         self.prompts = []
 
-        def ask(prompt):
+        def ask(prompt, audio=None):
             self.prompts.append(prompt)
             if not queue:
                 raise AssertionError("unexpected LLM call")
@@ -131,6 +145,9 @@ class FactChecks(Base):
             sc = self.full(script(**bad))
             self.assertTrue(shorts.rule_problems(sc, s), bad)
         self.assertEqual(shorts.rule_problems(self.full(script()), s), [])
+        bad_prop = script()
+        bad_prop["facts"][0]["emoji"] = "🍺"
+        self.assertTrue(any("prop" in p for p in shorts.rule_problems(self.full(bad_prop), s)))
 
     def test_near_copy_title_rejected(self):
         self.seed(videos=[{"format": "facts", "status": "uploaded", "title": "Three facts about your toaster!"}])
@@ -145,13 +162,33 @@ class FactChecks(Base):
 class Pipeline(Base):
     def test_happy_path_without_youtube_secrets_queues_video(self):
         self.seed(topics=["Toaster"])
-        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT)
+        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT, HEARD)
         self.assertEqual(shorts.run(), 0)
         v = self.state()["videos"][-1]
         self.assertEqual(v["status"], "ready")
         self.assertIn("Wikipedia", v["description"])
         self.assertNotIn("gumroad", v["description"].lower())
         self.assertEqual(self.uploads, [])
+
+    def test_voice_that_strays_from_script_rejects(self):
+        self.seed(topics=["Toaster"])
+        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT,
+                 {"text": "Toasters are dangerous and you should unplug them every night or else."},
+                 {"titles": []})
+        shorts.run()
+        v = self.state()["videos"][0]
+        self.assertEqual(v["status"], "rejected")
+        self.assertTrue(any("narration differs" in r for r in v["reasons"]))
+        self.assertIn("transcribe", self.prompts[4].lower())
+
+    def test_speech_failure_makes_nothing(self):
+        def broken(text):
+            raise RuntimeError("tts down")
+        gp.speak = broken
+        self.seed(topics=["Toaster"])
+        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT)
+        self.assertEqual(shorts.run(), 1)
+        self.assertNotIn("ready", [v["status"] for v in self.state()["videos"]])
 
     def test_judge_rejects(self):
         self.seed(topics=["Toaster", "Spoon"])
@@ -194,7 +231,7 @@ class Pipeline(Base):
     def test_upload_and_daily_cap(self):
         youtube.configured = lambda: True
         self.seed(topics=["Toaster", "Spoon"])
-        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT)
+        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT, HEARD)
         shorts.run()
         self.assertEqual(self.uploads, [("Three facts about your toaster", "public")])
         v = self.state()["videos"][-1]
@@ -216,7 +253,7 @@ class Pipeline(Base):
         youtube.configured = lambda: True
         youtube.video_status = lambda ids: {i: {"privacyStatus": "private"} for i in ids}
         self.seed(topics=["Toaster", "Spoon"])
-        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT)
+        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT, HEARD)
         shorts.run()
         s = self.state()
         self.assertEqual(s["hold"]["key"], "private")
@@ -244,7 +281,7 @@ class Pipeline(Base):
             raise youtube.YouTubeError("config", "invalid_grant")
         youtube.upload = refuse
         self.seed(topics=["Toaster"])
-        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT)
+        self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT, HEARD)
         shorts.run()
         s = self.state()
         self.assertEqual(s["hold"]["key"], "config")
@@ -271,6 +308,30 @@ class Words(Base):
               "description": "Words.", "tags": ["a", "b", "c"]}
         probs = shorts.rule_problems(sc, self.state())
         self.assertTrue(any("invented" in p for p in probs))
+
+
+class Render(unittest.TestCase):
+    @unittest.skipUnless(__import__("shutil").which("ffmpeg"), "needs ffmpeg")
+    def test_cartoon_render_has_video_and_voice(self):
+        import motion
+        pcm = b"".join((int(8000 * ((i // 40) % 2) - 4000)).to_bytes(2, "little", signed=True)
+                       for i in range(24000))
+        plan = {"rate": 24000, "footer": "Source: test",
+                "theme": {"top": (72, 150, 214), "bottom": (126, 196, 164), "accent": (255, 203, 87)},
+                "segments": [{"kind": "hook", "label": "DID YOU KNOW?", "caption": "Hello there",
+                              "emoji": "🍞", "pcm": pcm},
+                             {"kind": "word", "label": "WORD 1 OF 5", "caption": "Tea. In Chinese: 茶.",
+                              "card": ("tea", "茶", "chá", "我喝茶。", "I drink tea."), "pcm": pcm}]}
+        with tempfile.TemporaryDirectory() as d:
+            out = motion.render(plan, Path(d) / "t.mp4", fps=4)
+            probs = shorts.probe(out)
+        self.assertEqual([p for p in probs if "duration" not in p], [])
+
+    def test_emoji_allowlist(self):
+        import motion
+        self.assertTrue(motion.emoji_ok("🍞"))
+        for bad in ("🍺", "🔫", "🍆", "x", "", None, "🍞🍞🍞"):
+            self.assertFalse(motion.emoji_ok(bad), bad)
 
 
 class YouTubeErrors(unittest.TestCase):
