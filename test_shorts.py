@@ -35,7 +35,7 @@ FACTS = [{"fact": "The first electric toaster appeared in 1893.",
 
 
 def script(**kw):
-    d = {"hook": "Your toaster has a past", "title": "Three facts about your toaster",
+    d = {"hook": "Your toaster has a past", "title": "The toaster that learned to pop",
          "description": "A short history of the machine that browns your bread.",
          "tags": ["toaster", "fun facts", "kitchen"], "facts": [dict(f) for f in FACTS],
          "emoji": "🍞"}
@@ -48,7 +48,7 @@ GOOD_JUDGE = {"problems": [], "scores": {"hook": 4, "wit": 4, "clarity": 5, "hon
 BAD_JUDGE = {"problems": ["clickbait"], "scores": {"hook": 2, "wit": 2, "clarity": 3, "honesty": 1,
                                                    "kindness": 2, "originality": 2}}
 CLEAN_AUDIT = {"claims": [], "advice_risks": [], "harm_risks": []}
-VERIFIED = {"results": [{"supported": True, "why": "ok"}] * 3}
+VERIFIED = {"results": [{"supported": True, "why": "ok"}] * 5}
 
 
 def heard(sc=None):
@@ -130,9 +130,14 @@ class FactChecks(Base):
         self.llm()
         self.assertTrue(any("1890" in p for p in shorts.check_facts(sc)))
 
+    def test_number_in_title_must_be_in_a_quote(self):
+        self.llm()
+        probs = shorts.check_facts(self.full(script(title="The toaster that waited 99 years")))
+        self.assertTrue(any("title: number 99" in p for p in probs))
+
     def test_verifier_must_agree(self):
         self.llm({"results": [{"supported": True}, {"supported": False, "why": "adds a name"},
-                              {"supported": True}]})
+                              {"supported": True}, {"supported": True}, {"supported": True}]})
         probs = shorts.check_facts(self.full(script()))
         self.assertTrue(any("fact 2 not supported" in p for p in probs))
 
@@ -151,8 +156,16 @@ class FactChecks(Base):
         self.assertEqual(shorts.rule_problems(full, s), [])
         self.assertEqual(full["facts"][0]["emoji"], "✨")    # swapped, never shown
 
+    def test_template_title_rejected(self):
+        probs = shorts.rule_problems(self.full(script(title="3 surprising facts about toasters")), self.state())
+        self.assertTrue(any("template" in p for p in probs))
+
+    def test_rejected_drafts_do_not_block_titles(self):
+        self.seed(videos=[{"format": "facts", "status": "rejected", "title": "The toaster that learned to pop"}])
+        self.assertEqual(shorts.rule_problems(self.full(script()), self.state()), [])
+
     def test_near_copy_title_rejected(self):
-        self.seed(videos=[{"format": "facts", "status": "uploaded", "title": "Three facts about your toaster!"}])
+        self.seed(videos=[{"format": "facts", "status": "uploaded", "title": "The toaster that learned to pop!"}])
         probs = shorts.rule_problems(self.full(script()), self.state())
         self.assertTrue(any("too close" in p for p in probs))
 
@@ -235,7 +248,7 @@ class Pipeline(Base):
         self.seed(topics=["Toaster", "Spoon"])
         self.llm(script(), VERIFIED, GOOD_JUDGE, CLEAN_AUDIT, HEARD)
         shorts.run()
-        self.assertEqual(self.uploads, [("Three facts about your toaster", "public")])
+        self.assertEqual(self.uploads, [("The toaster that learned to pop", "public")])
         v = self.state()["videos"][-1]
         self.assertEqual((v["status"], v["youtube_id"]), ("uploaded", "vid123"))
         self.llm()                      # cap of 1 reached: no LLM call, nothing made
