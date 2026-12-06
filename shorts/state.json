@@ -1,0 +1,20 @@
+{
+  "videos": [],
+  "daily": {},
+  "failed_runs": 1,
+  "paused_until": null,
+  "hold": null,
+  "alert": null,
+  "calibrated": "2026-12-06",
+  "topics": [
+    "Paperclip",
+    "Spoon",
+    "Slipper",
+    "Alarm clock",
+    "Sticky note",
+    "Rubber band",
+    "Teaspoon",
+    "Toothbrush",
+    "Pencil"
+  ]
+}
