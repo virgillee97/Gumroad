@@ -9,10 +9,10 @@
 - Minimal human involvement, but fail safe: generic AI output doesn't sell and marketplaces restrict mass-produced listings, so quality matters more than volume.
 - Keep the LLM provider behind one function (`call_llm`, reached only through `ask()`) so it can be swapped.
 - Never loosen the compliance audit or the legal-wording rule, and never propose it. Owner's standing rule: no product may contain content that breaks the law, could hurt people, or could violate human rights (the audit's `harm_risks`); a low pass rate is accepted. Raise yield only by improving what is written (prompts, niche, topics).
-- Never commit secrets. Leave `topics.txt` alone unless asked. Work on a branch and open a PR; never push to `main`. The owner allows Claude to merge PRs without asking (2026-12-06), once tests pass; say in the reply what was merged.
+- Never commit secrets. Leave `topics.txt` alone unless asked. Work on a branch and open a PR; never push to `main`. Standing permission (owner, 2026-12-06): Claude may always open PRs and merge them without asking, once tests pass; say in the reply what was merged.
 
 ## Status
-- **Price rule (2026-12-06): every product sells for CA$0.99.** `pricing.POINTS = [99]`. Older lines below that mention CA$1.99 or CA$2.99 are history; existing listings are moved to CA$0.99.
+- **Price rule (2026-12-06): every product sells for CA$0.99.** `pricing.POINTS = [99]`. All existing listings are already CA$0.99.
 - Pipeline runs end to end (one Actions run made 3 PDFs from placeholder topics). The owner's manual review scored those drafts 6-7/10: duplicate items, advice lines that aren't tasks, US-only terms with no country stated, missing key items, thin depth.
 - Done: quality gate (`qa.py`, merged in PR #1); listing text (`listing.py`, PR #2).
 - Done 2026-12-06: self-healing harness for the hourly run (`harness.py`, see Repo map): pauses on quota, alerts on what it cannot fix, parks failing topics, second chances for rejected topics, repairs missing files.
