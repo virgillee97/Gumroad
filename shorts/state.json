@@ -1,14 +1,42 @@
 {
-  "videos": [],
+  "videos": [
+    {
+      "id": "20261206-164039-facts",
+      "format": "facts",
+      "made": "2026-12-06 16:40",
+      "topic": "Paper clip",
+      "source_url": "https://en.wikipedia.org/wiki/Paper_clip",
+      "hook": "Surprising paper clip facts!",
+      "title": "Three Surprising Facts About Paper Clips",
+      "status": "rejected",
+      "reasons": [
+        "fact 3: prop '👔' is not on the allowed list"
+      ]
+    },
+    {
+      "id": "20261206-164057-facts",
+      "format": "facts",
+      "made": "2026-12-06 16:40",
+      "topic": "Spoon",
+      "source_url": "https://en.wikipedia.org/wiki/Spoon",
+      "hook": "Spoons have a surprising history!",
+      "title": "Three Surprising Facts About Spoons",
+      "status": "rejected",
+      "reasons": [
+        "fact 3: prop '👑' is not on the allowed list",
+        "banned wording 'drugs': Discover fascinating history about spoons, from their Old English name meaning c",
+        "banned wording 'drugs': Roman-era Scandinavians used tiny spoon-shaped objects for drugs.",
+        "title too close to an earlier video: 'Three Surprising Facts About Paper Clips'"
+      ]
+    }
+  ],
   "daily": {},
-  "failed_runs": 1,
+  "failed_runs": 0,
   "paused_until": null,
   "hold": null,
   "alert": null,
   "calibrated": "2026-12-06",
   "topics": [
-    "Paperclip",
-    "Spoon",
     "Slipper",
     "Alarm clock",
     "Sticky note",
