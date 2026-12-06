@@ -1,0 +1,67 @@
+{
+  "title": "Auckland Renter Furniture Sizing and Room Layout Measurement Sheet",
+  "subtitle": "Measure your flat, check your access points, and verify your furniture fits before moving day.",
+  "intro": "Use this practical measurement guide and tracker to ensure your furniture fits through Auckland flat doorways, up narrow hallways, and into your new living spaces without hassle.",
+  "sections": [
+    {
+      "heading": "Prepare Your Measuring Toolkit",
+      "body": "Gather the necessary physical tools to record accurate dimensions of every room and piece of furniture.",
+      "checklist": [
+        "Pack a sturdy 5-meter tape measure in your moving kit.",
+        "Bring a notepad and a digital camera or phone.",
+        "Keep a roll of blue painter tape in your bag.",
+        "Save a digital backup copy of your floor plan on your phone.",
+        "Download a digital measuring app as a backup tool."
+      ]
+    },
+    {
+      "heading": "Measure Auckland Flat Access Points",
+      "body": "Check every physical bottleneck between the street and your final room placement before hauling heavy items.",
+      "checklist": [
+        "Measure the clear width and height of the main entrance door.",
+        "Measure Auckland apartment hallway widths and corner turning radiuses.",
+        "Record the dimensions of internal stairwells and elevator doors.",
+        "Check courtyard gate widths and off-street parking clearance.",
+        "Take photos of tight corners and low overhead clearances."
+      ]
+    },
+    {
+      "heading": "Map Living Spaces and Furniture",
+      "body": "Record exact room boundaries and compare them against your existing or planned furniture pieces.",
+      "checklist": [
+        "Measure wall lengths and ceiling heights in each room.",
+        "Mark window sill heights and radiator or heater locations.",
+        "Note the exact swing path of all interior doors.",
+        "Measure the length, width, and height of every furniture item.",
+        "Mark power point and television aerial placements on your notes."
+      ]
+    }
+  ],
+  "trackers": [
+    {
+      "heading": "Furniture Item Inventory",
+      "columns": [
+        "Item Name",
+        "Length",
+        "Width",
+        "Height",
+        "Fits Access",
+        "Notes"
+      ],
+      "rows": 12
+    },
+    {
+      "heading": "Room Dimension Log",
+      "columns": [
+        "Room Name",
+        "Wall Width",
+        "Wall Length",
+        "Ceiling Height",
+        "Doorway Size",
+        "Status"
+      ],
+      "rows": 10
+    }
+  ],
+  "closing": "Review your completed measurement sheets and cross-reference them with your inventory list to ensure a seamless move into your new flat."
+}

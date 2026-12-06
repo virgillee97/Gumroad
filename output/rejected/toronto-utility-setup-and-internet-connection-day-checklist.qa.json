@@ -1,0 +1,128 @@
+{
+  "product": {
+    "title": "Toronto Utility Setup and Internet Connection Day Checklist",
+    "subtitle": "A practical execution guide for newcomers getting connected in Toronto",
+    "intro": "Use this checklist to systematically set up your electricity, heating, and internet services after moving into your Toronto apartment or house. Complete each step in sequence and back up all confirmation numbers digitally.",
+    "sections": [
+      {
+        "heading": "Preparation and Document Backup",
+        "body": "Gather your account details, lease agreements, and identification before contacting providers. Save digital copies of all setup confirmations in cloud storage.",
+        "checklist": [
+          "Photograph your signed Toronto lease agreement and store it in cloud storage.",
+          "Scan your primary identification document into a secure digital folder.",
+          "Write down your complete Toronto apartment address and postal code.",
+          "Compile a list of active account numbers for all utility providers.",
+          "Set up a dedicated folder in your email for all service installation receipts.",
+          "Charge your mobile phone fully to ensure availability during technician visits."
+        ]
+      },
+      {
+        "heading": "Condo Management and Access Coordination",
+        "body": "Coordinate with Toronto condo management to secure elevator bookings, key fob deposits, and technician access approvals before moving day.",
+        "checklist": [
+          "Contact your condo management office to book the service elevator.",
+          "Submit payment for any required key fob and move-in deposits.",
+          "Obtain written visitor or technician parking authorization from management.",
+          "Sign out necessary service closet or loading dock keys from the concierge.",
+          "Provide management with scheduled utility and internet technician arrival windows."
+        ]
+      },
+      {
+        "heading": "Electricity Setup with Toronto Hydro",
+        "body": "Establish your electricity account with the local municipal provider to ensure uninterrupted power supply in your Toronto home.",
+        "checklist": [
+          "Locate the electrical meter inside or outside your Toronto apartment.",
+          "Photograph the current numbers displayed on the electricity meter.",
+          "Visit the Toronto Hydro website to initiate a new residential account.",
+          "Submit your exact move-in date through the online provider portal.",
+          "Save the digital confirmation receipt from the electricity provider.",
+          "Test circuit breakers in the breaker panel to ensure proper power flow."
+        ]
+      },
+      {
+        "heading": "Water and Waste Management",
+        "body": "Confirm water utility setup through your landlord or property management, as Toronto renters do not directly register municipal water accounts.",
+        "checklist": [
+          "Confirm with your landlord if water is included in rent or condo fees.",
+          "Locate the main water shut-off valve inside your Toronto residence.",
+          "Test all kitchen and bathroom faucets to verify running water flow.",
+          "Inspect the hot water tank for any visible leaks or operational issues.",
+          "Review official municipal resources for local waste collection schedule details."
+        ]
+      },
+      {
+        "heading": "Heating and Gas Connection with Enbridge",
+        "body": "Arrange your natural gas utility services with Enbridge Gas and review critical safety protocols for handling potential gas leaks in your home.",
+        "checklist": [
+          "Locate the gas meter if your Toronto home uses natural gas heating.",
+          "Contact Enbridge Gas to open a new residential account.",
+          "Provide your exact apartment unit number and street address accurately.",
+          "Schedule an in-person meter activation visit if required by the provider.",
+          "Test the thermostat to verify that the heating system turns on.",
+          "Memorize the emergency protocol to evacuate immediately if you smell rotten eggs."
+        ]
+      },
+      {
+        "heading": "Internet Service Provider Activation",
+        "body": "Set up your high-speed internet connection for remote work, communication, and daily household needs in Toronto.",
+        "checklist": [
+          "Compare Toronto internet service providers available at your postal code.",
+          "Select an internet plan and schedule the activation or equipment delivery.",
+          "Track the shipment status of your self-installation modem and router.",
+          "Plug the modem into the active coaxial or phone wall outlet.",
+          "Connect the Wi-Fi router to power and wait for the indicator lights to stabilize.",
+          "Save your new Wi-Fi network name and password in a secure password manager."
+        ]
+      },
+      {
+        "heading": "Post-Setup Verification and Backup",
+        "body": "Confirm that all utilities and internet services are fully operational and store all final documentation securely.",
+        "checklist": [
+          "Verify that electricity and heating are functioning simultaneously.",
+          "Run an internet speed test to confirm your connection meets service expectations.",
+          "Save all final digital service agreements into your cloud storage folder.",
+          "Label all physical keys and utility closet tags clearly for your apartment.",
+          "Register your online customer portal accounts for all active Toronto utilities."
+        ]
+      }
+    ],
+    "closing": "Keep this checklist accessible throughout your move-in day in Toronto. Regularly check official municipal and provider websites to stay updated on account management procedures."
+  },
+  "status": "rejected",
+  "revised": true,
+  "passed": false,
+  "overall": 3.8,
+  "scores": {
+    "specificity": 4,
+    "actionability": 4,
+    "accuracy_safety": 3,
+    "promise_delivered": 4,
+    "depth_uniqueness": 4
+  },
+  "rule_problems": [],
+  "judge_problems": [
+    "The checklist treats Enbridge Gas and water management as universal steps for all Toronto renters, but most Toronto apartment condos do not have individual gas meters or separate water bills; this can confuse newcomers.",
+    "The section on water assumes renters might manage water accounts directly, which is incorrect for almost all Toronto tenants since water is managed by Toronto Hydro for specific buildings or included in maintenance fees/rent.",
+    "Item 'Test circuit breakers in the breaker panel to ensure proper power flow' is slightly vague regarding safety precautions for renters who may not know how to handle electrical panels.",
+    "The internet section could be more specific regarding self-install versus technician-led appointments, which are common in Toronto with legacy providers like Rogers and Bell."
+  ],
+  "first_pass": {
+    "passed": false,
+    "overall": 3.2,
+    "scores": {
+      "specificity": 3,
+      "actionability": 4,
+      "accuracy_safety": 3,
+      "promise_delivered": 3,
+      "depth_uniqueness": 3
+    },
+    "rule_problems": [],
+    "judge_problems": [
+      "In Section 3 (Water and Waste Management), renters in Toronto typically do not set up water accounts directly because water is billed to the landlord or included in condo maintenance fees; only property owners register with the City of Toronto for water, making this step inaccurate for most newcomers.",
+      "In Section 4 (Heating and Gas Connection), Enbridge Gas is the primary provider for Toronto, but the checklist avoids mentioning specific providers or safety protocols regarding gas leaks, which is a critical safety gap for newcomers.",
+      "Several items are overly granular and resemble preparation rather than execution (e.g., 'Test your smartphone camera to ensure you can clearly capture meter readings').",
+      "The subtitle promises a 'practical execution guide' for Toronto, but the content lacks Toronto-specific operational nuances such as dealing with condo management sign-offs or key fob deposits required for utility and internet technician access."
+    ]
+  },
+  "sensitive": false
+}

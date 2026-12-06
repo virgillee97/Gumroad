@@ -1,8 +1,8 @@
-name: Weekly product run
+name: Hourly product run
 
 on:
   schedule:
-    - cron: "0 14 * * 1"   # Mondays at 14:00 UTC
+    - cron: "7 * * * *"   # every hour at minute 7 (UTC)
   workflow_dispatch:        # lets you run it manually from the Actions tab
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +35,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           PRODUCTS_PER_RUN: "3"
+          DAILY_CAP: ${{ vars.DAILY_CAP }}
+          BACKLOG_MAX: ${{ vars.BACKLOG_MAX }}
           SLEEP_SECONDS: "15"
           QA_MIN_OVERALL: ${{ vars.QA_MIN_OVERALL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -44,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output state.json digest.md topics_auto.txt history.json lessons.txt
-          git diff --staged --quiet || git commit -m "Weekly products $(date -u +%F)"
+          git add output state.json daily.json pending_review.md digest.md topics_auto.txt history.json lessons.txt
+          git diff --staged --quiet || git commit -m "Products $(date -u +%FT%H)"
           git pull --rebase
           git push

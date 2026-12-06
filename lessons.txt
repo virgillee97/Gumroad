@@ -1,8 +1,8 @@
-- Remove all legal, regulatory, statutory, deadline, fee, fine, and jurisdiction-specific references.
-- Write actionable tasks instead of general lifestyle advice or professional guidance.
-- Include proactive fallback steps and digital backups for critical documents.
-- Ensure every action item is practical, concrete, and directly executable.
-- Avoid giving insurance adjusting, financial, or legal counsel.
-- Keep instructions concise, direct, and under 160 characters.
-- Use the imperative voice for all checklist items.
-- Omit specific timelines, notice periods, and numeric thresholds.
+- Remove all financial, legal, statutory, regulatory, deadline, fee, and jurisdiction-specific claims or advice.
+- Focus entirely on actionable, direct tasks rather than general lifestyle advice, generic filler, or digital housekeeping.
+- Ensure every checklist item includes necessary preventive steps, backup plans, or emergency fallbacks.
+- Avoid giving professional advice that borders on financial, insurance, or adjuster guidance.
+- Frame all items as imperative execution tasks rather than passive research suggestions or subjective tips.
+- Eliminate repetitive tasks across sections and ensure distinct, specialized actions for every checklist step.
+- Keep instructions concise, clear, and strictly under 160 characters without relying on regional examples.
+- Exclude preparatory sub-steps or redundant digital actions that do not represent core physical execution.

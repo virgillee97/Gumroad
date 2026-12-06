@@ -3,6 +3,8 @@
 
 Env vars:
   PRODUCTS_PER_RUN  how many products to make per run (default 3, also the safety cap)
+  DAILY_CAP         most products made per UTC day across all runs (default 50)
+  BACKLOG_MAX       stop making products while this many wait for the owner's review (default 100)
   SLEEP_SECONDS     pause after every LLM call (default 15, applied in gp.ask)
   QA_MIN_OVERALL    minimum judge average to publish (default 3.8)
 Products must pass qa.gate(). Quality rejections are recorded in state.json["rejected"];
@@ -29,6 +31,10 @@ TOPICS = Path("topics.txt")
 STATE = Path("state.json")
 DIGEST = Path("digest.md")
 PER_RUN = int(os.environ.get("PRODUCTS_PER_RUN") or 3)
+DAILY_CAP = int(os.environ.get("DAILY_CAP") or 50)
+BACKLOG_MAX = int(os.environ.get("BACKLOG_MAX") or 100)
+DAILY = Path("daily.json")
+PENDING = Path("pending_review.md")
 MAX_ATTEMPTS = 3
 QUEUE_TARGET = 10  # refill the topic queue up to this many unused topics
 
@@ -49,6 +55,55 @@ def load_state() -> dict:
     state.setdefault("done", [])
     state.setdefault("rejected", [])  # old state files only had "done"
     return state
+
+
+def made_today(stamp: str) -> int:
+    if DAILY.exists():
+        d = json.loads(DAILY.read_text(encoding="utf-8"))
+        if d.get("date") == stamp:
+            return int(d.get("count", 0))
+    return 0
+
+
+def count_made(stamp: str, n: int) -> None:
+    DAILY.write_text(json.dumps({"date": stamp, "count": made_today(stamp) + n}), encoding="utf-8")
+
+
+def pipeline_verdict(report: dict, pdf: Path) -> str:
+    """Pipeline-side verdict only. The owner's chat task still does the independent review and
+    the official-source checks; nothing is Ready until then."""
+    why = []
+    if report.get("overall", 0) < 4.0:
+        why.append(f"score {report.get('overall')} < 4.0")
+    if not (report.get("audit") or {}).get("passed"):
+        why.append("audit not passed")
+    if report.get("sensitive"):
+        why.append("sensitive topic")
+    for ext, label in ((".cover.png", "cover"), (".listing.md", "listing")):
+        if not pdf.with_name(pdf.stem + ext).exists():
+            why.append(f"no {label}")
+    return "pipeline-ready" if not why else "HOLD: " + ", ".join(why)
+
+
+def unreviewed() -> list:
+    """Made by the pipeline (has `made`), passed, and not yet marked `reviewed` by the chat task."""
+    out = []
+    for q in sorted(gp.OUT_DIR.glob("*.qa.json")) if gp.OUT_DIR.exists() else []:
+        r = json.loads(q.read_text(encoding="utf-8"))
+        if r.get("status") == "passed" and r.get("made") and not r.get("reviewed"):
+            out.append((q.name[:-len(".qa.json")], r))
+    return out
+
+
+def write_pending() -> int:
+    rows = unreviewed()
+    body = ["# Waiting for review", "",
+            "Made by the pipeline, not yet reviewed in chat. Say \"run the weekly task\" to review.", ""]
+    for name, r in rows:
+        pdf = gp.OUT_DIR / f"{name}.pdf"
+        body.append(f"- {name} | {r.get('overall')} | {pipeline_verdict(r, pdf)}")
+    PENDING.write_text("\n".join(body) + "\n", encoding="utf-8")
+    return len(rows)
 
 
 def make_product(topic: str):
@@ -183,9 +238,15 @@ def save_rejected(product: dict, report: dict) -> None:
 
 def main() -> None:
     state = load_state()
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    budget = min(PER_RUN, DAILY_CAP - made_today(stamp), BACKLOG_MAX - len(unreviewed()))
+    if budget <= 0:
+        print(f"Skipped: daily cap ({made_today(stamp)}/{DAILY_CAP}) or review backlog "
+              f"({len(unreviewed())}/{BACKLOG_MAX}) reached.")
+        return
     skip = set(state["done"]) | set(state["rejected"])
     pending = [t for t in load_topics() if t not in skip]
-    if len(pending) < PER_RUN:  # queue is low: research new topics (best effort)
+    if len(pending) < budget:  # queue is low: research new topics (best effort)
         added = research.refill(sorted(skip | set(pending)), QUEUE_TARGET - len(pending))
         if added:
             print(f"Researched {len(added)} new topic(s)")
@@ -194,7 +255,6 @@ def main() -> None:
         print("No unused topics left. Add more lines to topics.txt.")
         return
 
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if os.environ.get("QA_CALIBRATE", "1") != "0":
         try:
             qa.calibrate()
@@ -207,7 +267,7 @@ def main() -> None:
             sys.exit(1)
 
     lines, published, rejected, errors, items = [], 0, 0, 0, []
-    for topic in pending[:PER_RUN]:
+    for topic in pending[:budget]:
         print(f"Topic: {topic}")
         try:
             product = make_product(topic)
@@ -230,12 +290,16 @@ def main() -> None:
                       "final": score, "problems": (first["rule_problems"]
                                                    + first["judge_problems"])[:6]})
         if report["status"] == "passed":
+            report["made"] = stamp
             path = save(product, report)
             state["done"].append(topic)
             published += 1
+            count_made(stamp, 1)
             note = "" if save_listing(product, topic, path) else " | NO LISTING"
             note += "" if save_cover(path) else " | NO COVER"
-            lines.append(f"- PASSED {score} | {product['title']} ({path.name}) | {topic}{note}")
+            verdict = pipeline_verdict(report, path)
+            lines.append(f"- PASSED {score} | {product['title']} ({path.name}) | {topic}{note}"
+                         f" | {verdict}")
         else:
             save_rejected(product, report)
             state["rejected"].append(topic)
@@ -245,6 +309,7 @@ def main() -> None:
                          f" | {topic}")
         STATE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
+    waiting = write_pending()
     lines += ensure_calendars()
     lines += audit_backlog()
     if items:
@@ -256,7 +321,8 @@ def main() -> None:
     with DIGEST.open("a", encoding="utf-8") as f:
         f.write(f"\n## {stamp}\n" + "\n".join(lines) + "\n")
         summary = (f"- {published} products ready, {rejected} rejected, {errors} errors, "
-                   f"{len(pending)} topics were pending")
+                   f"{len(pending)} topics were pending, "
+                   f"{made_today(stamp)}/{DAILY_CAP} made today, {waiting} waiting for review")
         f.write(summary + "\n")
 
     notify.send(notify.run_report(stamp, lines + [summary]))
