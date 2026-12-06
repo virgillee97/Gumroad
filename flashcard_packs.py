@@ -272,6 +272,19 @@ TRAVEL_RESERVE = [
     ("sunshine", "阳光", "yángguāng", "海边的阳光很好。", "Hǎibiān de yángguāng hěn hǎo.", "The sunshine at the seaside is nice.", "sparkle"),
     ("front desk", "前台", "qiántái", "前台在大堂里。", "Qiántái zài dàtáng lǐ.", "The front desk is in the lobby.", "bell"),
     ("gift shop", "礼品店", "lǐpǐndiàn", "礼品店在博物馆里。", "Lǐpǐndiàn zài bówùguǎn lǐ.", "The gift shop is in the museum.", "heart"),
+    ("tunnel", "隧道", "suìdào", "火车进了隧道。", "Huǒchē jìnle suìdào.", "The train entered the tunnel.", "car"),
+    ("passport", "护照", "hùzhào", "这是我的护照。", "Zhè shì wǒ de hùzhào.", "This is my passport.", "clipboard"),
+    ("ferry", "渡轮", "dùlún", "渡轮很大。", "Dùlún hěn dà.", "The ferry is big.", "drop"),
+    ("station", "车站", "chēzhàn", "车站很近。", "Chēzhàn hěn jìn.", "The station is near.", "pin"),
+    ("ticket", "票", "piào", "我有两张票。", "Wǒ yǒu liǎng zhāng piào.", "I have two tickets.", "clipboard"),
+    ("pilot", "飞行员", "fēixíngyuán", "他是飞行员。", "Tā shì fēixíngyuán.", "He is a pilot.", "star"),
+    ("compass", "指南针", "zhǐnánzhēn", "我有指南针。", "Wǒ yǒu zhǐnánzhēn.", "I have a compass.", "pin"),
+    ("castle", "城堡", "chéngbǎo", "这个城堡很老。", "Zhège chéngbǎo hěn lǎo.", "This castle is very old.", "house"),
+    ("lighthouse", "灯塔", "dēngtǎ", "灯塔很高。", "Dēngtǎ hěn gāo.", "The lighthouse is tall.", "bolt"),
+    ("helmet", "头盔", "tóukuī", "这是我的头盔。", "Zhè shì wǒ de tóukuī.", "This is my helmet.", "star"),
+    ("port", "港口", "gǎngkǒu", "港口有很多船。", "Gǎngkǒu yǒu hěn duō chuán.", "There are many ships in the port.", "drop"),
+    ("tram", "有轨电车", "yǒuguǐ diànchē", "有轨电车来了。", "Yǒuguǐ diànchē lái le.", "The tram is coming.", "car"),
+    ("journey", "旅程", "lǚchéng", "这个旅程很长。", "Zhège lǚchéng hěn cháng.", "This journey is very long.", "pin"),
 ]
 
 PACKS = {
