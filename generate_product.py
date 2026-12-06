@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -106,18 +107,59 @@ SAMPLE = {
 
 
 # ---------- LLM step: every call goes through ask(); swap call_llm to change provider ----------
+CALLS = 0  # LLM calls made by this process (harness.py records the daily total)
+RETRY_WAIT = {"quota": 60, "transient": 20}  # seconds before the one retry of a call
+
+
+def error_kind(exc: BaseException) -> str:
+    """Sort an LLM or pipeline error so the harness knows what to do with it:
+    quota (HTTP 429: wait), config (key or model refused: the owner must act),
+    transient (network or server error: try again) or content (bad JSON, failed validation,
+    anything else: the topic's own problem). Follows the exception's cause chain."""
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if getattr(exc, "kind", None) in ("quota", "config", "transient", "content"):
+            return exc.kind
+        if isinstance(exc, urllib.error.HTTPError):
+            detail = str(getattr(exc, "detail", "")).lower()
+            if exc.code == 429:
+                return "quota"
+            if exc.code in (401, 403, 404) or (exc.code == 400 and "api key" in detail):
+                return "config"
+            if exc.code >= 500:
+                return "transient"
+        elif isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError)):
+            return "transient"
+        exc = exc.__cause__ or exc.__context__
+    return "content"
+
+
 def ask(prompt: str) -> str:
-    """Single entry point for all LLM calls. Sleeps SLEEP_SECONDS after each call."""
-    try:
-        return call_llm(prompt)
-    finally:
-        time.sleep(float(os.environ.get("SLEEP_SECONDS") or 15))
+    """Single entry point for all LLM calls. Sleeps SLEEP_SECONDS after each call.
+    A rate-limit or network error is retried once after a pause; anything else is raised."""
+    global CALLS
+    pause = float(os.environ.get("SLEEP_SECONDS") or 15)
+    for attempt in (1, 2):
+        CALLS += 1
+        try:
+            return call_llm(prompt)
+        except Exception as exc:
+            kind = error_kind(exc)
+            if attempt == 2 or kind not in RETRY_WAIT:
+                raise
+            print(f"  LLM {kind} error, retrying once")
+            time.sleep(RETRY_WAIT[kind] if pause > 0 else 0)
+        finally:
+            time.sleep(pause)
 
 
 def call_llm(prompt: str) -> str:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        sys.exit("Set GEMINI_API_KEY, or use --json / --sample instead.")
+        err = RuntimeError("GEMINI_API_KEY is not set (or use --json / --sample instead)")
+        err.kind = "config"  # the harness pauses and alerts the owner
+        raise err
     model = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"contents": [{"parts": [{"text": prompt}]}],
@@ -125,8 +167,15 @@ def call_llm(prompt: str) -> str:
     req = urllib.request.Request(
         url, json.dumps(body).encode(),
         {"Content-Type": "application/json", "x-goog-api-key": key})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        data = json.load(resp)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.load(resp)
+    except urllib.error.HTTPError as exc:  # keep the reason (never contains the key)
+        try:
+            exc.detail = exc.read()[:400].decode("utf-8", "replace")
+        except Exception:
+            exc.detail = ""
+        raise
     parts = data["candidates"][0]["content"]["parts"]  # KeyError if blocked/empty
     text = "".join(x.get("text", "") for x in parts if not x.get("thought"))
     if not text.strip():

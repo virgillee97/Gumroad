@@ -48,18 +48,28 @@ def refill(known: list, n: int) -> list:
         return []
     kept = []
     for t in ideas:
-        if not isinstance(t, str) or not 15 <= len(t.strip()) <= 140:
-            continue
-        t = " ".join(t.split())
-        if qa.is_sensitive(t):
-            continue
-        if any(difflib.SequenceMatcher(None, t.lower(), k.lower()).ratio() >= DUP
-               for k in known + kept):
-            continue
-        kept.append(t)
+        t = accept(t, known + kept)
+        if t:
+            kept.append(t)
         if len(kept) == n:
             break
-    if kept:
-        with AUTO.open("a", encoding="utf-8") as f:
-            f.write("".join(t + "\n" for t in kept))
+    add(kept)
     return kept
+
+
+def accept(t, known: list):
+    """The cleaned topic, or None if it is malformed, sensitive or a near-duplicate."""
+    if not isinstance(t, str) or not 15 <= len(t.strip()) <= 140:
+        return None
+    t = " ".join(t.split())
+    if qa.is_sensitive(t):
+        return None
+    if any(difflib.SequenceMatcher(None, t.lower(), k.lower()).ratio() >= DUP for k in known):
+        return None
+    return t
+
+
+def add(topics: list) -> None:
+    if topics:
+        with AUTO.open("a", encoding="utf-8") as f:
+            f.write("".join(t + "\n" for t in topics))
