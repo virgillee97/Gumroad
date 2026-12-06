@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "kind": "flashcards",
+  "passed": true,
+  "overall": null,
+  "sensitive": false,
+  "checks": {
+    "google_translate_agrees": true,
+    "cards": 32
+  },
+  "cards_hash": "aecbc040bc4dcd3c",
+  "note": "Word list checked card by card against Google Translate (meaning and Pinyin); disagreed cards were regenerated, never accepted by hand. Compliance audit: qa.audit, run by .github/workflows/audit-flashcards.yml.",
+  "audit": {
+    "passed": true,
+    "claims": [],
+    "problems": [],
+    "version": 2,
+    "revised": false,
+    "date": "2026-12-06"
+  }
+}

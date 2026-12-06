@@ -98,6 +98,51 @@ KITCHEN_RESERVE = [
     ("juice", "果汁", "guǒzhī", "我想喝果汁。", "Wǒ xiǎng hē guǒzhī.", "I want to drink juice.", "drop"),
 ]
 
+WEATHER_CARDS = [
+    ("weather", "天气", "tiānqì", "今天天气很好。", "Jīntiān tiānqì hěn hǎo.", "The weather is nice today.", "star"),
+    ("spring", "春天", "chūntiān", "春天来了。", "Chūntiān lái le.", "Spring has come.", "leaf"),
+    ("summer", "夏天", "xiàtiān", "夏天很热。", "Xiàtiān hěn rè.", "Summer is hot.", "flame"),
+    ("autumn", "秋天", "qiūtiān", "我喜欢秋天。", "Wǒ xǐhuan qiūtiān.", "I like autumn.", "leaf"),
+    ("winter", "冬天", "dōngtiān", "冬天很冷。", "Dōngtiān hěn lěng.", "Winter is cold.", "snowflake"),
+    ("sun", "太阳", "tàiyáng", "太阳出来了。", "Tàiyáng chūlái le.", "The sun came out.", "star"),
+    ("rain", "雨", "yǔ", "今天下雨。", "Jīntiān xià yǔ.", "It is raining today.", "drop"),
+    ("snow", "雪", "xuě", "外面下雪了。", "Wàimiàn xià xuě le.", "It is snowing outside.", "snowflake"),
+    ("wind", "风", "fēng", "今天风很大。", "Jīntiān fēng hěn dà.", "The wind is very strong today.", "wind"),
+    ("cloud", "云", "yún", "天上有很多云。", "Tiānshàng yǒu hěn duō yún.", "There are many clouds in the sky.", "wind"),
+    ("hot", "热", "rè", "今天很热。", "Jīntiān hěn rè.", "It is hot today.", "flame"),
+    ("cold", "冷", "lěng", "我很冷。", "Wǒ hěn lěng.", "I am cold.", "snowflake"),
+    ("cool", "凉快", "liángkuai", "今天很凉快。", "Jīntiān hěn liángkuai.", "It is cool today.", "wind"),
+    ("umbrella", "雨伞", "yǔsǎn", "别忘了带雨伞。", "Bié wàngle dài yǔsǎn.", "Do not forget to bring an umbrella.", "drop"),
+    ("coat", "外套", "wàitào", "请穿外套。", "Qǐng chuān wàitào.", "Please wear a coat.", "snowflake"),
+    ("scarf", "围巾", "wéijīn", "我买了一条围巾。", "Wǒ mǎile yī tiáo wéijīn.", "I bought a scarf.", "heart"),
+    ("gloves", "手套", "shǒutào", "我的手套在哪里？", "Wǒ de shǒutào zài nǎlǐ?", "Where are my gloves?", "heart"),
+    ("hat", "帽子", "màozi", "我戴帽子。", "Wǒ dài màozi.", "I wear a hat.", "heart"),
+    ("temperature", "气温", "qìwēn", "今天气温很低。", "Jīntiān qìwēn hěn dī.", "The temperature is low today.", "snowflake"),
+    ("sunny day", "晴天", "qíngtiān", "明天是晴天。", "Míngtiān shì qíngtiān.", "Tomorrow is a sunny day.", "star"),
+    ("cloudy day", "阴天", "yīntiān", "今天是阴天。", "Jīntiān shì yīntiān.", "Today is a cloudy day.", "wind"),
+    ("ice", "冰", "bīng", "路上有冰。", "Lùshang yǒu bīng.", "There is ice on the road.", "snowflake"),
+    ("fog", "雾", "wù", "今天有雾。", "Jīntiān yǒu wù.", "It is foggy today.", "wind"),
+    ("rainbow", "彩虹", "cǎihóng", "天上有彩虹。", "Tiānshàng yǒu cǎihóng.", "There is a rainbow in the sky.", "sparkle"),
+    ("season", "季节", "jìjié", "你最喜欢哪个季节？", "Nǐ zuì xǐhuan nǎge jìjié?", "Which season do you like best?", "calendar"),
+    ("weather forecast", "天气预报", "tiānqì yùbào", "我看天气预报。", "Wǒ kàn tiānqì yùbào.", "I watch the weather forecast.", "phone"),
+    ("morning", "早上", "zǎoshang", "早上很冷。", "Zǎoshang hěn lěng.", "It is cold in the morning.", "calendar"),
+    ("night", "晚上", "wǎnshang", "晚上下雪了。", "Wǎnshang xià xuě le.", "It snowed at night.", "star"),
+    ("sky", "天空", "tiānkōng", "天空很蓝。", "Tiānkōng hěn lán.", "The sky is very blue.", "sparkle"),
+    ("moon", "月亮", "yuèliang", "今晚的月亮很亮。", "Jīnwǎn de yuèliang hěn liàng.", "The moon is very bright tonight.", "star"),
+    ("star", "星星", "xīngxing", "天上有很多星星。", "Tiānshàng yǒu hěn duō xīngxing.", "There are many stars in the sky.", "star"),
+    ("dry", "干燥", "gānzào", "冬天很干燥。", "Dōngtiān hěn gānzào.", "Winter is very dry.", "flame"),
+]
+WEATHER_ALTERNATES = {
+    "spring": [("spring", "春天", "chūntiān", "我喜欢春天。", "Wǒ xǐhuan chūntiān.", "I like spring.", "leaf")],
+    "season": [("season", "季节", "jìjié", "一年有四个季节。", "Yī nián yǒu sì gè jìjié.", "A year has four seasons.", "calendar")],
+}
+WEATHER_RESERVE = [
+    ("wet", "湿", "shī", "衣服湿了。", "Yīfu shī le.", "The clothes are wet.", "drop"),
+    ("leaves", "树叶", "shùyè", "秋天树叶变黄了。", "Qiūtiān shùyè biàn huáng le.", "In autumn the leaves turn yellow.", "leaf"),
+    ("beach", "海边", "hǎibiān", "夏天我们去海边。", "Xiàtiān wǒmen qù hǎibiān.", "In summer we go to the beach.", "sparkle"),
+    ("rainy day", "雨天", "yǔtiān", "我不喜欢雨天。", "Wǒ bù xǐhuan yǔtiān.", "I do not like rainy days.", "drop"),
+]
+
 PACKS = {
     "housing-and-moving": {
         "name": "Housing and Moving",
@@ -110,5 +155,11 @@ PACKS = {
         "blurb": "everyday meals at home",
         "intro": "Learn the words you use in the kitchen and at the table.",
         "cards": KITCHEN_CARDS, "alternates": {}, "reserve": KITCHEN_RESERVE,
+    },
+    "weather-and-seasons": {
+        "name": "Weather and Seasons",
+        "blurb": "sun, rain, snow and the four seasons",
+        "intro": "Learn the words you use to talk about the weather and the seasons.",
+        "cards": WEATHER_CARDS, "alternates": WEATHER_ALTERNATES, "reserve": WEATHER_RESERVE,
     },
 }
