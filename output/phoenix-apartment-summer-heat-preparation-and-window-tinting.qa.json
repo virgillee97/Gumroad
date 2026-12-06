@@ -17,7 +17,9 @@
     "The instruction regarding verifying dual-pane compatibility in the first section mentions purchasing dark films, but high solar absorption films on dual-pane glass can cause seal failure or glass breakage without proper manufacturer rating specs."
   ],
   "sensitive": false,
-  "audit": {
+  "made": "2026-12-06",
+  "topic": "summer heat preparation and window tinting setup checklist for an apartment in Phoenix, United States",
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -35,6 +37,17 @@
     "version": 2,
     "revised": false
   },
-  "made": "2026-12-06",
-  "topic": "summer heat preparation and window tinting setup checklist for an apartment in Phoenix, United States"
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "weekly task review",
+    "changes": [
+      "landlord's written OK before film or shades (renter product)",
+      "removed the unverified 'city utility guidelines' screen-rating line",
+      "interior-door silicone sealing replaced with a removable front-door draft stopper",
+      "cooling center line names the Heat Relief Network map on phoenix.gov (checked 2026-12-06)",
+      "added: report an AC failure in writing the same day"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+  },
+  "reviewed": "2026-12-06"
 }
