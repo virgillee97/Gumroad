@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # harness.py opens and closes "Pipeline alert" issues
 
 concurrency:
   group: weekly-products
@@ -30,6 +31,7 @@ jobs:
         run: sudo apt-get install -y -q poppler-utils
 
       - name: Generate products
+        id: generate
         run: python weekly_run.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -40,13 +42,44 @@ jobs:
           SLEEP_SECONDS: "15"
           QA_MIN_OVERALL: ${{ vars.QA_MIN_OVERALL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' }}   # a manual run ignores the pause
 
       - name: Commit results
+        id: commit
         if: always()   # keep rejections/digest even when the run exits non-zero
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output state.json daily.json pending_review.md digest.md topics_auto.txt history.json lessons.txt
-          git diff --staged --quiet || git commit -m "Products $(date -u +%FT%H)"
-          git pull --rebase
-          git push
+          git add output state.json daily.json pending_review.md digest.md topics_auto.txt history.json lessons.txt health.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Products $(date -u +%FT%H)"
+          # Retry: main may have moved (a merged PR). On a conflict in a generated file, keep this run's version.
+          for i in 1 2 3 4; do
+            if git pull --rebase || { git rebase --abort; git pull --rebase -X theirs; }; then
+              git push && exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 15))
+          done
+          exit 1
+
+      - name: Keep this run's files if they could not be pushed
+        if: failure() && steps.commit.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-output-${{ github.run_id }}
+          path: |
+            output
+            state.json
+            health.json
+            digest.md
+          retention-days: 14
+
+      - name: Tell Discord the job itself broke
+        if: failure() && steps.generate.outcome != 'failure'
+        run: |
+          python3 notify.py text "Hourly run broke outside the product step (setup or push). Log: $RUN_URL"
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
