@@ -705,47 +705,27 @@ class NotionTemplateTests(unittest.TestCase):
 
 
 class PricingTests(unittest.TestCase):
-    def test_recommend_uses_median_with_undercut(self):
+    # Owner's rule (2026-12-06): every product costs CA$0.99, so every path ends there.
+    def test_only_one_price_point(self):
+        self.assertEqual(pricing.POINTS, [99])
+
+    def test_recommend_always_099(self):
         r = pricing.recommend([499, 799, 999, 1200], 36)
-        self.assertEqual(r["price_cents"], 299)  # median 899 * 0.9 -> nearest allowed point is the top one
+        self.assertEqual(r["price_cents"], 99)
         self.assertIn("4 comparables", r["basis"])
+        for prices, items, pages in (([], 20, 0), ([500], 40, 0), ([], 60, 0), ([], 40, 4),
+                                     ([150, 160, 170], 36, 0), ([4900, 4800, 4700], 64, 0)):
+            self.assertEqual(pricing.recommend(prices, items, pages)["price_cents"], 99)
 
     def test_outliers_and_free_are_ignored(self):
         self.assertEqual(pricing.recommend([0, 0, 9900, 12000, 700], 36)["comparables"], 1)
 
-    def test_few_comparables_use_size_fallback(self):
-        self.assertEqual(pricing.recommend([], 20)["price_cents"], 199)
-        self.assertEqual(pricing.recommend([500], 40)["price_cents"], 299)
-        self.assertEqual(pricing.recommend([], 60)["price_cents"], 299)
-        self.assertEqual(pricing.recommend([], 40, pages=4)["price_cents"], 199)  # short PDF
-        self.assertEqual(pricing.recommend([], 42, pages=6)["price_cents"], 299)
-
-    def test_only_two_price_points(self):
-        self.assertEqual(pricing.POINTS, [199, 299])
-
-    def test_price_stays_on_allowed_points(self):
-        for prices in ([150, 160, 170], [4900, 4800, 4700], [350, 360, 1000]):
-            self.assertIn(pricing.recommend(prices, 36)["price_cents"], pricing.POINTS)
-
-    def test_size_nudges(self):
-        base = pricing.recommend([699, 699, 699], 36)["price_cents"]
-        self.assertLess(pricing.recommend([699, 699, 699], 20)["price_cents"], base)
-        self.assertEqual(pricing.recommend([699, 699, 699], 64)["price_cents"], 299)  # ceiling
-
-    def test_short_pdf_is_priced_one_point_lower(self):
-        full = pricing.recommend([995, 995, 995], 36)["price_cents"]
-        self.assertEqual(pricing.recommend([995, 995, 995], 36, pages=4)["price_cents"],
-                         pricing.step(full, -1))
-        self.assertEqual(pricing.recommend([995, 995, 995], 36, pages=0)["price_cents"], full)
-
-    def test_review_needs_data_and_moves_one_step(self):
-        self.assertEqual(pricing.review(299, 50, 0, 30)["change"], "none")   # too few views
-        self.assertEqual(pricing.review(299, 500, 0, 7)["change"], "none")   # too soon
-        self.assertEqual(pricing.review(299, 140, 0, 20)["price_cents"], 199)
-        self.assertEqual(pricing.review(199, 140, 14, 20)["price_cents"], 299)
-        self.assertEqual(pricing.review(299, 140, 5, 20)["change"], "none")
-        self.assertEqual(pricing.review(199, 140, 0, 20)["price_cents"], 199)  # floor
-        self.assertEqual(pricing.review(299, 100, 50, 20)["price_cents"], 299)  # ceiling
+    def test_review_never_leaves_099(self):
+        self.assertEqual(pricing.review(99, 50, 0, 30)["change"], "none")   # too few views
+        self.assertEqual(pricing.review(99, 140, 0, 20), {"price_cents": 99, "change": "none",
+                                                          "why": "140 views, no sales"})
+        self.assertEqual(pricing.review(99, 140, 14, 20)["price_cents"], 99)
+        self.assertEqual(pricing.review(299, 140, 0, 20)["price_cents"], 99)  # off-point price snaps
 
 
 def http_error(code, detail=""):
