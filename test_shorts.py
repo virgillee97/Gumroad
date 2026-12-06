@@ -147,7 +147,9 @@ class FactChecks(Base):
         self.assertEqual(shorts.rule_problems(self.full(script()), s), [])
         bad_prop = script()
         bad_prop["facts"][0]["emoji"] = "🍺"
-        self.assertTrue(any("prop" in p for p in shorts.rule_problems(self.full(bad_prop), s)))
+        full = self.full(bad_prop)
+        self.assertEqual(shorts.rule_problems(full, s), [])
+        self.assertEqual(full["facts"][0]["emoji"], "✨")    # swapped, never shown
 
     def test_near_copy_title_rejected(self):
         self.seed(videos=[{"format": "facts", "status": "uploaded", "title": "Three facts about your toaster!"}])
