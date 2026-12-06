@@ -12,6 +12,7 @@ Usage:
       (needs GEMINI_API_KEY; model is GEMINI_MODEL, default gemini-3.5-flash-lite)
 """
 import argparse
+import base64
 import json
 import os
 import re
@@ -135,15 +136,26 @@ def error_kind(exc: BaseException) -> str:
     return "content"
 
 
-def ask(prompt: str) -> str:
+def ask(prompt: str, audio: bytes = None) -> str:
     """Single entry point for all LLM calls. Sleeps SLEEP_SECONDS after each call.
-    A rate-limit or network error is retried once after a pause; anything else is raised."""
+    A rate-limit or network error is retried once after a pause; anything else is raised.
+    audio: optional WAV bytes sent with the prompt (used to transcribe narration)."""
+    return _call(lambda: call_llm(prompt) if audio is None else call_llm(prompt, audio=audio))
+
+
+def speak(text: str) -> tuple:
+    """Text to speech through the same provider: (16-bit mono PCM bytes, sample rate).
+    Same retry and pause rules as ask()."""
+    return _call(lambda: call_tts(text))
+
+
+def _call(fn):
     global CALLS
     pause = float(os.environ.get("SLEEP_SECONDS") or 15)
     for attempt in (1, 2):
         CALLS += 1
         try:
-            return call_llm(prompt)
+            return fn()
         except Exception as exc:
             kind = error_kind(exc)
             if attempt == 2 or kind not in RETRY_WAIT:
@@ -154,33 +166,57 @@ def ask(prompt: str) -> str:
             time.sleep(pause)
 
 
-def call_llm(prompt: str) -> str:
+def _gemini(model: str, body: dict) -> dict:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         err = RuntimeError("GEMINI_API_KEY is not set (or use --json / --sample instead)")
         err.kind = "config"  # the harness pauses and alerts the owner
         raise err
-    model = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json"}}
     req = urllib.request.Request(
         url, json.dumps(body).encode(),
         {"Content-Type": "application/json", "x-goog-api-key": key})
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:
-            data = json.load(resp)
+            return json.load(resp)
     except urllib.error.HTTPError as exc:  # keep the reason (never contains the key)
         try:
             exc.detail = exc.read()[:400].decode("utf-8", "replace")
         except Exception:
             exc.detail = ""
         raise
+
+
+def call_llm(prompt: str, audio: bytes = None) -> str:
+    model = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+    parts = [{"text": prompt}]
+    if audio is not None:
+        parts.append({"inlineData": {"mimeType": "audio/wav",
+                                     "data": base64.b64encode(audio).decode("ascii")}})
+    data = _gemini(model, {"contents": [{"parts": parts}],
+                           "generationConfig": {"responseMimeType": "application/json"}})
     parts = data["candidates"][0]["content"]["parts"]  # KeyError if blocked/empty
     text = "".join(x.get("text", "") for x in parts if not x.get("thought"))
     if not text.strip():
         raise ValueError("empty LLM response")
     return text
+
+
+TTS_STYLE = "Say this in a warm, upbeat, playful voice, like a friend sharing fun trivia: "
+
+
+def call_tts(text: str) -> tuple:
+    model = os.environ.get("TTS_MODEL") or "gemini-2.5-flash-preview-tts"
+    voice = os.environ.get("TTS_VOICE") or "Puck"
+    data = _gemini(model, {"contents": [{"parts": [{"text": TTS_STYLE + text}]}],
+                           "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                               "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}})
+    part = data["candidates"][0]["content"]["parts"][0]["inlineData"]  # KeyError if blocked
+    m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
+    pcm = base64.b64decode(part["data"])
+    if len(pcm) < 4800:
+        raise ValueError("empty speech response")
+    return pcm, int(m.group(1)) if m else 24000
 
 
 def parse_json(text: str) -> dict:
