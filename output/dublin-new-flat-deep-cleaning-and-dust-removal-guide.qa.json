@@ -33,7 +33,7 @@
     ]
   },
   "sensitive": false,
-  "audit": {
+  "previous_audit": {
     "passed": true,
     "claims": [
       {
@@ -60,5 +60,16 @@
     "problems": [],
     "version": 2,
     "revised": false
+  },
+  "manual_edit": {
+    "date": "2026-12-06",
+    "by": "chat review (owner said keep going)",
+    "changes": [
+      "removed claims about Irish ventilation standards and compliance",
+      "bin line no longer says Dublin City Council (household bins are collected by private operators, per dublincity.ie)",
+      "removed the claim that Dublin water is hard; limescale lines kept",
+      "razor blade line now says window scraper held flat; ventilation unit filter line limited to grilles reachable without tools"
+    ],
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
   }
 }

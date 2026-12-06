@@ -8,7 +8,7 @@ Sections included:
 - Sydney Logistics and Box Preparation
 - Inventory Log Setup
 - Unpacking Priority System
-- Strata and Building Management Management
+- Strata and Building Rules
 - Post-Move Reconciliation
 
 Use these practical logs to record box contents, track priority items, and coordinate with Sydney building management requirements during your move.
