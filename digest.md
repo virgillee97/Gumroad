@@ -61,3 +61,13 @@
 - REJECTED 3.8 | The checklist treats Enbridge Gas and water management as universal steps for all Toronto renters, but most Toronto apartment condos do not have individual gas meters or separate water bills; this can confuse newcomers.; The section on water assumes renters might manage water accounts directly, which is incorrect for almost all Toronto tenants since water is managed by Toronto Hydro for specific buildings or included in maintenance fees/rent.; Item 'Test circuit breakers in the breaker panel to ensure proper power flow' is slightly vague regarding safety precautions for renters who may not know how to handle electrical panels. | utility setup and internet connection day checklist for newcomers in Toronto, Canada
 - first-draft score this run 3.33, previous runs 3.7; 8 lessons refreshed
 - 2 products ready, 1 rejected, 0 errors, 8 topics were pending, 2/50 made today, 2 waiting for review
+
+## 2026-12-06
+- PASSED 4.6 | Spring Apartment Balcony Cleaning and Setup Guide for Amsterdam (spring-apartment-balcony-cleaning-and-setup-guide-for-amster.pdf) | apartment balcony cleaning and seasonal setup checklist for spring in Amsterdam, Netherlands | pipeline-ready
+- PASSED 4.2 | Edinburgh Flat Cleaning Supply Inventory and Weekly Chore Schedule (edinburgh-flat-cleaning-supply-inventory-and-weekly-chore-sc.pdf) | tracker: household cleaning supply inventory and weekly chore schedule for renters in Edinburgh, UK | pipeline-ready
+- PASSED 4.0 | NYC Studio Apartment Bedroom and Closet Setup Guide (nyc-studio-apartment-bedroom-and-closet-setup-guide.pdf) | bedroom organization and closet setup checklist for a studio apartment in New York City, United States | pipeline-ready
+- RESCORE FAILED 3.8 | canadian-apartment-move-in-condition-guide | The checklist suggests bringing a 'testing plug' to verify power in every electrical outlet, but does not specify what kind of device (such as a standard circuit tester) or how to use it safely to prevent shock.; Step 1 under Living Room advises photographing walls for 'peeling paint,' which in older Canadian apartments may indicate lead paint; the guide lacks a safety warning regarding lead paint or asbestos handling.; The section on balconies, lockers, and parking fails to mention checking for pest droppings or evidence of mice/insects in the storage locker, which is a common and critical move-in issue.
+- AUDIT PASSED | dublin-new-flat-deep-cleaning-and-dust-removal-guide
+- AUDIT PASSED | sydney-move-box-inventory-and-unpacking-tracker
+- first-draft score this run 3.6, previous runs 3.57; 7 lessons refreshed
+- 3 products ready, 0 rejected, 0 errors, 5 topics were pending, 5/50 made today, 4 waiting for review

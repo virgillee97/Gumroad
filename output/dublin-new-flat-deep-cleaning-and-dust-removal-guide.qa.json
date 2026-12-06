@@ -2,19 +2,19 @@
   "status": "passed",
   "revised": true,
   "passed": true,
-  "overall": 4.4,
+  "overall": 4.2,
   "scores": {
     "specificity": 4,
     "actionability": 5,
     "accuracy_safety": 4,
-    "promise_delivered": 5,
+    "promise_delivered": 4,
     "depth_uniqueness": 4
   },
   "rule_problems": [],
   "judge_problems": [
-    "The checklist references Irish building ventilation standards and Dublin hard water, which adds good local context, but the items themselves are fairly standard cleaning tasks rather than deeply unique structural cleaning procedures.",
-    "Some checklist tasks like 'Wipe down all electrical sockets, switches, and wall plates' could explicitly warn about turning off power if using wet cloths, though standard safety is generally implied.",
-    "Item 'Apply an acidic descaling solution' in the kitchen could be more specific regarding the type of acid safe for stainless steel to avoid surface damage."
+    "The instruction 'following its label' in the kitchen section is a bit generic; it should specify wearing protective gloves when handling strong stainless steel descalers.",
+    "The instruction to use a window scraper flat is good, but could explicitly mention using soapy water as a lubricant to avoid scratching brand-new glass.",
+    "The subtitle and intro mention removing limescale, but the bedroom and living room sections do not address hard water or window frame scale, relying only on general dusting."
   ],
   "first_pass": {
     "passed": false,
@@ -70,6 +70,20 @@
       "removed the claim that Dublin water is hard; limescale lines kept",
       "razor blade line now says window scraper held flat; ventilation unit filter line limited to grilles reachable without tools"
     ],
-    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes."
+    "note": "Edited after the audit, so the audit was moved to previous_audit; the audit backlog re-scores and re-audits this product. Not Ready until it passes.",
+    "rejudged": "2026-12-06"
+  },
+  "audit": {
+    "passed": true,
+    "claims": [
+      {
+        "text": "Sort leftover packaging into your building's recycling and general waste bins, following your waste collector's sorting guide",
+        "type": "government_process",
+        "needs_official_source": false
+      }
+    ],
+    "problems": [],
+    "version": 2,
+    "revised": false
   }
 }
